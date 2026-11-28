@@ -38,7 +38,7 @@ jobs:
             "versionCode": ${{ github.run_number }},
             "versionName": "1.0.${{ github.run_number }}",
             "apkUrl": "https://github.com/rapar5201-oss/InstaMusic-Android/releases/download/latest-apk/app-release.apk",
-            "releaseNotes": "Native system share sheet integration for songs, verified 36 interactive settings controls with active side-effects, real-time 3-band Web Audio Equalizer (Bass/Vocal/Treble), in-app Privacy Policy and Open-Source modal sheets, Home header settings shortcut, and native haptic vibration feedback."
+            "releaseNotes": "Expanded Advanced Equalizer with 7-band parametric tuning, quantity of audio volume booster up to 200% with soft limiter, dedicated Bass & Vocal Boosters with quick presets, and 8 spatial audio modes (360 Spatial, 8D Audio, 3D, Stereo, Mono, Dolby Atmos, Binaural, Surround 5.1/7.1)."
           }
           EOF
 
@@ -56,7 +56,7 @@ jobs:
         with:
           tag_name: latest-apk
           name: InstaMusic latest APK (v1.0.${{ github.run_number }})
-          body: "InstaMusic Android release v1.0.${{ github.run_number }}: Native Android share sheet integration for tracks, verified 36 functional settings controls with active side effects (themes, display toggles, accessibility, clearing search/history, cache reset), hardware-accelerated 3-band equalizer (Bass, Vocals, Treble), native reminder frequency bridge, in-app Privacy Policy and Open-Source licenses modals, Home header settings button, and haptic feedback."
+          body: "InstaMusic Android release v1.0.${{ github.run_number }}: Expanded Advanced Equalizer with 7-band parametric tuning (Sub-bass, Bass, Low-mid, Vocals, Presence, Treble, Brilliance), quantity of audio volume booster up to 200% with hardware-accelerated soft limiter, dedicated Bass and Vocal Boosters with presets, and 8 spatial audio modes inside Settings: 360° Spatial Audio, 8D Audio, 3D Audio, Stereo Audio, Mono Audio, Dolby Atmos, Binaural Audio, and Surround Sound (5.1 / 7.1)."
           files: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/debug/app-debug.apk

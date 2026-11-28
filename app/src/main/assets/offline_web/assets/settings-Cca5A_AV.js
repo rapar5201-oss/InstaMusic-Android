@@ -11,6 +11,10 @@ shieldIcon=a(`shield`,[[`path`,{d:`M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z`,
 infoIcon=a(`info`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`inf1`}],[`path`,{d:`M12 16v-4`,key:`inf2`}],[`path`,{d:`M12 8h.01`,key:`inf3`}]]),
 fileTextIcon=a(`file-text`,[[`path`,{d:`M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z`,key:`ft1`}],[`path`,{d:`M14 2v4a2 2 0 0 0 2 2h4`,key:`ft2`}],[`path`,{d:`M10 9H8`,key:`ft3`}],[`path`,{d:`M16 13H8`,key:`ft4`}],[`path`,{d:`M16 17H8`,key:`ft5`}]]),
 closeIcon=a(`x`,[[`path`,{d:`M18 6 6 18`,key:`cx1`}],[`path`,{d:`m6 6 12 12`,key:`cx2`}]]);
+spatialIcon=a(`compass`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`cp1`}],[`polygon`,{points:`16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76`,key:`cp2`}]]);
+headphonesIcon=a(`headphones`,[[`path`,{d:`M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3`,key:`hp1`}]]);
+sparklesIcon=a(`sparkles`,[[`path`,{d:`m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z`,key:`sp1`}]]);
+slidersIcon=a(`sliders`,[[`line`,{x1:`4`,x2:`4`,y1:`21`,y2:`14`,key:`sl1`}],[`line`,{x1:`4`,x2:`4`,y1:`10`,y2:`3`,key:`sl2`}],[`line`,{x1:`12`,x2:`12`,y1:`21`,y2:`12`,key:`sl3`}],[`line`,{x1:`12`,x2:`12`,y1:`8`,y2:`3`,key:`sl4`}],[`line`,{x1:`20`,x2:`20`,y1:`21`,y2:`16`,key:`sl5`}],[`line`,{x1:`20`,x2:`20`,y1:`12`,y2:`3`,key:`sl6`}],[`line`,{x1:`1`,x2:`7`,y1:`14`,y2:`14`,key:`sl7`}],[`line`,{x1:`9`,x2:`15`,y1:`8`,y2:`8`,key:`sl8`}],[`line`,{x1:`17`,x2:`23`,y1:`16`,y2:`16`,key:`sl9`}]]);
 
 var g=n();
 var _k=_e(_ln());
@@ -31,38 +35,88 @@ function _({icon:e,title:t,sub:n,right:r}){
 
 function v(){
   let n=c(), a=d(), v=n.settings||{};
-  let [bass,setBass]=(0,_k.useState)(()=>parseFloat(localStorage.getItem(`im_eq_bass`)||`0`));
-  let [vocal,setVocal]=(0,_k.useState)(()=>parseFloat(localStorage.getItem(`im_eq_vocal`)||`0`));
-  let [treble,setTreble]=(0,_k.useState)(()=>parseFloat(localStorage.getItem(`im_eq_treble`)||`0`));
-  let [remindersEnabled,setRemindersEnabled]=(0,_k.useState)(()=>{
-    try{
-      return window.Android&&typeof window.Android.getRemindersEnabled===`function`?window.Android.getRemindersEnabled():localStorage.getItem(`im_reminders_enabled`)!==`false`;
-    }catch{
-      return localStorage.getItem(`im_reminders_enabled`)!==`false`;
-    }
-  });
-  let [privacyModalOpen,setPrivacyModalOpen]=(0,_k.useState)(false);
-  let [licensesModalOpen,setLicensesModalOpen]=(0,_k.useState)(false);
-  let [aboutModalOpen,setAboutModalOpen]=(0,_k.useState)(false);
+  let [volumeBoost,setVolumeBoost]=(0,_k.useState)(()=>parseFloat(localStorage.getItem(`im_volume_boost`)||`100`));
+  let [bassBoost,setBassBoost]=(0,_k.useState)(()=>parseFloat(localStorage.getItem(`im_eq_bass_boost`)||`0`));
+  let [vocalBoost,setVocalBoost]=(0,_k.useState)(()=>parseFloat(localStorage.getItem(`im_eq_vocal_boost`)||`0`));
+  let [bands,setBands]=(0,_k.useState)(()=>({
+    sub:parseFloat(localStorage.getItem(`im_eq_band_sub`)||`0`),
+    bass:parseFloat(localStorage.getItem(`im_eq_band_bass`)||localStorage.getItem(`im_eq_bass`)||`0`),
+    lowmid:parseFloat(localStorage.getItem(`im_eq_band_lowmid`)||`0`),
+    vocal:parseFloat(localStorage.getItem(`im_eq_band_vocal`)||localStorage.getItem(`im_eq_vocal`)||`0`),
+    presence:parseFloat(localStorage.getItem(`im_eq_band_presence`)||`0`),
+    treble:parseFloat(localStorage.getItem(`im_eq_band_treble`)||localStorage.getItem(`im_eq_treble`)||`0`),
+    air:parseFloat(localStorage.getItem(`im_eq_band_air`)||`0`)
+  }));
+  let [audioMode,setAudioMode]=(0,_k.useState)(()=>localStorage.getItem(`im_audio_mode`)||`stereo`);
 
-  let applyEq=(bVal,vVal,tVal)=>{
-    setBass(bVal);
-    setVocal(vVal);
-    setTreble(tVal);
+  let applyVolumeBoost=(val)=>{
+    setVolumeBoost(val);
     try{
-      localStorage.setItem(`im_eq_bass`,String(bVal));
-      localStorage.setItem(`im_eq_vocal`,String(vVal));
-      localStorage.setItem(`im_eq_treble`,String(tVal));
-      localStorage.setItem(`im_eq_settings`,JSON.stringify({bass:bVal,vocal:vVal,treble:tVal}));
-      if(typeof window.__im_setEqualizer===`function`){
-        window.__im_setEqualizer(bVal,vVal,tVal);
-      }
-    }catch(err){}
+      localStorage.setItem(`im_volume_boost`,String(val));
+      if(typeof window.__im_setVolumeBoost===`function`)window.__im_setVolumeBoost(val);
+    }catch(e){}
   };
 
-  let resetEq=()=>{
-    applyEq(0,0,0);
-    r.success(`Equalizer reset to flat (0 dB)`);
+  let applyBoosters=(bbVal,vbVal)=>{
+    setBassBoost(bbVal);
+    setVocalBoost(vbVal);
+    try{
+      localStorage.setItem(`im_eq_bass_boost`,String(bbVal));
+      localStorage.setItem(`im_eq_vocal_boost`,String(vbVal));
+      if(typeof window.__im_setBoosters===`function`)window.__im_setBoosters(bbVal,vbVal);
+    }catch(e){}
+  };
+
+  let applyBand=(key,val)=>{
+    let nextBands={...bands,[key]:val};
+    setBands(nextBands);
+    try{
+      localStorage.setItem(`im_eq_band_`+key,String(val));
+      if(typeof window.__im_setMultiBandEq===`function`)window.__im_setMultiBandEq(nextBands);
+      if(key===`bass`||key===`vocal`||key===`treble`){
+        if(typeof window.__im_setEqualizer===`function`)window.__im_setEqualizer(nextBands.bass||0,nextBands.vocal||0,nextBands.treble||0);
+      }
+    }catch(e){}
+  };
+
+  let applyPreset=(preset)=>{
+    applyBoosters(preset.bb,preset.vb);
+    setBands(preset.b);
+    try{
+      if(typeof window.__im_setMultiBandEq===`function`)window.__im_setMultiBandEq(preset.b);
+      if(typeof window.__im_setBoosters===`function`)window.__im_setBoosters(preset.bb,preset.vb);
+      for(let k in preset.b)localStorage.setItem(`im_eq_band_`+k,String(preset.b[k]));
+    }catch(e){}
+    var b=window.MediaBridge||window.Android;
+    if(b&&typeof b.vibrate===`function`)b.vibrate(25);
+    else if(navigator.vibrate)navigator.vibrate(25);
+    r.success(`EQ Preset: `+preset.name);
+  };
+
+  let resetAllAudio=()=>{
+    applyVolumeBoost(100);
+    applyBoosters(0,0);
+    let flat={sub:0,bass:0,lowmid:0,vocal:0,presence:0,treble:0,air:0};
+    setBands(flat);
+    try{
+      if(typeof window.__im_setMultiBandEq===`function`)window.__im_setMultiBandEq(flat);
+      if(typeof window.__im_setBoosters===`function`)window.__im_setBoosters(0,0);
+      if(typeof window.__im_setVolumeBoost===`function`)window.__im_setVolumeBoost(100);
+      for(let k in flat)localStorage.setItem(`im_eq_band_`+k,`0`);
+    }catch(e){}
+    r.success(`Equalizer and Volume reset to 0 dB flat`);
+  };
+
+  let selectAudioMode=(mode)=>{
+    setAudioMode(mode.id);
+    try{
+      localStorage.setItem(`im_audio_mode`,mode.id);
+      if(typeof window.__im_setAudioMode===`function`)window.__im_setAudioMode(mode.id);
+    }catch(e){}
+    var b=window.MediaBridge||window.Android;
+    if(b&&typeof b.vibrate===`function`)b.vibrate(30);
+    else if(navigator.vibrate)navigator.vibrate(30);
+    r.success(mode.name+`: `+mode.desc);
   };
 
   let toggleReminders=(enabled)=>{
@@ -281,30 +335,227 @@ function v(){
     children:[
       (0,g.jsx)(o,{title:`Settings`}),
 
-      // Advanced Audio Equalizer Card
+      // Spatial & Surround Audio Modes Section
+      (0,g.jsxs)(`div`,{
+        className:`mx-4 mt-4 rounded-3xl border border-brand-orange/30 bg-gradient-to-br from-brand-orange/15 via-surface to-background p-5 shadow-xl`,
+        children:[
+          (0,g.jsxs)(`div`,{
+            className:`flex items-center justify-between`,
+            children:[
+              (0,g.jsxs)(`div`,{
+                className:`flex items-center gap-2`,
+                children:[
+                  (0,g.jsx)(spatialIcon,{className:`h-4 w-4 text-brand-orange`}),
+                  (0,g.jsx)(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.18em] text-brand-orange`,children:`Spatial Audio & Surround Modes`})
+                ]
+              }),
+              (0,g.jsx)(`span`,{className:`rounded-full bg-brand-orange/20 px-2 py-0.5 text-[10px] font-bold text-brand-orange`,children:audioMode.toUpperCase()})
+            ]
+          }),
+          (0,g.jsx)(`p`,{className:`mt-1.5 text-xs text-muted-foreground`,children:`Immersive acoustic positioning tuned for headphones, earphones, and car sound systems.`}),
+          (0,g.jsx)(`div`,{
+            className:`mt-3.5 grid grid-cols-1 gap-2.5`,
+            children:[
+    {id:`360`,name:`360° Spatial Audio`,desc:`Sound moves around the listener.`,tag:`360°`},
+    {id:`8d`,name:`8D Audio`,desc:`Music seems to travel around your head.`,tag:`8D`},
+    {id:`3d`,name:`3D Audio`,desc:`Creates a three-dimensional sound experience.`,tag:`3D`},
+    {id:`stereo`,name:`Stereo Audio`,desc:`Sound comes from left and right channels.`,tag:`Stereo`},
+    {id:`mono`,name:`Mono Audio`,desc:`Sound comes from a single channel.`,tag:`Mono`},
+    {id:`dolby`,name:`Dolby Atmos`,desc:`Immersive audio with height and spatial effects.`,tag:`Atmos`},
+    {id:`binaural`,name:`Binaural Audio`,desc:`Realistic headphone-based 3D sound.`,tag:`Binaural`},
+    {id:`surround`,name:`Surround Sound (5.1 / 7.1)`,desc:`Sound comes from multiple directions.`,tag:`Surround`}
+  ].map(m=>(0,g.jsxs)(`button`,{
+              key:m.id,
+              onClick:()=>selectAudioMode(m),
+              className:`flex items-center justify-between rounded-2xl border p-3 text-left transition active:scale-[0.98] `+(audioMode===m.id?`border-brand-orange bg-brand-orange/20 shadow-md ring-1 ring-brand-orange`:`border-border/60 bg-surface/80 hover:border-brand-orange/40`),
+              children:[
+                (0,g.jsxs)(`div`,{
+                  className:`min-w-0 pr-2`,
+                  children:[
+                    (0,g.jsxs)(`div`,{
+                      className:`flex items-center gap-2`,
+                      children:[
+                        (0,g.jsx)(`span`,{className:`font-semibold text-xs `+(audioMode===m.id?`text-brand-orange`:`text-foreground`),children:m.name}),
+                        (0,g.jsx)(`span`,{className:`rounded bg-surface-2 px-1.5 py-0.5 text-[9px] font-bold text-muted-foreground`,children:m.tag})
+                      ]
+                    }),
+                    (0,g.jsx)(`p`,{className:`mt-0.5 text-[11px] text-muted-foreground`,children:m.desc})
+                  ]
+                }),
+                audioMode===m.id?(0,g.jsx)(`span`,{className:`shrink-0 rounded-full bg-brand-orange px-2 py-0.5 text-[10px] font-bold text-black`,children:`Active`}):(0,g.jsx)(`span`,{className:`shrink-0 text-xs text-muted-foreground opacity-50`,children:`Select`})
+              ]
+            }))
+          })
+        ]
+      }),
+
+      // Quantity of Audio / Volume Booster Card
+      (0,g.jsxs)(`div`,{
+        className:`mx-4 mt-4 rounded-3xl border border-border/80 bg-surface p-5 shadow-lg`,
+        children:[
+          (0,g.jsxs)(`div`,{
+            className:`flex items-center justify-between`,
+            children:[
+              (0,g.jsxs)(`div`,{
+                className:`flex items-center gap-2`,
+                children:[
+                  (0,g.jsx)(h,{className:`h-4 w-4 text-brand-orange`}),
+                  (0,g.jsx)(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.18em] text-foreground`,children:`Quantity of Audio (Volume Booster)`})
+                ]
+              }),
+              (0,g.jsx)(`button`,{
+                onClick:()=>applyVolumeBoost(100),
+                className:`rounded-full bg-surface-2 px-2.5 py-1 text-[10px] font-bold text-muted-foreground hover:text-foreground active:scale-95`,
+                children:`100% (Normal)`
+              })
+            ]
+          }),
+          (0,g.jsx)(`p`,{className:`mt-1.5 text-xs text-muted-foreground`,children:`Boost audio output up to 200% with hardware-accelerated soft limiter preventing distortion.`}),
+          (0,g.jsxs)(`div`,{
+            className:`mt-4`,
+            children:[
+              (0,g.jsxs)(`div`,{
+                className:`mb-1.5 flex justify-between text-xs font-semibold`,
+                children:[
+                  (0,g.jsx)(`span`,{className:`text-foreground`,children:`Master Output Quantity`}),
+                  (0,g.jsx)(`span`,{className:`text-brand-orange tabular-nums font-bold`,children:volumeBoost+`%`+(volumeBoost>100?` (+`+Math.round((volumeBoost-100)*0.08)+` dB)`:` (Normal)`)})
+                ]
+              }),
+              (0,g.jsx)(`input`,{
+                type:`range`,
+                min:50,
+                max:200,
+                step:5,
+                value:volumeBoost,
+                onChange:e=>applyVolumeBoost(parseFloat(e.target.value)||100),
+                className:`w-full accent-brand-orange cursor-pointer`
+              }),
+              (0,g.jsxs)(`div`,{
+                className:`mt-1 flex justify-between text-[10px] text-muted-foreground`,
+                children:[
+                  (0,g.jsx)(`span`,{children:`50% Quiet`}),
+                  (0,g.jsx)(`span`,{children:`100% Standard`}),
+                  (0,g.jsx)(`span`,{children:`150% High`}),
+                  (0,g.jsx)(`span`,{className:`text-brand-orange font-semibold`,children:`200% Max Boost`})
+                ]
+              })
+            ]
+          })
+        ]
+      }),
+
+      // Advanced Equalizer (Bass, Vocals, 7-Bands & Presets)
       (0,g.jsxs)(`div`,{
         className:`mx-4 mt-4 rounded-3xl border border-brand-orange/30 bg-gradient-to-r from-brand-orange/10 via-surface to-transparent p-5 shadow-lg`,
         children:[
           (0,g.jsxs)(`div`,{
             className:`flex items-center justify-between`,
             children:[
-              (0,g.jsx)(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.18em] text-brand-orange`,children:`Advanced Audio Equalizer`}),
+              (0,g.jsxs)(`div`,{
+                className:`flex items-center gap-2`,
+                children:[
+                  (0,g.jsx)(slidersIcon,{className:`h-4 w-4 text-brand-orange`}),
+                  (0,g.jsx)(`p`,{className:`text-xs font-extrabold uppercase tracking-[0.18em] text-brand-orange`,children:`Advanced Equalizer`})
+                ]
+              }),
               (0,g.jsx)(`button`,{
-                onClick:resetEq,
+                onClick:resetAllAudio,
                 className:`rounded-full bg-brand-orange/15 px-2.5 py-1 text-[10px] font-bold text-brand-orange hover:bg-brand-orange/25 active:scale-95`,
-                children:`Reset (0 dB)`
+                children:`Reset All (0 dB)`
               })
             ]
           }),
-          (0,g.jsx)(`p`,{className:`mt-1.5 text-xs text-muted-foreground`,children:`Fine-tune Bass, Vocals, and Treble with responsive DSP hardware acceleration.`}),
-          [[`Bass`,bass,v=>applyEq(v,vocal,treble)],[`Vocal`,vocal,v=>applyEq(bass,v,treble)],[`Treble`,treble,v=>applyEq(bass,vocal,v)]].map(([label,val,setter])=>(0,g.jsxs)(`div`,{
-            className:`mt-4`,
+          (0,g.jsx)(`p`,{className:`mt-1.5 text-xs text-muted-foreground`,children:`Fine-tune Bass, Vocal presence, and multi-band audio response.`}),
+
+          // Dedicated Quick Boosters (Bass & Vocal)
+          (0,g.jsxs)(`div`,{
+            className:`mt-4 grid grid-cols-2 gap-3`,
+            children:[
+              (0,g.jsxs)(`div`,{
+                className:`rounded-2xl border border-border bg-surface-2/60 p-3`,
+                children:[
+                  (0,g.jsxs)(`div`,{
+                    className:`mb-1 flex justify-between text-[11px] font-semibold`,
+                    children:[
+                      (0,g.jsx)(`span`,{className:`text-foreground`,children:`Bass Booster`}),
+                      (0,g.jsx)(`span`,{className:`text-brand-orange tabular-nums`,children:(bassBoost>0?`+`+bassBoost:bassBoost)+` dB`})
+                    ]
+                  }),
+                  (0,g.jsx)(`input`,{
+                    type:`range`,
+                    min:0,
+                    max:12,
+                    step:1,
+                    value:bassBoost,
+                    onChange:e=>applyBoosters(parseFloat(e.target.value)||0,vocalBoost),
+                    className:`w-full accent-brand-orange cursor-pointer`
+                  })
+                ]
+              }),
+              (0,g.jsxs)(`div`,{
+                className:`rounded-2xl border border-border bg-surface-2/60 p-3`,
+                children:[
+                  (0,g.jsxs)(`div`,{
+                    className:`mb-1 flex justify-between text-[11px] font-semibold`,
+                    children:[
+                      (0,g.jsx)(`span`,{className:`text-foreground`,children:`Vocal Clarity`}),
+                      (0,g.jsx)(`span`,{className:`text-brand-orange tabular-nums`,children:(vocalBoost>0?`+`+vocalBoost:vocalBoost)+` dB`})
+                    ]
+                  }),
+                  (0,g.jsx)(`input`,{
+                    type:`range`,
+                    min:0,
+                    max:12,
+                    step:1,
+                    value:vocalBoost,
+                    onChange:e=>applyBoosters(bassBoost,parseFloat(e.target.value)||0),
+                    className:`w-full accent-brand-orange cursor-pointer`
+                  })
+                ]
+              })
+            ]
+          }),
+
+          // Quick Presets
+          (0,g.jsx)(`p`,{className:`mt-4 text-[11px] font-bold uppercase tracking-wider text-muted-foreground`,children:`Sound Presets`}),
+          (0,g.jsx)(`div`,{
+            className:`mt-2 flex flex-wrap gap-1.5`,
+            children:[
+    {name:`Flat`,desc:`0 dB reference`,bb:0,vb:0,b:{sub:0,bass:0,lowmid:0,vocal:0,presence:0,treble:0,air:0}},
+    {name:`Bass Boost`,desc:`Deep punch`,bb:6,vb:0,b:{sub:8,bass:7,lowmid:2,vocal:0,presence:0,treble:0,air:1}},
+    {name:`Vocal Clarity`,desc:`Crisp speech`,bb:0,vb:6,b:{sub:-2,bass:-1,lowmid:1,vocal:6,presence:5,treble:2,air:1}},
+    {name:`Club / EDM`,desc:`Sub-bass + air`,bb:5,vb:2,b:{sub:7,bass:6,lowmid:-1,vocal:2,presence:4,treble:5,air:6}},
+    {name:`Rock`,desc:`Guitar presence`,bb:3,vb:1,b:{sub:4,bass:5,lowmid:3,vocal:1,presence:4,treble:6,air:4}},
+    {name:`Pop`,desc:`Bright & punchy`,bb:2,vb:3,b:{sub:3,bass:4,lowmid:1,vocal:4,presence:3,treble:4,air:5}},
+    {name:`Classical`,desc:`Natural hall`,bb:0,vb:0,b:{sub:1,bass:2,lowmid:2,vocal:2,presence:1,treble:3,air:5}},
+    {name:`Cinema Atmos`,desc:`Surround depth`,bb:4,vb:4,b:{sub:6,bass:5,lowmid:0,vocal:4,presence:3,treble:5,air:7}}
+  ].map(p=>(0,g.jsx)(`button`,{
+              key:p.name,
+              onClick:()=>applyPreset(p),
+              className:`rounded-xl border border-border bg-surface px-2.5 py-1 text-[11px] font-semibold text-foreground hover:border-brand-orange/60 active:scale-95`,
+              children:p.name
+            }))
+          }),
+
+          // 7-Band Parametric Frequency Sliders
+          (0,g.jsx)(`p`,{className:`mt-5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground`,children:`Multi-Band Frequency Tuning (7 Bands)`}),
+          [
+    [`Sub-Bass (60 Hz)`,`sub`],
+    [`Bass (150 Hz)`,`bass`],
+    [`Low-Mid (400 Hz)`,`lowmid`],
+    [`Vocals / Mid (1 kHz)`,`vocal`],
+    [`Presence (2.4 kHz)`,`presence`],
+    [`Treble (6 kHz)`,`treble`],
+    [`Brilliance (14 kHz)`,`air`]
+  ].map(([label,k])=>(0,g.jsxs)(`div`,{
+            key:k,
+            className:`mt-3`,
             children:[
               (0,g.jsxs)(`div`,{
                 className:`mb-1 flex justify-between text-xs font-semibold`,
                 children:[
                   (0,g.jsx)(`span`,{className:`text-foreground`,children:label}),
-                  (0,g.jsx)(`span`,{className:`text-brand-orange tabular-nums`,children:(val>0?`+`+val:val)+` dB`})
+                  (0,g.jsx)(`span`,{className:`text-brand-orange tabular-nums`,children:((bands[k]||0)>0?`+`+bands[k]:(bands[k]||0))+` dB`})
                 ]
               }),
               (0,g.jsx)(`input`,{
@@ -312,15 +563,15 @@ function v(){
                 min:-12,
                 max:12,
                 step:1,
-                value:val,
-                onChange:e=>setter(parseFloat(e.target.value)||0),
+                value:bands[k]||0,
+                onChange:e=>applyBand(k,parseFloat(e.target.value)||0),
                 className:`w-full accent-brand-orange cursor-pointer`
               })
             ]
-          },label))
+          }))
         ]
       }),
-
+      
       // Group 1: Feel & Access
       (0,g.jsx)(`p`,{className:`px-4 pt-6 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground`,children:`Feel & Access`}),
       (0,g.jsx)(`div`,{className:`mx-4 mt-2 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-sm`,children:allSettings.slice(0,4).map(renderSetting)}),

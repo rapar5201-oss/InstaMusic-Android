@@ -752,6 +752,9 @@
 
   function addAudio(a) {
     if (!a || audioElements.has(a)) return;
+    try {
+      if (!a.crossOrigin) a.crossOrigin = "anonymous";
+    } catch(e) {}
     audioElements.add(a);
     ['play','playing','pause','ended','timeupdate','durationchange','loadedmetadata'].forEach(function(ev) {
       a.addEventListener(ev, function() {
@@ -1186,12 +1189,356 @@
     }
   }, true);
 
-  // Equalizer DSP Web Audio Engine
+  // Equalizer DSP Web Audio Engine (Advanced Multi-Band, Volume Booster & 3D/8D Spatial Audio)
   var __im_audioCtx = null;
-  var __im_bassFilter = null;
-  var __im_vocalFilter = null;
-  var __im_trebleFilter = null;
+  var __im_preampGain = null; // Volume booster / quantity of audio
+  var __im_bassBoostFilter = null; // Dedicated Bass booster
+  var __im_vocalBoostFilter = null; // Dedicated Vocal booster
+  var __im_eqFilters = {}; // 7-band parametric EQ
+  var __im_spatialInput = null;
+  var __im_spatialOutput = null;
+  var __im_compressor = null;
   var __im_eqConnected = new WeakSet();
+  var __im_activeSpatialNodes = [];
+  var __im_spatialInterval = null;
+  var __im_currentAudioMode = "stereo";
+
+  var __IM_EQ_BANDS = [
+    { id: "sub", freq: 60, type: "lowshelf", Q: 0.7 },
+    { id: "bass", freq: 150, type: "peaking", Q: 1.0 },
+    { id: "lowmid", freq: 400, type: "peaking", Q: 1.0 },
+    { id: "vocal", freq: 1000, type: "peaking", Q: 1.1 },
+    { id: "presence", freq: 2400, type: "peaking", Q: 1.2 },
+    { id: "treble", freq: 6000, type: "peaking", Q: 1.0 },
+    { id: "air", freq: 14000, type: "highshelf", Q: 0.7 }
+  ];
+
+  function __im_resumeAudioContext() {
+    if (__im_audioCtx && __im_audioCtx.state === "suspended") {
+      try { __im_audioCtx.resume(); } catch(e){}
+    }
+  }
+
+  function __im_applySpatialMode(mode) {
+    __im_currentAudioMode = mode || "stereo";
+    if (!__im_audioCtx || !__im_spatialInput || !__im_spatialOutput) {
+      return;
+    }
+    var ctx = __im_audioCtx;
+
+    // Clear active interval if 8D / 360 mode was running
+    if (__im_spatialInterval) {
+      clearInterval(__im_spatialInterval);
+      __im_spatialInterval = null;
+    }
+
+    // Disconnect previous spatial nodes safely
+    try {
+      __im_spatialInput.disconnect();
+    } catch(e) {}
+    for (var i = 0; i < __im_activeSpatialNodes.length; i++) {
+      try { __im_activeSpatialNodes[i].disconnect(); } catch(e){}
+    }
+    __im_activeSpatialNodes = [];
+
+    try {
+      switch (mode) {
+        case "mono": {
+          // Mono Audio - Sound comes from a single channel (L + R summed equally)
+          var splitter = ctx.createChannelSplitter(2);
+          var merger = ctx.createChannelMerger(2);
+          var sum = ctx.createGain();
+          sum.gain.value = 0.5;
+
+          __im_spatialInput.connect(splitter);
+          splitter.connect(sum, 0);
+          splitter.connect(sum, 1);
+          sum.connect(merger, 0, 0);
+          sum.connect(merger, 0, 1);
+          merger.connect(__im_spatialOutput);
+
+          __im_activeSpatialNodes.push(splitter, merger, sum);
+          break;
+        }
+
+        case "3d": {
+          // 3D Audio - Creates a three-dimensional sound experience (Haas acoustic delay + spatial air)
+          var air = ctx.createBiquadFilter();
+          air.type = "highshelf";
+          air.frequency.value = 6500;
+          air.gain.value = 2.5;
+
+          var splitter = ctx.createChannelSplitter(2);
+          var merger = ctx.createChannelMerger(2);
+          var directL = ctx.createGain();
+          var directR = ctx.createGain();
+          directL.gain.value = 0.85;
+          directR.gain.value = 0.85;
+
+          var haasDelay = ctx.createDelay();
+          haasDelay.delayTime.value = 0.018; // 18ms Haas reflection
+          var haasGain = ctx.createGain();
+          haasGain.gain.value = 0.35;
+
+          __im_spatialInput.connect(air);
+          air.connect(splitter);
+          splitter.connect(directL, 0);
+          splitter.connect(directR, 1);
+          splitter.connect(haasDelay, 0);
+          haasDelay.connect(haasGain);
+
+          directL.connect(merger, 0, 0);
+          haasGain.connect(merger, 0, 1);
+          directR.connect(merger, 0, 1);
+          merger.connect(__im_spatialOutput);
+
+          __im_activeSpatialNodes.push(air, splitter, merger, directL, directR, haasDelay, haasGain);
+          break;
+        }
+
+        case "8d": {
+          // 8D Audio - Music seems to travel around your head (dynamic orbit binaural panning)
+          var panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          var rearFilter = ctx.createBiquadFilter();
+          rearFilter.type = "lowpass";
+          rearFilter.frequency.value = 16000;
+
+          if (panner) {
+            __im_spatialInput.connect(rearFilter);
+            rearFilter.connect(panner);
+            panner.connect(__im_spatialOutput);
+            __im_activeSpatialNodes.push(rearFilter, panner);
+
+            var angle = 0;
+            __im_spatialInterval = setInterval(function() {
+              if (ctx.state !== "running") return;
+              angle += 0.04; // Smooth orbit around head (~8s full revolution)
+              var panVal = Math.sin(angle);
+              panner.pan.value = Math.max(-0.95, Math.min(0.95, panVal * 1.05));
+              var cosVal = Math.cos(angle);
+              if (cosVal < 0) {
+                rearFilter.frequency.value = 16000 + cosVal * 6000; // pinna head shadow behind ears
+              } else {
+                rearFilter.frequency.value = 16000;
+              }
+            }, 50);
+          } else {
+            var panner3d = ctx.createPanner();
+            panner3d.panningModel = "HRTF";
+            __im_spatialInput.connect(panner3d);
+            panner3d.connect(__im_spatialOutput);
+            __im_activeSpatialNodes.push(panner3d);
+            var angle8 = 0;
+            __im_spatialInterval = setInterval(function() {
+              if (ctx.state !== "running") return;
+              angle8 += 0.04;
+              var x = Math.sin(angle8) * 2;
+              var z = Math.cos(angle8) * 2;
+              if (panner3d.positionX) {
+                panner3d.positionX.value = x;
+                panner3d.positionY.value = 0;
+                panner3d.positionZ.value = z;
+              } else if (panner3d.setPosition) {
+                panner3d.setPosition(x, 0, z);
+              }
+            }, 50);
+          }
+          break;
+        }
+
+        case "360": {
+          // 360° Spatial Audio - Sound moves around the listener with 3D elevation
+          var panner360 = ctx.createPanner();
+          try { panner360.panningModel = "HRTF"; } catch(e) {}
+          panner360.distanceModel = "inverse";
+          panner360.refDistance = 1;
+
+          var spatial360Gain = ctx.createGain();
+          spatial360Gain.gain.value = 1.15;
+
+          __im_spatialInput.connect(panner360);
+          panner360.connect(spatial360Gain);
+          spatial360Gain.connect(__im_spatialOutput);
+          __im_activeSpatialNodes.push(panner360, spatial360Gain);
+
+          var t360 = 0;
+          __im_spatialInterval = setInterval(function() {
+            if (ctx.state !== "running") return;
+            t360 += 0.03;
+            var x = Math.sin(t360) * 2.2;
+            var z = Math.cos(t360) * 2.2;
+            var y = Math.sin(t360 * 0.6) * 0.8; // subtle height elevation
+            if (panner360.positionX) {
+              panner360.positionX.value = x;
+              panner360.positionY.value = y;
+              panner360.positionZ.value = z;
+            } else if (panner360.setPosition) {
+              panner360.setPosition(x, y, z);
+            }
+          }, 50);
+          break;
+        }
+
+        case "dolby": {
+          // Dolby Atmos - Immersive audio with height and spatial effects
+          var direct = ctx.createGain();
+          direct.gain.value = 0.85;
+
+          var heightPinna = ctx.createBiquadFilter();
+          heightPinna.type = "peaking";
+          heightPinna.frequency.value = 8500; // Pinna elevation cue
+          heightPinna.Q.value = 1.6;
+          heightPinna.gain.value = 4.0;
+
+          var heightAir = ctx.createBiquadFilter();
+          heightAir.type = "highshelf";
+          heightAir.frequency.value = 12000;
+          heightAir.gain.value = 3.5;
+
+          var ceilingDelay = ctx.createDelay();
+          ceilingDelay.delayTime.value = 0.026; // 26ms ceiling reflection
+          var ceilingGain = ctx.createGain();
+          ceilingGain.gain.value = 0.42;
+
+          __im_spatialInput.connect(direct);
+          direct.connect(__im_spatialOutput);
+
+          __im_spatialInput.connect(heightPinna);
+          heightPinna.connect(heightAir);
+          heightAir.connect(ceilingDelay);
+          ceilingDelay.connect(ceilingGain);
+          ceilingGain.connect(__im_spatialOutput);
+
+          __im_activeSpatialNodes.push(direct, heightPinna, heightAir, ceilingDelay, ceilingGain);
+          break;
+        }
+
+        case "binaural": {
+          // Binaural Audio - Realistic headphone-based 3D sound (Bauer-Chu crossfeed network)
+          var splitter = ctx.createChannelSplitter(2);
+          var merger = ctx.createChannelMerger(2);
+
+          var directL = ctx.createGain();
+          var directR = ctx.createGain();
+          directL.gain.value = 0.85;
+          directR.gain.value = 0.85;
+
+          // Crossfeed Left -> Right
+          var crossFiltL = ctx.createBiquadFilter();
+          crossFiltL.type = "lowpass";
+          crossFiltL.frequency.value = 720;
+          var crossDelL = ctx.createDelay();
+          crossDelL.delayTime.value = 0.0003; // 0.3ms interaural delay
+          var crossGainL = ctx.createGain();
+          crossGainL.gain.value = 0.38;
+
+          // Crossfeed Right -> Left
+          var crossFiltR = ctx.createBiquadFilter();
+          crossFiltR.type = "lowpass";
+          crossFiltR.frequency.value = 720;
+          var crossDelR = ctx.createDelay();
+          crossDelR.delayTime.value = 0.0003;
+          var crossGainR = ctx.createGain();
+          crossGainR.gain.value = 0.38;
+
+          __im_spatialInput.connect(splitter);
+          splitter.connect(directL, 0);
+          splitter.connect(directR, 1);
+
+          splitter.connect(crossFiltL, 0);
+          crossFiltL.connect(crossDelL);
+          crossDelL.connect(crossGainL);
+
+          splitter.connect(crossFiltR, 1);
+          crossFiltR.connect(crossDelR);
+          crossDelR.connect(crossGainR);
+
+          directL.connect(merger, 0, 0);
+          crossGainR.connect(merger, 0, 0); // cross into L
+
+          directR.connect(merger, 0, 1);
+          crossGainL.connect(merger, 0, 1); // cross into R
+
+          merger.connect(__im_spatialOutput);
+
+          __im_activeSpatialNodes.push(splitter, merger, directL, directR, crossFiltL, crossDelL, crossGainL, crossFiltR, crossDelR, crossGainR);
+          break;
+        }
+
+        case "surround": {
+          // Surround Sound (5.1 / 7.1) - Sound comes from multiple directions
+          var splitter = ctx.createChannelSplitter(2);
+          var merger = ctx.createChannelMerger(2);
+
+          var frontL = ctx.createGain();
+          var frontR = ctx.createGain();
+          frontL.gain.value = 0.75;
+          frontR.gain.value = 0.75;
+
+          // Center dialogue focus (vocal center channel)
+          var centerFilt = ctx.createBiquadFilter();
+          centerFilt.type = "peaking";
+          centerFilt.frequency.value = 1600;
+          centerFilt.gain.value = 3.0;
+          var centerGain = ctx.createGain();
+          centerGain.gain.value = 0.45;
+
+          // Subwoofer LFE
+          var subFilt = ctx.createBiquadFilter();
+          subFilt.type = "lowpass";
+          subFilt.frequency.value = 85;
+          var subGain = ctx.createGain();
+          subGain.gain.value = 0.6;
+
+          // Rear surround ambiance
+          var rearDelay = ctx.createDelay();
+          rearDelay.delayTime.value = 0.024;
+          var rearGain = ctx.createGain();
+          rearGain.gain.value = 0.4;
+
+          __im_spatialInput.connect(splitter);
+          splitter.connect(frontL, 0);
+          splitter.connect(frontR, 1);
+
+          frontL.connect(merger, 0, 0);
+          frontR.connect(merger, 0, 1);
+
+          // Center channel
+          __im_spatialInput.connect(centerFilt);
+          centerFilt.connect(centerGain);
+          centerGain.connect(merger, 0, 0);
+          centerGain.connect(merger, 0, 1);
+
+          // Subwoofer
+          __im_spatialInput.connect(subFilt);
+          subFilt.connect(subGain);
+          subGain.connect(merger, 0, 0);
+          subGain.connect(merger, 0, 1);
+
+          // Rear surround
+          __im_spatialInput.connect(rearDelay);
+          rearDelay.connect(rearGain);
+          rearGain.connect(merger, 0, 0);
+          rearGain.connect(merger, 0, 1);
+
+          merger.connect(__im_spatialOutput);
+
+          __im_activeSpatialNodes.push(splitter, merger, frontL, frontR, centerFilt, centerGain, subFilt, subGain, rearDelay, rearGain);
+          break;
+        }
+
+        case "stereo":
+        default: {
+          // Stereo Audio - Sound comes from left and right channels
+          __im_spatialInput.connect(__im_spatialOutput);
+          break;
+        }
+      }
+    } catch(err) {
+      console.warn("Spatial audio routing notice:", err);
+      try { __im_spatialInput.connect(__im_spatialOutput); } catch(e){}
+    }
+  }
 
   function __im_setupEqualizer(audioEl) {
     try {
@@ -1206,53 +1553,131 @@
       }
 
       var source = __im_audioCtx.createMediaElementSource(audioEl);
-      if (!__im_bassFilter) {
-        __im_bassFilter = __im_audioCtx.createBiquadFilter();
-        __im_bassFilter.type = "lowshelf";
-        __im_bassFilter.frequency.value = 120; // Bass
 
-        __im_vocalFilter = __im_audioCtx.createBiquadFilter();
-        __im_vocalFilter.type = "peaking";
-        __im_vocalFilter.frequency.value = 2400; // Vocals
-        __im_vocalFilter.Q.value = 1.0;
+      if (!__im_preampGain) {
+        // Preamp Volume Booster (Quantity of Audio)
+        __im_preampGain = __im_audioCtx.createGain();
+        var savedVol = parseFloat(localStorage.getItem("im_volume_boost") || "100");
+        __im_preampGain.gain.value = Math.max(0.5, Math.min(2.5, savedVol / 100));
 
-        __im_trebleFilter = __im_audioCtx.createBiquadFilter();
-        __im_trebleFilter.type = "highshelf";
-        __im_trebleFilter.frequency.value = 8000; // Treble
+        // Dedicated Bass Booster
+        __im_bassBoostFilter = __im_audioCtx.createBiquadFilter();
+        __im_bassBoostFilter.type = "lowshelf";
+        __im_bassBoostFilter.frequency.value = 100;
+        var savedBassBoost = parseFloat(localStorage.getItem("im_eq_bass_boost") || "0");
+        __im_bassBoostFilter.gain.value = savedBassBoost;
 
-        __im_bassFilter.connect(__im_vocalFilter);
-        __im_vocalFilter.connect(__im_trebleFilter);
-        __im_trebleFilter.connect(__im_audioCtx.destination);
+        // Dedicated Vocal Booster
+        __im_vocalBoostFilter = __im_audioCtx.createBiquadFilter();
+        __im_vocalBoostFilter.type = "peaking";
+        __im_vocalBoostFilter.frequency.value = 2000;
+        __im_vocalBoostFilter.Q.value = 1.0;
+        var savedVocalBoost = parseFloat(localStorage.getItem("im_eq_vocal_boost") || "0");
+        __im_vocalBoostFilter.gain.value = savedVocalBoost;
+
+        // Connect Preamp -> Bass Boost -> Vocal Boost
+        __im_preampGain.connect(__im_bassBoostFilter);
+        __im_bassBoostFilter.connect(__im_vocalBoostFilter);
+
+        // 7-Band Parametric Equalizer chain
+        var lastNode = __im_vocalBoostFilter;
+        for (var i = 0; i < __IM_EQ_BANDS.length; i++) {
+          var bDef = __IM_EQ_BANDS[i];
+          var filter = __im_audioCtx.createBiquadFilter();
+          filter.type = bDef.type;
+          filter.frequency.value = bDef.freq;
+          if (bDef.Q) filter.Q.value = bDef.Q;
+          var savedBand = parseFloat(localStorage.getItem("im_eq_band_" + bDef.id) || "0");
+          filter.gain.value = savedBand;
+          __im_eqFilters[bDef.id] = filter;
+
+          lastNode.connect(filter);
+          lastNode = filter;
+        }
+
+        // Spatial Input/Output Bus
+        __im_spatialInput = __im_audioCtx.createGain();
+        __im_spatialOutput = __im_audioCtx.createGain();
+        lastNode.connect(__im_spatialInput);
+
+        // Dynamics Compressor (peak limiter for high volume boost & heavy bass)
+        __im_compressor = __im_audioCtx.createDynamicsCompressor();
+        __im_compressor.threshold.value = -1.5;
+        __im_compressor.knee.value = 6;
+        __im_compressor.ratio.value = 12;
+        __im_compressor.attack.value = 0.003;
+        __im_compressor.release.value = 0.25;
+
+        __im_spatialOutput.connect(__im_compressor);
+        __im_compressor.connect(__im_audioCtx.destination);
+
+        // Apply saved or default spatial mode
+        var savedMode = localStorage.getItem("im_audio_mode") || "stereo";
+        __im_applySpatialMode(savedMode);
       }
 
-      source.connect(__im_bassFilter);
+      source.connect(__im_preampGain);
       __im_eqConnected.add(audioEl);
-
-      var saved = localStorage.getItem("im_eq_settings");
-      if (saved) {
-        try {
-          var eq = JSON.parse(saved);
-          if (typeof eq.bass === "number") __im_bassFilter.gain.value = eq.bass;
-          if (typeof eq.vocal === "number") __im_vocalFilter.gain.value = eq.vocal;
-          if (typeof eq.treble === "number") __im_trebleFilter.gain.value = eq.treble;
-        } catch(e){}
-      }
     } catch(err) {
-      console.warn("Equalizer notice:", err);
+      console.warn("Equalizer setup notice:", err);
     }
   }
+
+  window.__im_setVolumeBoost = function(percent) {
+    try {
+      var val = parseFloat(percent) || 100;
+      if (__im_preampGain) {
+        __im_preampGain.gain.value = Math.max(0.5, Math.min(2.5, val / 100));
+      }
+      localStorage.setItem("im_volume_boost", String(val));
+    } catch(e){}
+  };
+
+  window.__im_setBoosters = function(bassBoost, vocalBoost) {
+    try {
+      var bb = parseFloat(bassBoost) || 0;
+      var vb = parseFloat(vocalBoost) || 0;
+      if (__im_bassBoostFilter) __im_bassBoostFilter.gain.value = bb;
+      if (__im_vocalBoostFilter) __im_vocalBoostFilter.gain.value = vb;
+      localStorage.setItem("im_eq_bass_boost", String(bb));
+      localStorage.setItem("im_eq_vocal_boost", String(vb));
+    } catch(e){}
+  };
+
+  window.__im_setMultiBandEq = function(bands) {
+    try {
+      if (typeof bands !== "object" || !bands) return;
+      for (var key in bands) {
+        var g = parseFloat(bands[key]) || 0;
+        if (__im_eqFilters[key]) {
+          __im_eqFilters[key].gain.value = g;
+        }
+        localStorage.setItem("im_eq_band_" + key, String(g));
+      }
+    } catch(e){}
+  };
+
+  window.__im_setAudioMode = function(mode) {
+    try {
+      localStorage.setItem("im_audio_mode", String(mode));
+      __im_applySpatialMode(mode);
+    } catch(e){}
+  };
 
   window.__im_setEqualizer = function(bass, vocal, treble) {
     try {
       var b = parseFloat(bass) || 0;
       var v = parseFloat(vocal) || 0;
       var t = parseFloat(treble) || 0;
-      if (__im_bassFilter) __im_bassFilter.gain.value = b;
-      if (__im_vocalFilter) __im_vocalFilter.gain.value = v;
-      if (__im_trebleFilter) __im_trebleFilter.gain.value = t;
+      if (__im_eqFilters["bass"]) __im_eqFilters["bass"].gain.value = b;
+      if (__im_eqFilters["vocal"]) __im_eqFilters["vocal"].gain.value = v;
+      if (__im_eqFilters["treble"]) __im_eqFilters["treble"].gain.value = t;
       localStorage.setItem("im_eq_settings", JSON.stringify({ bass: b, vocal: v, treble: t }));
     } catch(e){}
   };
+
+  document.addEventListener("click", __im_resumeAudioContext, true);
+  document.addEventListener("touchstart", __im_resumeAudioContext, true);
 
   // Hook equalizer to all audio instances
   document.addEventListener("play", function(e) {
