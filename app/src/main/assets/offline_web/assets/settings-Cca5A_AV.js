@@ -11,10 +11,10 @@ shieldIcon=a(`shield`,[[`path`,{d:`M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z`,
 infoIcon=a(`info`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`inf1`}],[`path`,{d:`M12 16v-4`,key:`inf2`}],[`path`,{d:`M12 8h.01`,key:`inf3`}]]),
 fileTextIcon=a(`file-text`,[[`path`,{d:`M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z`,key:`ft1`}],[`path`,{d:`M14 2v4a2 2 0 0 0 2 2h4`,key:`ft2`}],[`path`,{d:`M10 9H8`,key:`ft3`}],[`path`,{d:`M16 13H8`,key:`ft4`}],[`path`,{d:`M16 17H8`,key:`ft5`}]]),
 closeIcon=a(`x`,[[`path`,{d:`M18 6 6 18`,key:`cx1`}],[`path`,{d:`m6 6 12 12`,key:`cx2`}]]);
-spatialIcon=a(`compass`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`cp1`}],[`polygon`,{points:`16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76`,key:`cp2`}]]);
-headphonesIcon=a(`headphones`,[[`path`,{d:`M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3`,key:`hp1`}]]);
-sparklesIcon=a(`sparkles`,[[`path`,{d:`m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z`,key:`sp1`}]]);
-slidersIcon=a(`sliders`,[[`line`,{x1:`4`,x2:`4`,y1:`21`,y2:`14`,key:`sl1`}],[`line`,{x1:`4`,x2:`4`,y1:`10`,y2:`3`,key:`sl2`}],[`line`,{x1:`12`,x2:`12`,y1:`21`,y2:`12`,key:`sl3`}],[`line`,{x1:`12`,x2:`12`,y1:`8`,y2:`3`,key:`sl4`}],[`line`,{x1:`20`,x2:`20`,y1:`21`,y2:`16`,key:`sl5`}],[`line`,{x1:`20`,x2:`20`,y1:`12`,y2:`3`,key:`sl6`}],[`line`,{x1:`1`,x2:`7`,y1:`14`,y2:`14`,key:`sl7`}],[`line`,{x1:`9`,x2:`15`,y1:`8`,y2:`8`,key:`sl8`}],[`line`,{x1:`17`,x2:`23`,y1:`16`,y2:`16`,key:`sl9`}]]);
+var spatialIcon=a(`compass`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`cp1`}],[`polygon`,{points:`16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76`,key:`cp2`}]]);
+var headphonesIcon=a(`headphones`,[[`path`,{d:`M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3`,key:`hp1`}]]);
+var sparklesIcon=a(`sparkles`,[[`path`,{d:`m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z`,key:`sp1`}]]);
+var slidersIcon=a(`sliders`,[[`line`,{x1:`4`,x2:`4`,y1:`21`,y2:`14`,key:`sl1`}],[`line`,{x1:`4`,x2:`4`,y1:`10`,y2:`3`,key:`sl2`}],[`line`,{x1:`12`,x2:`12`,y1:`21`,y2:`12`,key:`sl3`}],[`line`,{x1:`12`,x2:`12`,y1:`8`,y2:`3`,key:`sl4`}],[`line`,{x1:`20`,x2:`20`,y1:`21`,y2:`16`,key:`sl5`}],[`line`,{x1:`20`,x2:`20`,y1:`12`,y2:`3`,key:`sl6`}],[`line`,{x1:`1`,x2:`7`,y1:`14`,y2:`14`,key:`sl7`}],[`line`,{x1:`9`,x2:`15`,y1:`8`,y2:`8`,key:`sl8`}],[`line`,{x1:`17`,x2:`23`,y1:`16`,y2:`16`,key:`sl9`}]]);
 
 var g=n();
 var _k=_e(_ln());
@@ -48,6 +48,16 @@ function v(){
     air:parseFloat(localStorage.getItem(`im_eq_band_air`)||`0`)
   }));
   let [audioMode,setAudioMode]=(0,_k.useState)(()=>localStorage.getItem(`im_audio_mode`)||`stereo`);
+  let [remindersEnabled,setRemindersEnabled]=(0,_k.useState)(()=>{
+    try{
+      return window.Android&&typeof window.Android.getRemindersEnabled===`function`?window.Android.getRemindersEnabled():localStorage.getItem(`im_reminders_enabled`)!==`false`;
+    }catch{
+      return localStorage.getItem(`im_reminders_enabled`)!==`false`;
+    }
+  });
+  let [privacyModalOpen,setPrivacyModalOpen]=(0,_k.useState)(false);
+  let [licensesModalOpen,setLicensesModalOpen]=(0,_k.useState)(false);
+  let [aboutModalOpen,setAboutModalOpen]=(0,_k.useState)(false);
 
   let applyVolumeBoost=(val)=>{
     setVolumeBoost(val);
