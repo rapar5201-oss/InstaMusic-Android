@@ -141,3 +141,363 @@ main.flex-1 {
 .overflow-x-auto::-webkit-scrollbar {
   display: none !important;
 }
+
+
+/* ==========================================================================
+   INSTAMUSIC LIQUID GLASS DESIGN SYSTEM (Apple-inspired Frosted Glass UI)
+   ========================================================================== */
+
+/* Liquid Glass Root Variables */
+:root {
+  --im-glass-wallpaper: radial-gradient(circle at 20% 20%, #4338ca 0%, transparent 40%), radial-gradient(circle at 80% 30%, #06b6d4 0%, transparent 45%), radial-gradient(circle at 50% 80%, #7c3aed 0%, transparent 50%), linear-gradient(135deg, #0b0f19 0%, #1e1b4b 50%, #030712 100%);
+  --im-glass-wallpaper-blur: 10px;
+  --im-glass-tint: rgba(9, 13, 22, 0.58);
+  --im-glass-surface: rgba(255, 255, 255, 0.08);
+  --im-glass-surface-dark: rgba(14, 19, 31, 0.65);
+  --im-glass-border: rgba(255, 255, 255, 0.18);
+  --im-glass-border-light: rgba(255, 255, 255, 0.28);
+  --im-glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+  --im-glass-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.42);
+}
+
+/* Wallpaper Canvas and Tint Overlay */
+#im-glass-wallpaper-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -30;
+  background-image: var(--im-glass-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.4s ease, filter 0.4s ease;
+  pointer-events: none;
+}
+
+#im-glass-overlay-tint {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -29;
+  background: var(--im-glass-tint);
+  backdrop-filter: blur(var(--im-glass-wallpaper-blur));
+  -webkit-backdrop-filter: blur(var(--im-glass-wallpaper-blur));
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+  pointer-events: none;
+}
+
+/* Activated Liquid Glass Mode */
+.ui-liquid-glass #im-glass-wallpaper-layer,
+.ui-liquid-glass #im-glass-overlay-tint {
+  display: block !important;
+}
+
+.ui-liquid-glass body,
+.ui-liquid-glass html {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.ui-liquid-glass .bg-background {
+  background-color: transparent !important;
+}
+
+/* Liquid Glass Panels & Surfaces */
+.ui-liquid-glass .bg-surface,
+.ui-liquid-glass .bg-surface-2,
+.ui-liquid-glass .bg-card {
+  background-color: var(--im-glass-surface-dark) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border-color: var(--im-glass-border) !important;
+  box-shadow: var(--im-glass-shadow), var(--im-glass-highlight) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Floating Translucent Glass Dock (Bottom Navigation) */
+.ui-liquid-glass nav[aria-label="Main"] {
+  position: fixed !important;
+  bottom: 12px !important;
+  left: 14px !important;
+  right: 14px !important;
+  margin: 0 auto !important;
+  max-width: 520px !important;
+  border-radius: 9999px !important;
+  background: rgba(14, 18, 30, 0.72) !important;
+  border: 1px solid var(--im-glass-border-light) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(34px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+  padding: 6px 10px !important;
+  z-index: 50 !important;
+}
+
+/* Floating Frosted Glass Mini Player */
+.ui-liquid-glass div:has(> div button[aria-label="Open Now Playing"]) {
+  background: rgba(18, 24, 38, 0.78) !important;
+  border: 1px solid var(--im-glass-border-light) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), inset 0 1px 1.5px rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(32px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+}
+
+/* Glass Buttons & Interactive Elements */
+.ui-liquid-glass button:not(.no-glass) {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ui-liquid-glass button:active:not(.no-glass) {
+  transform: scale(0.96) !important;
+}
+
+/* Floating Glass Search Input */
+.ui-liquid-glass input[type="search"],
+.ui-liquid-glass input[type="text"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid var(--im-glass-border) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+.ui-liquid-glass input[type="search"]:focus,
+.ui-liquid-glass input[type="text"]:focus {
+  border-color: var(--im-glass-border-light) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), inset 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Glass Category Cards & Chips */
+.ui-liquid-glass .rounded-2xl,
+.ui-liquid-glass .rounded-3xl {
+  border-color: var(--im-glass-border) !important;
+}
+
+.ui-liquid-glass .rounded-full {
+  border-color: var(--im-glass-border) !important;
+}
+
+/* Glass Quick Studio Floating Badge */
+.im-glass-studio-trigger {
+  position: fixed;
+  bottom: 84px;
+  right: 16px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+  animation: imGlassFloat 3.5s ease-in-out infinite alternate;
+}
+
+.im-glass-studio-trigger:active {
+  transform: scale(0.92) !important;
+}
+
+@keyframes imGlassFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-4px); }
+}
+
+/* Liquid Glass Modal Sheet */
+.im-glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  animation: imFadeIn 0.25s ease-out;
+}
+
+.im-glass-modal-panel {
+  width: 100%;
+  max-width: 500px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 32px;
+  background: rgba(18, 24, 38, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  color: #ffffff;
+  padding: 24px;
+  animation: imSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes imFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes imSlideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ==========================================================================
+   LIQUID GLASS - SCREEN-BY-SCREEN SPECIALIZED STYLING
+   ========================================================================== */
+
+/* Enhanced typography contrast against custom wallpapers */
+.ui-liquid-glass h1,
+.ui-liquid-glass h2,
+.ui-liquid-glass h3,
+.ui-liquid-glass .font-extrabold,
+.ui-liquid-glass .font-bold {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+}
+
+.ui-liquid-glass p,
+.ui-liquid-glass span,
+.ui-liquid-glass .text-muted-foreground {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* Screen 1: Home Screen Glass Components */
+.ui-liquid-glass header {
+  background: rgba(12, 16, 28, 0.62) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Horizontal scrolling music cards */
+.ui-liquid-glass .group.snap-start,
+.ui-liquid-glass [class*="snap-start"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+  padding: 10px !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease !important;
+}
+
+.ui-liquid-glass .group.snap-start:active,
+.ui-liquid-glass [class*="snap-start"]:active {
+  transform: scale(0.96) !important;
+}
+
+/* Screen 2: Search Screen Floating Glass Bar & Categories */
+.ui-liquid-glass input[type="search"] {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 9999px !important;
+  padding: 12px 20px 12px 42px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+.ui-liquid-glass input[type="search"]:focus {
+  border-color: rgba(6, 182, 212, 0.8) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3), 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Category cards in Search */
+.ui-liquid-glass .grid [class*="rounded-2xl"],
+.ui-liquid-glass .grid [class*="rounded-xl"] {
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Screen 3: Your Library Glass Tabs & List Items */
+.ui-liquid-glass .overflow-hidden.rounded-2xl {
+  background: rgba(15, 20, 32, 0.65) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4) !important;
+}
+
+.ui-liquid-glass button.rounded-full[class*="bg-accent"],
+.ui-liquid-glass button.rounded-full[class*="bg-surface"] {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* Screen 4: Full-Screen Now Playing Music Player */
+.ui-liquid-glass div[class*="now-playing"],
+.ui-liquid-glass main:has(img[alt*="artwork"]),
+.ui-liquid-glass div[class*="max-w-md"]:has(button[aria-label*="Play"]) {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Glass album art container */
+.ui-liquid-glass img[alt*="artwork"],
+.ui-liquid-glass img[alt*="cover"] {
+  border-radius: 28px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Play/Pause Main Glass Button */
+.ui-liquid-glass button:has(svg.lucide-play),
+.ui-liquid-glass button:has(svg.lucide-pause) {
+  background: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease !important;
+}
+
+.ui-liquid-glass button:has(svg.lucide-play):active,
+.ui-liquid-glass button:has(svg.lucide-pause):active {
+  transform: scale(0.92) !important;
+}
+
+/* Glass Slider Track and Thumb */
+.ui-liquid-glass input[type="range"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  height: 6px !important;
+}
+
+.ui-liquid-glass input[type="range"]::-webkit-slider-thumb {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Glass Lyrics Container */
+.ui-liquid-glass div:has(> p[class*="lyrics"]),
+.ui-liquid-glass [class*="lyrics-container"] {
+  background: rgba(14, 18, 30, 0.6) !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  padding: 16px !important;
+}

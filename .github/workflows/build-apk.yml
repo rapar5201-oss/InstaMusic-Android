@@ -38,7 +38,7 @@ jobs:
             "versionCode": ${{ github.run_number }},
             "versionName": "1.0.${{ github.run_number }}",
             "apkUrl": "https://github.com/rapar5201-oss/InstaMusic-Android/releases/download/latest-apk/app-release.apk",
-            "releaseNotes": "Expanded Advanced Equalizer with 7-band parametric tuning, quantity of audio volume booster up to 200% with soft limiter, dedicated Bass & Vocal Boosters with quick presets, and 8 spatial audio modes (360 Spatial, 8D Audio, 3D, Stereo, Mono, Dolby Atmos, Binaural, Surround 5.1/7.1)."
+            "releaseNotes": "Dual UI System with Classic InstaMusic (Default) and Apple-inspired Liquid Glass UI, Customizable Wallpaper Engine with 6 built-in presets, gallery photo upload, blur and tint controls, floating glass dock, floating mini-player, and instant seamless switching without audio interruption."
           }
           EOF
 
@@ -56,7 +56,7 @@ jobs:
         with:
           tag_name: latest-apk
           name: InstaMusic latest APK (v1.0.${{ github.run_number }})
-          body: "InstaMusic Android release v1.0.${{ github.run_number }}: Expanded Advanced Equalizer with 7-band parametric tuning (Sub-bass, Bass, Low-mid, Vocals, Presence, Treble, Brilliance), quantity of audio volume booster up to 200% with hardware-accelerated soft limiter, dedicated Bass and Vocal Boosters with presets, and 8 spatial audio modes inside Settings: 360° Spatial Audio, 8D Audio, 3D Audio, Stereo Audio, Mono Audio, Dolby Atmos, Binaural Audio, and Surround Sound (5.1 / 7.1)."
+          body: "InstaMusic Android release v1.0.${{ github.run_number }}: Dual UI System featuring Classic InstaMusic (Default) and Apple-inspired Liquid Glass UI. Includes customizable wallpaper engine with 6 built-in presets, photo gallery upload with in-memory compressor, blur intensity and glass dimming sliders, floating glass dock, floating frosted mini-player capsule, glowing glass search and player controls, and live seamless switching in Settings and Welcome onboarding without interrupting playback."
           files: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/debug/app-debug.apk
