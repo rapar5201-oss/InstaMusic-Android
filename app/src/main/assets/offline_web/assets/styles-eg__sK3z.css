@@ -141,3 +141,381 @@ main.flex-1 {
 .overflow-x-auto::-webkit-scrollbar {
   display: none !important;
 }
+
+
+/* ==========================================================================
+   INSTAMUSIC 2026 FEATURE SUITE:
+   White Mode, Spotify Search UI, Sound Map, Track Battles, Smart Transitions,
+   Mood-to-Music, Sing Along, Fan Missions, Timeline, Playback Transfer,
+   Hardware Audio Lab (Bluetooth Speaker & Headphone Ear Protect), Dynamic Aura
+   ========================================================================== */
+
+/* 1. WHITE MODE / LIGHT THEME */
+html.light-mode,
+html.light-mode body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  --background: #ffffff !important;
+  --foreground: #0f172a !important;
+  --surface: #ffffff !important;
+  --surface-2: #f1f5f9 !important;
+  --border: #e2e8f0 !important;
+  --muted: #64748b !important;
+  --muted-foreground: #64748b !important;
+}
+
+html.light-mode .bg-background,
+html.light-mode [class*="bg-background"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html.light-mode .bg-surface {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light-mode .bg-surface-2 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light-mode .text-foreground {
+  color: #0f172a !important;
+}
+
+html.light-mode .text-muted-foreground {
+  color: #64748b !important;
+}
+
+html.light-mode .border-border {
+  border-color: #e2e8f0 !important;
+}
+
+html.light-mode header,
+html.light-mode nav[aria-label="Main"],
+html.light-mode aside {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light-mode .im-modal-sheet {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light-mode .im-modal-card {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html.light-mode .im-spotify-row:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+html.light-mode .im-spotify-row:active {
+  background-color: rgba(0, 0, 0, 0.09) !important;
+}
+html.light-mode .im-song-subtitle {
+  color: #64748b !important;
+}
+
+/* 2. SPOTIFY-STYLE SEARCH SONG ROWS (Borderless, comfortable, clean) */
+.im-spotify-row {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, transform 0.08s ease !important;
+  margin: 2px 0 !important;
+  width: 100% !important;
+  user-select: none !important;
+}
+
+.im-spotify-row:hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+.im-spotify-row:active {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  transform: scale(0.99) !important;
+}
+
+.im-spotify-row.is-active {
+  background-color: rgba(255, 87, 34, 0.1) !important;
+}
+
+.im-spotify-row.is-active .im-song-title {
+  color: #ff5722 !important;
+  font-weight: 700 !important;
+}
+
+.im-spotify-cover {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.im-spotify-cover img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.im-spotify-play-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: rgba(0, 0, 0, 0.45) !important;
+  opacity: 0 !important;
+  transition: opacity 0.15s ease !important;
+}
+
+.im-spotify-row:hover .im-spotify-play-overlay,
+.im-spotify-row.is-active .im-spotify-play-overlay {
+  opacity: 1 !important;
+}
+
+.im-spotify-info {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.im-song-title {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: inherit !important;
+}
+
+.im-song-subtitle {
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  color: #a1a1aa !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.im-spotify-action-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  color: #a1a1aa !important;
+  transition: color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.im-spotify-action-btn:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 3. LIGHTWEIGHT DYNAMIC TITLE CARD BACKGROUND CHANGING EFFECT */
+@keyframes im-ambient-aura-shift {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.14;
+    filter: blur(18px);
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.24;
+    filter: blur(24px);
+  }
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.14;
+    filter: blur(18px);
+  }
+}
+
+.im-dynamic-title-card-bg {
+  position: absolute !important;
+  inset: -8px !important;
+  border-radius: inherit !important;
+  background: linear-gradient(135deg, #ff5722 0%, #8b5cf6 30%, #06b6d4 70%, #ec4899 100%) !important;
+  background-size: 300% 300% !important;
+  animation: im-ambient-aura-shift 12s ease-in-out infinite !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  transform: translateZ(0) !important;
+  will-change: background-position, opacity !important;
+}
+
+/* 4. MODAL & SHEET ARCHITECTURE */
+.im-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background-color: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  animation: im-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@media (min-width: 640px) {
+  .im-modal-backdrop {
+    align-items: center !important;
+    padding: 24px !important;
+  }
+}
+
+.im-modal-sheet {
+  background-color: #0f141f !important;
+  color: #ffffff !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 24px 24px 0 0 !important;
+  width: 100% !important;
+  max-width: 580px !important;
+  max-height: 92vh !important;
+  overflow-y: auto !important;
+  padding: 20px 20px 32px !important;
+  box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.6) !important;
+  animation: im-slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+}
+
+@media (min-width: 640px) {
+  .im-modal-sheet {
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    max-height: 86vh !important;
+  }
+}
+
+@keyframes im-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes im-slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* 5. TRACK BATTLES */
+.im-battle-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.im-battle-card:hover {
+  border-color: rgba(255, 87, 34, 0.4);
+}
+.im-vs-badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff5722 0%, #e91e63 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: 0 0 16px rgba(255, 87, 34, 0.6);
+  flex-shrink: 0;
+}
+
+/* 6. SING ALONG / FULL SCREEN LYRICS */
+.im-lyrics-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  background: #080b11 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  animation: im-fade-in 0.25s ease-out !important;
+}
+
+.im-lyrics-line {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 12px 20px;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+  cursor: pointer;
+}
+
+.im-lyrics-line.active {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  transform: scale(1.02);
+  background: linear-gradient(90deg, rgba(255, 87, 34, 0.15) 0%, transparent 100%);
+  border-left: 4px solid #ff5722;
+  text-shadow: 0 0 20px rgba(255, 87, 34, 0.5);
+}
+
+/* 7. SOUND MAP CARDS */
+.im-sound-map-card {
+  position: relative;
+  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 20px;
+  padding: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.im-sound-map-card:hover {
+  border-color: #6366f1;
+  transform: translateY(-2px);
+}
+
+/* 8. HARDWARE AUDIO LAB MODES */
+.im-audio-mode-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.im-audio-mode-pill.active {
+  background: rgba(255, 87, 34, 0.18);
+  border-color: #ff5722;
+  color: #ff5722;
+  box-shadow: 0 0 12px rgba(255, 87, 34, 0.3);
+}
+
+/* 9. FAST ANIMATIONS & TOUCH OPTIMIZATION */
+* {
+  -webkit-tap-highlight-color: transparent !important;
+}

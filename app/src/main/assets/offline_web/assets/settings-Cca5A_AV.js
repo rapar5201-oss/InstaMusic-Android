@@ -150,6 +150,8 @@ function v(){
       if(key===`darkTheme`){
         if(val){root.classList.add(`dark`);root.classList.remove(`light`);}
         else{root.classList.remove(`dark`);root.classList.add(`light`);}
+      }else if(key===`whiteMode`){
+        if(window.__im_toggleWhiteMode)window.__im_toggleWhiteMode(val);
       }else if(key===`reduceMotion`){
         if(val)root.classList.add(`reduce-motion`);
         else root.classList.remove(`reduce-motion`);
@@ -211,6 +213,7 @@ function v(){
     {title:`Animated artwork`,sub:`Enable subtle motion effects on the player`,type:`switch`,key:`animatedArtwork`,default:true},
     {title:`Reduce motion`,sub:`Minimize animations and transitions`,type:`switch`,key:`reduceMotion`},
     {title:`Dark theme`,sub:`Use a darker interface`,type:`switch`,key:`darkTheme`,default:true},
+    {title:`White Mode (Light Theme)`,sub:`Switch to clean white aesthetic with high-contrast text`,type:`switch`,key:`whiteMode`,default:false},
     {title:`High contrast`,sub:`Increase contrast for readability`,type:`switch`,key:`highContrast`},
     {title:`Large text`,sub:`Use larger labels and controls`,type:`switch`,key:`largeText`},
     {title:`Haptic seek feedback`,sub:`Vibrate while seeking`,type:`switch`,key:`hapticSeek`},
@@ -447,6 +450,97 @@ function v(){
                   (0,g.jsx)(`span`,{children:`100% Standard`}),
                   (0,g.jsx)(`span`,{children:`150% High`}),
                   (0,g.jsx)(`span`,{className:`text-brand-orange font-semibold`,children:`200% Max Boost`})
+                ]
+              })
+            ]
+          })
+        ]
+      }),
+
+      // Hardware Audio Profiles (Bluetooth Speaker vs Headphones Ear Protection)
+      (0,g.jsxs)(`div`,{
+        className:`mx-4 mt-4 rounded-3xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/10 via-surface to-transparent p-5 shadow-lg`,
+        children:[
+          (0,g.jsxs)(`div`,{
+            className:`flex items-center justify-between pb-3 border-b border-border`,
+            children:[
+              (0,g.jsxs)(`div`,{
+                className:`flex items-center gap-2.5`,
+                children:[
+                  (0,g.jsx)(`span`,{className:`text-xl`,children:`🎧`}),
+                  (0,g.jsxs)(`div`,{
+                    children:[
+                      (0,g.jsx)(`h3`,{className:`text-sm font-extrabold text-foreground`,children:`Hardware Audio Profile`}),
+                      (0,g.jsx)(`p`,{className:`text-xs text-muted-foreground`,children:`Tailored DSP for Bluetooth speakers & headphones`})
+                    ]
+                  })
+                ]
+              }),
+              (0,g.jsx)(`button`,{
+                onClick:()=>window.__im_openAudioLab&&window.__im_openAudioLab(),
+                className:`rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-bold text-indigo-400 hover:bg-indigo-500/25 active:scale-95`,
+                children:`Audio Lab →`
+              })
+            ]
+          }),
+          (0,g.jsxs)(`div`,{
+            className:`grid grid-cols-1 gap-2.5 mt-3`,
+            children:[
+              (0,g.jsxs)(`button`,{
+                onClick:()=>window.__im_setAudioDeviceProfile&&window.__im_setAudioDeviceProfile(`bluetooth_speaker`),
+                className:`flex items-center justify-between p-3 rounded-2xl border border-border bg-surface hover:bg-accent text-left active:scale-[0.99] transition`,
+                children:[
+                  (0,g.jsxs)(`div`,{
+                    className:`flex items-center gap-3`,
+                    children:[
+                      (0,g.jsx)(`span`,{className:`text-2xl`,children:`🔊`}),
+                      (0,g.jsxs)(`div`,{
+                        children:[
+                          (0,g.jsx)(`div`,{className:`text-sm font-bold text-foreground`,children:`Bluetooth Speaker (Bass Boost)`}),
+                          (0,g.jsx)(`div`,{className:`text-xs text-muted-foreground`,children:`+8.5dB Sub-Bass Punch & Dynamic Speaker Compressor`})
+                        ]
+                      })
+                    ]
+                  }),
+                  (0,g.jsx)(`span`,{className:`text-xs font-bold text-brand-orange bg-brand-orange/10 px-2.5 py-1 rounded-full`,children:`Select`})
+                ]
+              }),
+              (0,g.jsxs)(`button`,{
+                onClick:()=>window.__im_setAudioDeviceProfile&&window.__im_setAudioDeviceProfile(`headphone_safe`),
+                className:`flex items-center justify-between p-3 rounded-2xl border border-border bg-surface hover:bg-accent text-left active:scale-[0.99] transition`,
+                children:[
+                  (0,g.jsxs)(`div`,{
+                    className:`flex items-center gap-3`,
+                    children:[
+                      (0,g.jsx)(`span`,{className:`text-2xl`,children:`🎧`}),
+                      (0,g.jsxs)(`div`,{
+                        children:[
+                          (0,g.jsx)(`div`,{className:`text-sm font-bold text-foreground`,children:`Headphones (Ear Protection & Safety)`}),
+                          (0,g.jsx)(`div`,{className:`text-xs text-muted-foreground`,children:`Cuts Bass Rumble, 85dB Safe Limiter & Anti-Fatigue Notch`})
+                        ]
+                      })
+                    ]
+                  }),
+                  (0,g.jsx)(`span`,{className:`text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full`,children:`Select`})
+                ]
+              }),
+              (0,g.jsxs)(`button`,{
+                onClick:()=>window.__im_setAudioDeviceProfile&&window.__im_setAudioDeviceProfile(`standard`),
+                className:`flex items-center justify-between p-3 rounded-2xl border border-border bg-surface hover:bg-accent text-left active:scale-[0.99] transition`,
+                children:[
+                  (0,g.jsxs)(`div`,{
+                    className:`flex items-center gap-3`,
+                    children:[
+                      (0,g.jsx)(`span`,{className:`text-2xl`,children:`🎵`}),
+                      (0,g.jsxs)(`div`,{
+                        children:[
+                          (0,g.jsx)(`div`,{className:`text-sm font-bold text-foreground`,children:`Standard Balanced Reference`}),
+                          (0,g.jsx)(`div`,{className:`text-xs text-muted-foreground`,children:`Flat studio calibration`})
+                        ]
+                      })
+                    ]
+                  }),
+                  (0,g.jsx)(`span`,{className:`text-xs font-bold text-muted-foreground bg-secondary px-2.5 py-1 rounded-full`,children:`Default`})
                 ]
               })
             ]

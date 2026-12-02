@@ -104,7 +104,156 @@ notifsOpen&&(0,k.jsxs)(`div`,{
       unreadNotifsCount>0&&(0,k.jsx)(`span`,{className:`absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-brand-magenta ring-2 ring-background animate-pulse`})
     ]
   }),
-  (0,k.jsx)(t,{to:`/search`,"aria-label":`Search`,className:`grid h-10 w-10 place-items-center rounded-full hover:bg-accent`,children:(0,k.jsx)(a,{className:`h-5 w-5`})}),(0,k.jsx)(t,{to:`/settings`,"aria-label":`Settings`,className:`grid h-10 w-10 place-items-center rounded-full hover:bg-accent`,children:(0,k.jsx)(S,{className:`h-5 w-5`})}),(0,k.jsx)(t,{to:`/profile`,"aria-label":`Profile`,children:(0,k.jsx)(b,{name:e.profile.name,src:e.profile.avatar,tone:`bg-brand-gradient`,className:`h-9 w-9 ring-brand`})})]})]}),(0,k.jsxs)(`div`,{className:`flex items-end justify-between px-4 pt-3`,children:[(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`p`,{className:`text-sm text-muted-foreground`,children:[N,`,`]}),(0,k.jsx)(`h1`,{className:`text-2xl font-extrabold`,children:e.profile.name})]}),(0,k.jsxs)(t,{to:`/welcome`,className:`flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold hover:bg-accent`,children:[(0,k.jsx)(S,{className:`h-3.5 w-3.5`}),`Tastes`]})]}),(0,k.jsx)(`div`,{className:`mt-4`,children:(0,k.jsx)(s,{items:R,value:z,onChange:B})}),z===`For You`&&(0,k.jsxs)(k.Fragment,{children:[J&&(0,k.jsxs)(`div`,{className:`relative mx-4 mt-5 overflow-hidden rounded-3xl border border-border animate-in fade-in zoom-in-95 duration-500`,children:[(0,k.jsx)(`img`,{src:J.cover,alt:``,className:`absolute inset-0 h-full w-full scale-125 object-cover opacity-50 blur-2xl`}),(0,k.jsxs)(`div`,{className:`relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4`,children:[(0,k.jsx)(`img`,{src:J.cover,alt:J.title,className:`h-28 w-28 rounded-2xl object-cover shadow-glow`}),(0,k.jsxs)(`div`,{className:`min-w-0`,children:[(0,k.jsx)(`p`,{className:`text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-orange`,children:`Picked for you`}),(0,k.jsx)(`p`,{className:`mt-1 line-clamp-2 text-lg font-extrabold leading-tight`,children:J.title}),(0,k.jsxs)(`button`,{onClick:()=>e.play(J.id,(V.data??H.data??[]).map(e=>e.id)),className:`mt-3 flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background transition active:scale-95`,children:[(0,k.jsx)(n,{className:`h-4 w-4 fill-current`}),`Play mix`]})]})]})]}),(0,k.jsxs)(t,{to:`/discover`,className:`mx-4 mt-5 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4 hover:bg-accent`,children:[(0,k.jsx)(`span`,{className:`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-gradient text-primary-foreground`,children:(0,k.jsx)(C,{className:`h-5 w-5`})}),(0,k.jsxs)(`span`,{className:`min-w-0`,children:[(0,k.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`block font-bold`,children:`AI Mood Mix`}),(0,k.jsx)(`span`,{className:`rounded-full bg-brand-orange/20 border border-brand-orange/40 px-2 py-0.5 text-[10px] font-bold text-brand-orange`,children:`📛 Coming Soon`})]}),(0,k.jsx)(`span`,{className:`block truncate text-xs text-muted-foreground`,children:`Describe your vibe — get a playlist instantly`})]})]}),K.length>0&&(0,k.jsx)(P,{title:`Your playlists lately`,items:K.map(e=>({q:e.q,cover:e.cover}))}),U.length>0&&(0,k.jsx)(M,{title:`Songs you've been hearing`,songs:U.slice(0,12)}),(0,k.jsx)(M,{title:`New releases`,songs:G.data??[],loading:G.isLoading}),(0,k.jsx)(M,{title:`📻 Golden Oldies & Evergreen Hits`,songs:oldHitsQ.data??[],loading:oldHitsQ.isLoading}),(0,k.jsx)(M,{title:`🎼 90s & 2000s Nostalgia Rewind`,songs:bollywood90sQ.data??[],loading:bollywood90sQ.isLoading}),(0,k.jsx)(M,{title:`👑 Maestro Ilaiyaraaja & SPB Classics`,songs:ilaiyaraajaQ.data??[],loading:ilaiyaraajaQ.isLoading}),(0,k.jsx)(M,{title:`🌟 Kishore Kumar & Lata Golden Era`,songs:kishoreQ.data??[],loading:kishoreQ.isLoading}),(0,k.jsx)(M,{title:`🎸 All-Time Legends & Global Classics`,songs:legendsQ.data??[],loading:legendsQ.isLoading}),(0,k.jsx)(P,{title:`Playlists for every vibe`,items:D.map(e=>({q:e}))}),(0,k.jsx)(P,{title:`Movie playlists`,items:T(m).map(e=>({q:`${e} movie`}))}),(0,k.jsx)(M,{title:`From your favourite artists`,songs:V.data??[],loading:V.isLoading}),m.map(e=>(0,k.jsx)(F,{lang:e},e)),(Array.isArray(y)?y:["Chill","Energy","Romantic"]).slice(0,3).map(e=>(0,k.jsx)(I,{mood:e,langs:m},e)),!V.isLoading&&!H.isLoading&&!J&&(0,k.jsxs)(`div`,{className:`mx-4 mt-6 rounded-2xl border border-border bg-surface p-5 text-center`,children:[(0,k.jsx)(`p`,{className:`font-semibold`,children:`Songs are taking a moment to load`}),(0,k.jsx)(`p`,{className:`mt-1 text-sm text-muted-foreground`,children:`Pull down to refresh, or tap below.`}),(0,k.jsx)(`button`,{onClick:()=>{V.refetch(),H.refetch()},className:`mt-3 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background`,children:`Try again`})]}),(0,k.jsx)(_,{title:`Top charts worldwide`}),(0,k.jsx)(`div`,{children:(H.data??[]).slice(0,10).map((e,t,n)=>(0,k.jsx)(o,{song:e,index:t+1,queue:n.map(e=>e.id)},e.id))})]}),z===`Old Hits 📻`&&(0,k.jsxs)(k.Fragment,{children:[
+  (0,k.jsx)(t,{to:`/search`,"aria-label":`Search`,className:`grid h-10 w-10 place-items-center rounded-full hover:bg-accent`,children:(0,k.jsx)(a,{className:`h-5 w-5`})}),(0,k.jsx)(t,{to:`/settings`,"aria-label":`Settings`,className:`grid h-10 w-10 place-items-center rounded-full hover:bg-accent`,children:(0,k.jsx)(S,{className:`h-5 w-5`})}),(0,k.jsx)(t,{to:`/profile`,"aria-label":`Profile`,children:(0,k.jsx)(b,{name:e.profile.name,src:e.profile.avatar,tone:`bg-brand-gradient`,className:`h-9 w-9 ring-brand`})})]})]}),(0,k.jsxs)(`div`,{className:`flex items-end justify-between px-4 pt-3`,children:[(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`p`,{className:`text-sm text-muted-foreground`,children:[N,`,`]}),(0,k.jsx)(`h1`,{className:`text-2xl font-extrabold`,children:e.profile.name})]}),(0,k.jsxs)(t,{to:`/welcome`,className:`flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold hover:bg-accent`,children:[(0,k.jsx)(S,{className:`h-3.5 w-3.5`}),`Tastes`]})]}),(0,k.jsx)(`div`,{className:`mt-4`,children:(0,k.jsx)(s,{items:R,value:z,onChange:B})}),z===`For You`&&(0,k.jsxs)(k.Fragment,{children:[J&&(0,k.jsxs)(`div`,{className:`relative mx-4 mt-5 overflow-hidden rounded-3xl border border-border animate-in fade-in zoom-in-95 duration-500`,children:[(0,k.jsx)(`img`,{src:J.cover,alt:``,className:`absolute inset-0 h-full w-full scale-125 object-cover opacity-50 blur-2xl`}),(0,k.jsxs)(`div`,{className:`relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4`,children:[(0,k.jsx)(`img`,{src:J.cover,alt:J.title,className:`h-28 w-28 rounded-2xl object-cover shadow-glow`}),(0,k.jsxs)(`div`,{className:`min-w-0`,children:[(0,k.jsx)(`p`,{className:`text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-orange`,children:`Picked for you`}),(0,k.jsx)(`p`,{className:`mt-1 line-clamp-2 text-lg font-extrabold leading-tight`,children:J.title}),(0,k.jsxs)(`button`,{onClick:()=>e.play(J.id,(V.data??H.data??[]).map(e=>e.id)),className:`mt-3 flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background transition active:scale-95`,children:[(0,k.jsx)(n,{className:`h-4 w-4 fill-current`}),`Play mix`]})]})]})]}),(0,k.jsxs)(`div`,{
+  onClick:e=>{e.preventDefault();window.__im_openMoodToMusicModal&&window.__im_openMoodToMusicModal()},
+  className:`mx-4 mt-5 flex items-center gap-3 rounded-2xl border border-brand-orange/30 bg-gradient-to-r from-brand-orange/15 via-pink-500/10 to-surface p-4 hover:bg-accent cursor-pointer active:scale-[0.99] transition shadow-md`,
+  children:[
+    (0,k.jsx)(`span`,{className:`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-gradient text-primary-foreground shadow-sm`,children:(0,k.jsx)(C,{className:`h-5 w-5`})}),
+    (0,k.jsxs)(`span`,{className:`min-w-0 flex-1`,children:[
+      (0,k.jsxs)(`div`,{className:`flex items-center gap-2`,children:[
+        (0,k.jsx)(`span`,{className:`block font-bold`,children:`Mood-to-Music Engine`}),
+        (0,k.jsx)(`span`,{className:`rounded-full bg-brand-orange/20 border border-brand-orange/40 px-2 py-0.5 text-[10px] font-bold text-brand-orange`,children:`✨ Active Now`})
+      ]}),
+      (0,k.jsx)(`span`,{className:`block truncate text-xs text-muted-foreground mt-0.5`,children:`Describe your vibe — get an instant personalized playlist`})
+    ]}),
+    (0,k.jsx)(`span`,{className:`text-xs font-bold text-brand-orange shrink-0 bg-brand-orange/15 px-3 py-1 rounded-full border border-brand-orange/30`,children:`Generate`})
+  ]
+}),
+
+// B. TRACK BATTLES SECTION
+(0,k.jsxs)(`div`,{className:`mt-6`,children:[
+  (0,k.jsxs)(`div`,{className:`flex items-center justify-between px-4 mb-2.5`,children:[
+    (0,k.jsxs)(`div`,{children:[
+      (0,k.jsx)(`h2`,{className:`text-lg font-extrabold text-foreground tracking-tight`,children:`⚔️ Track Battles`}),
+      (0,k.jsx)(`p`,{className:`text-xs text-muted-foreground`,children:`Two songs. One winner. Vote now.`})
+    ]}),
+    (0,k.jsx)(`button`,{
+      onClick:()=>window.__im_openTrackBattlesModal&&window.__im_openTrackBattlesModal(),
+      className:`text-xs font-bold text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full border border-brand-orange/30 hover:bg-brand-orange/20`,
+      children:`View All →`
+    })
+  ]}),
+  (0,k.jsx)(`div`,{className:`flex gap-3 px-4 overflow-x-auto pb-2 overflow-x-auto`,children:[
+    { id:`b1`, s1:`FA FA FA`, a1:`Sai Abhyankkar`, c1:`https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300`, s2:`Veezha Veera`, a2:`G.V. Prakash`, c2:`https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300`, p1:64, p2:36, t:`Ends in 4h` },
+    { id:`b2`, s1:`Illuminati`, a1:`Sushin Shyam`, c1:`https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300`, s2:`Tauba Tauba`, a2:`Karan Aujla`, c2:`https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300`, p1:53, p2:47, t:`Ends in 6h` }
+  ].map(b=>(0,k.jsxs)(`div`,{
+    key:b.id,
+    className:`w-[290px] shrink-0 rounded-2xl border border-border bg-surface p-3.5 shadow-sm`,
+    children:[
+      (0,k.jsxs)(`div`,{className:`flex items-center justify-between text-[11px] mb-2`,children:[
+        (0,k.jsx)(`span`,{className:`font-bold text-brand-orange uppercase tracking-wider`,children:`🔥 Live Vote`}),
+        (0,k.jsx)(`span`,{className:`text-muted-foreground`,children:b.t})
+      ]}),
+      (0,k.jsxs)(`div`,{className:`grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center`,children:[
+        (0,k.jsxs)(`div`,{children:[
+          (0,k.jsx)(`img`,{src:b.c1,alt:``,className:`w-14 h-14 rounded-xl object-cover mx-auto mb-1.5 shadow-sm`}),
+          (0,k.jsx)(`div`,{className:`text-xs font-bold truncate`,children:b.s1}),
+          (0,k.jsx)(`div`,{className:`text-[10px] text-muted-foreground truncate`,children:b.a1}),
+          (0,k.jsx)(`button`,{
+            onClick:()=>window.__im_voteBattle&&window.__im_voteBattle(b.id, `A`),
+            className:`mt-2 w-full py-1 rounded-lg bg-brand-orange text-white text-[11px] font-bold shadow-sm`,
+            children:`Vote`
+          })
+        ]}),
+        (0,k.jsx)(`div`,{className:`im-vs-badge`,children:`VS`}),
+        (0,k.jsxs)(`div`,{children:[
+          (0,k.jsx)(`img`,{src:b.c2,alt:``,className:`w-14 h-14 rounded-xl object-cover mx-auto mb-1.5 shadow-sm`}),
+          (0,k.jsx)(`div`,{className:`text-xs font-bold truncate`,children:b.s2}),
+          (0,k.jsx)(`div`,{className:`text-[10px] text-muted-foreground truncate`,children:b.a2}),
+          (0,k.jsx)(`button`,{
+            onClick:()=>window.__im_voteBattle&&window.__im_voteBattle(b.id, `B`),
+            className:`mt-2 w-full py-1 rounded-lg bg-secondary text-secondary-foreground text-[11px] font-bold border border-border`,
+            children:`Vote`
+          })
+        ]})
+      ]}),
+      (0,k.jsxs)(`div`,{className:`mt-3 flex items-center justify-between text-[11px] text-muted-foreground font-semibold`,children:[
+        (0,k.jsxs)(`span`,{children:[b.p1,`%`]}),
+        (0,k.jsxs)(`span`,{children:[b.p2,`%`]})
+      ]}),
+      (0,k.jsxs)(`div`,{className:`mt-1 h-1.5 w-full rounded-full bg-border overflow-hidden flex`,children:[
+        (0,k.jsx)(`div`,{style:{width:`${b.p1}%`},className:`bg-brand-orange h-full`}),
+        (0,k.jsx)(`div`,{style:{width:`${b.p2}%`},className:`bg-indigo-500 h-full`})
+      ]})
+    ]
+  }))})
+]}),
+
+// F. FAN MISSIONS SECTION
+(0,k.jsxs)(`div`,{className:`mt-6`,children:[
+  (0,k.jsxs)(`div`,{className:`flex items-center justify-between px-4 mb-2.5`,children:[
+    (0,k.jsxs)(`div`,{children:[
+      (0,k.jsx)(`h2`,{className:`text-lg font-extrabold text-foreground tracking-tight`,children:`🎯 Fan Missions`}),
+      (0,k.jsx)(`p`,{className:`text-xs text-muted-foreground`,children:`Unlock VIP badges from followed artists`})
+    ]}),
+    (0,k.jsx)(`button`,{
+      onClick:()=>window.__im_openFanMissionsModal&&window.__im_openFanMissionsModal(),
+      className:`text-xs font-bold text-brand-orange bg-brand-orange/10 px-3 py-1 rounded-full border border-brand-orange/30 hover:bg-brand-orange/20`,
+      children:`All Missions →`
+    })
+  ]}),
+  (0,k.jsx)(`div`,{className:`flex gap-3 px-4 overflow-x-auto pb-2 overflow-x-auto`,children:[
+    { title:`Stream 5 Sushin Shyam Hits`, artist:`Sushin Shyam`, prog:`3 / 5 songs`, badge:`Gold Fan Badge`, time:`2d left` },
+    { title:`Sai Abhyankkar Viral Run`, artist:`Sai Abhyankkar`, prog:`1 / 3 songs`, badge:`VIP Streak Badge`, time:`4d left` }
+  ].map((m,idx)=>(0,k.jsxs)(`div`,{
+    key:idx,
+    className:`w-[260px] shrink-0 rounded-2xl border border-border bg-surface p-3.5 shadow-sm flex flex-col justify-between`,
+    children:[
+      (0,k.jsxs)(`div`,{children:[
+        (0,k.jsxs)(`div`,{className:`flex items-center justify-between text-[11px] mb-1.5`,children:[
+          (0,k.jsx)(`span`,{className:`font-bold text-brand-orange`,children:m.artist}),
+          (0,k.jsx)(`span`,{className:`text-muted-foreground`,children:m.time})
+        ]}),
+        (0,k.jsx)(`h4`,{className:`text-sm font-bold text-foreground leading-snug`,children:m.title}),
+        (0,k.jsxs)(`p`,{className:`text-xs text-muted-foreground mt-1`,children:[`Reward: `,m.badge]})
+      ]}),
+      (0,k.jsxs)(`div`,{className:`mt-3 flex items-center justify-between`,children:[
+        (0,k.jsx)(`span`,{className:`text-[11px] font-bold text-muted-foreground`,children:m.prog}),
+        (0,k.jsx)(`button`,{
+          onClick:()=>window.__im_openFanMissionsModal&&window.__im_openFanMissionsModal(),
+          className:`px-3 py-1 rounded-full bg-foreground text-background text-xs font-bold`,
+          children:`Join`
+        })
+      ]})
+    ]
+  }))})
+]}),
+
+// A. SOUND MAP DISCOVERY PREVIEW ON HOME
+(0,k.jsxs)(`div`,{className:`mt-6`,children:[
+  (0,k.jsxs)(`div`,{className:`flex items-center justify-between px-4 mb-2.5`,children:[
+    (0,k.jsxs)(`div`,{children:[
+      (0,k.jsx)(`h2`,{className:`text-lg font-extrabold text-foreground tracking-tight`,children:`🌍 Sound Map Discovery`}),
+      (0,k.jsx)(`p`,{className:`text-xs text-muted-foreground`,children:`Top charts and viral trends across borders`})
+    ]}),
+    (0,k.jsx)(`button`,{
+      onClick:()=>window.__im_openSoundMap&&window.__im_openSoundMap("India"),
+      className:`text-xs font-bold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/30 hover:bg-indigo-500/20`,
+      children:`Explore Map →`
+    })
+  ]}),
+  (0,k.jsx)(`div`,{className:`flex gap-2 px-4 overflow-x-auto pb-2 overflow-x-auto`,children:[
+    { country:`India`, flag:`🇮🇳`, genre:`Malayalam & Tamil Hits` },
+    { country:`United States`, flag:`🇺🇸`, genre:`Hip-Hop & R&B` },
+    { country:`United Kingdom`, flag:`🇬🇧`, genre:`UK Drill & Grime` },
+    { country:`South Korea`, flag:`🇰🇷`, genre:`K-Pop & K-R&B` },
+    { country:`Japan`, flag:`🇯🇵`, genre:`J-Pop & Anime OST` },
+    { country:`Nigeria`, flag:`🇳🇬`, genre:`Afrobeats & Amapiano` },
+    { country:`Brazil`, flag:`🇧🇷`, genre:`Brazilian Funk & Bossa` },
+    { country:`Spain & Latin`, flag:`🇪🇸`, genre:`Reggaeton & Latin Pop` }
+  ].map(c=>(0,k.jsxs)(`button`,{
+    key:c.country,
+    onClick:()=>window.__im_openSoundMap&&window.__im_openSoundMap(c.country),
+    className:`shrink-0 flex items-center gap-2 rounded-2xl border border-border bg-surface px-3.5 py-2.5 text-left hover:bg-accent active:scale-95 transition shadow-sm`,
+    children:[
+      (0,k.jsx)(`span`,{className:`text-2xl`,children:c.flag}),
+      (0,k.jsxs)(`div`,{children:[
+        (0,k.jsx)(`div`,{className:`text-xs font-bold text-foreground`,children:c.country}),
+        (0,k.jsx)(`div`,{className:`text-[10px] text-muted-foreground`,children:c.genre})
+      ]})
+    ]
+  }))})
+]}),K.length>0&&(0,k.jsx)(P,{title:`Your playlists lately`,items:K.map(e=>({q:e.q,cover:e.cover}))}),U.length>0&&(0,k.jsx)(M,{title:`Songs you've been hearing`,songs:U.slice(0,12)}),(0,k.jsx)(M,{title:`New releases`,songs:G.data??[],loading:G.isLoading}),(0,k.jsx)(M,{title:`📻 Golden Oldies & Evergreen Hits`,songs:oldHitsQ.data??[],loading:oldHitsQ.isLoading}),(0,k.jsx)(M,{title:`🎼 90s & 2000s Nostalgia Rewind`,songs:bollywood90sQ.data??[],loading:bollywood90sQ.isLoading}),(0,k.jsx)(M,{title:`👑 Maestro Ilaiyaraaja & SPB Classics`,songs:ilaiyaraajaQ.data??[],loading:ilaiyaraajaQ.isLoading}),(0,k.jsx)(M,{title:`🌟 Kishore Kumar & Lata Golden Era`,songs:kishoreQ.data??[],loading:kishoreQ.isLoading}),(0,k.jsx)(M,{title:`🎸 All-Time Legends & Global Classics`,songs:legendsQ.data??[],loading:legendsQ.isLoading}),(0,k.jsx)(P,{title:`Playlists for every vibe`,items:D.map(e=>({q:e}))}),(0,k.jsx)(P,{title:`Movie playlists`,items:T(m).map(e=>({q:`${e} movie`}))}),(0,k.jsx)(M,{title:`From your favourite artists`,songs:V.data??[],loading:V.isLoading}),m.map(e=>(0,k.jsx)(F,{lang:e},e)),(Array.isArray(y)?y:["Chill","Energy","Romantic"]).slice(0,3).map(e=>(0,k.jsx)(I,{mood:e,langs:m},e)),!V.isLoading&&!H.isLoading&&!J&&(0,k.jsxs)(`div`,{className:`mx-4 mt-6 rounded-2xl border border-border bg-surface p-5 text-center`,children:[(0,k.jsx)(`p`,{className:`font-semibold`,children:`Songs are taking a moment to load`}),(0,k.jsx)(`p`,{className:`mt-1 text-sm text-muted-foreground`,children:`Pull down to refresh, or tap below.`}),(0,k.jsx)(`button`,{onClick:()=>{V.refetch(),H.refetch()},className:`mt-3 rounded-full bg-foreground px-4 py-2 text-sm font-bold text-background`,children:`Try again`})]}),(0,k.jsx)(_,{title:`Top charts worldwide`}),(0,k.jsx)(`div`,{children:(H.data??[]).slice(0,10).map((e,t,n)=>(0,k.jsx)(o,{song:e,index:t+1,queue:n.map(e=>e.id)},e.id))})]}),z===`Old Hits 📻`&&(0,k.jsxs)(k.Fragment,{children:[
   (0,k.jsxs)(`div`,{className:`relative mx-4 mt-4 overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-950/60 via-surface to-background p-5 shadow-2xl`,children:[
     (0,k.jsxs)(`div`,{className:`flex items-center gap-3`,children:[
       (0,k.jsx)(`span`,{className:`grid h-12 w-12 place-items-center rounded-2xl bg-amber-500/20 text-2xl`,children:`📻`}),
