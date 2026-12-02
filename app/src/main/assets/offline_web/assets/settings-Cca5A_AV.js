@@ -459,7 +459,7 @@ function v(){
 
       // Hardware Audio Profiles (Bluetooth Speaker vs Headphones Ear Protection)
       (0,g.jsxs)(`div`,{
-        className:`mx-4 mt-4 rounded-3xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/10 via-surface to-transparent p-5 shadow-lg`,
+        className:`mx-4 mt-4 rounded-3xl border border-brand-orange/30 bg-gradient-to-r from-brand-orange/10 via-surface to-transparent p-5 shadow-lg`,
         children:[
           (0,g.jsxs)(`div`,{
             className:`flex items-center justify-between pb-3 border-b border-border`,
@@ -478,7 +478,7 @@ function v(){
               }),
               (0,g.jsx)(`button`,{
                 onClick:()=>window.__im_openAudioLab&&window.__im_openAudioLab(),
-                className:`rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-bold text-indigo-400 hover:bg-indigo-500/25 active:scale-95`,
+                className:`rounded-full bg-brand-orange/15 px-3 py-1 text-xs font-bold text-brand-orange hover:bg-brand-orange/25 active:scale-95`,
                 children:`Audio Lab →`
               })
             ]
@@ -521,7 +521,7 @@ function v(){
                       })
                     ]
                   }),
-                  (0,g.jsx)(`span`,{className:`text-xs font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-full`,children:`Select`})
+                  (0,g.jsx)(`span`,{className:`text-xs font-bold text-brand-orange bg-brand-orange-500/10 px-2.5 py-1 rounded-full`,children:`Select`})
                 ]
               }),
               (0,g.jsxs)(`button`,{

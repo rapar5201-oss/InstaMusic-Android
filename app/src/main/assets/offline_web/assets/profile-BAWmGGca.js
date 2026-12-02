@@ -8,8 +8,8 @@ import{n as e}from"./rolldown-runtime-CbXtAM7H.js";import{Dt as t,It as n,Tt as 
       (0,g.jsx)(`span`,{className:`text-[11px] font-bold text-brand-orange uppercase tracking-wider`,children:`📅 Daily Activity`}),
       (0,g.jsx)(`button`,{onClick:()=>window.__im_openTimelineModal&&window.__im_openTimelineModal(),className:`text-xs font-bold text-brand-orange hover:underline`,children:`Detailed View →`})
     ]}),
-    (0,g.jsx)(`div`,{className:`text-xl font-extrabold text-foreground`,children:`18 tracks • 1h 14m`}),
-    (0,g.jsx)(`div`,{className:`text-xs text-muted-foreground mt-0.5`,children:`Peak listening: 90s Nostalgia & South Melodies`})
+    (0,g.jsx)(`div`,{className:`text-xl font-extrabold text-foreground`,children:`${e.recent?e.recent.length:0} tracks • ${Math.round((e.recent?e.recent.length:0)*3.5)}m listened`}),
+    (0,g.jsx)(`div`,{className:`text-xs text-muted-foreground mt-0.5`,children:`Real-time listening history & personal analytics`})
   ]}),
   (0,g.jsxs)(`div`,{className:`mx-4 mt-3 flex items-center justify-between text-xs text-muted-foreground`,children:[
     (0,g.jsx)(`span`,{children:`Listening history is private to you`}),
@@ -23,5 +23,12 @@ import{n as e}from"./rolldown-runtime-CbXtAM7H.js";import{Dt as t,It as n,Tt as 
       (0,g.jsx)(`div`,{className:`text-[11px] text-muted-foreground`,children:`See active battles & your voting history`})
     ]}),
     (0,g.jsx)(`button`,{onClick:()=>window.__im_openTrackBattlesModal&&window.__im_openTrackBattlesModal(),className:`px-3 py-1.5 rounded-full bg-brand-orange text-white text-xs font-bold`,children:`View Battles`})
+  ]}),
+  (0,g.jsxs)(`div`,{className:`mx-4 mt-3 mb-6 p-4 rounded-2xl border border-border bg-surface flex items-center justify-between shadow-sm`,children:[
+    (0,g.jsxs)(`div`,{children:[
+      (0,g.jsx)(`div`,{className:`text-xs font-bold text-foreground`,children:`🏆 Listener Milestones & Badges`}),
+      (0,g.jsx)(`div`,{className:`text-[11px] text-muted-foreground`,children:`Unlock verified achievements & fan quests`})
+    ]}),
+    (0,g.jsx)(`button`,{onClick:()=>window.__im_openFanMissionsModal&&window.__im_openFanMissionsModal(),className:`px-3 py-1.5 rounded-full bg-brand-orange text-white text-xs font-bold shadow-sm`,children:`View Badges`})
   ]})
 ]})]})}export{v as component};

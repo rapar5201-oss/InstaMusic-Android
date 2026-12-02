@@ -23,8 +23,8 @@ function x(){let e=f(),[n,l]=(0,_.useState)(``),[u,x]=(0,_.useState)(`All`),S=t=
     className:`im-sound-map-card group cursor-pointer active:scale-[0.99] transition shadow-lg`,
     children:[
       (0,v.jsxs)(`div`,{className:`flex items-center justify-between mb-1.5`,children:[
-        (0,v.jsx)(`span`,{className:`text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 bg-indigo-500/15 px-2 py-0.5 rounded-full border border-indigo-500/25`,children:`🌍 SOUND MAP`}),
-        (0,v.jsx)(`span`,{className:`text-xs text-indigo-300 font-semibold`,children:`Explore →`})
+        (0,v.jsx)(`span`,{className:`text-[10px] font-extrabold uppercase tracking-widest text-brand-orange bg-brand-orange/15 px-2 py-0.5 rounded-full border border-brand-orange/25`,children:`🌍 SOUND MAP`}),
+        (0,v.jsx)(`span`,{className:`text-xs text-brand-orange font-semibold`,children:`Explore →`})
       ]}),
       (0,v.jsx)(`h3`,{className:`text-lg font-extrabold text-white mb-0.5`,children:`Explore Music Around the World`}),
       (0,v.jsx)(`p`,{className:`text-xs text-zinc-400`,children:`Discover music, artists and trends from every corner of the world.`}),

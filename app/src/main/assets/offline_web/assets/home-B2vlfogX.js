@@ -173,7 +173,7 @@ notifsOpen&&(0,k.jsxs)(`div`,{
       ]}),
       (0,k.jsxs)(`div`,{className:`mt-1 h-1.5 w-full rounded-full bg-border overflow-hidden flex`,children:[
         (0,k.jsx)(`div`,{style:{width:`${b.p1}%`},className:`bg-brand-orange h-full`}),
-        (0,k.jsx)(`div`,{style:{width:`${b.p2}%`},className:`bg-indigo-500 h-full`})
+        (0,k.jsx)(`div`,{style:{width:`${b.p2}%`},className:`bg-brand-orange-500 h-full`})
       ]})
     ]
   }))})
@@ -228,7 +228,7 @@ notifsOpen&&(0,k.jsxs)(`div`,{
     ]}),
     (0,k.jsx)(`button`,{
       onClick:()=>window.__im_openSoundMap&&window.__im_openSoundMap("India"),
-      className:`text-xs font-bold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/30 hover:bg-indigo-500/20`,
+      className:`text-xs font-bold text-brand-orange-400 bg-brand-orange-500/10 px-3 py-1 rounded-full border border-brand-orange-500/30 hover:bg-brand-orange-500/20`,
       children:`Explore Map →`
     })
   ]}),
