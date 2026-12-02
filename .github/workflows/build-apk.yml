@@ -38,7 +38,7 @@ jobs:
             "versionCode": ${{ github.run_number }},
             "versionName": "1.0.${{ github.run_number }}",
             "apkUrl": "https://github.com/rapar5201-oss/InstaMusic-Android/releases/download/latest-apk/app-release.apk",
-            "releaseNotes": "Dual UI System with Classic InstaMusic (Default) and Apple-inspired Liquid Glass UI, Customizable Wallpaper Engine with 6 built-in presets, gallery photo upload, blur and tint controls, floating glass dock, floating mini-player, and instant seamless switching without audio interruption."
+            "releaseNotes": "Reverted Liquid Glass UI: Clean and streamlined InstaMusic with full Classic interface, 7-band EQ and spatial audio tuning, offline library, native media controls, and lyrics."
           }
           EOF
 
@@ -56,7 +56,7 @@ jobs:
         with:
           tag_name: latest-apk
           name: InstaMusic latest APK (v1.0.${{ github.run_number }})
-          body: "InstaMusic Android release v1.0.${{ github.run_number }}: Dual UI System featuring Classic InstaMusic (Default) and Apple-inspired Liquid Glass UI. Includes customizable wallpaper engine with 6 built-in presets, photo gallery upload with in-memory compressor, blur intensity and glass dimming sliders, floating glass dock, floating frosted mini-player capsule, glowing glass search and player controls, and live seamless switching in Settings and Welcome onboarding without interrupting playback."
+          body: "InstaMusic Android release v1.0.${{ github.run_number }}: Reverted Liquid Glass UI to restore the fast, clean Classic InstaMusic interface. Features full offline library access, 7-band parametric equalizer, spatial audio modes, lyrics viewer, and native media notifications."
           files: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/debug/app-debug.apk

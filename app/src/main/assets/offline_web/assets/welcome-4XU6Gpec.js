@@ -19,7 +19,6 @@ function g(){
   };
 
   let T=[
-    {title:`Choose Your InstaMusic Experience ✨`,sub:`Pick your preferred visual interface. You can switch anytime in Settings.`,ok:!0},
     {title:`Which languages do you love? 🎵`,sub:`Pick your music languages — we'll tailor your home mixes.`,ok:langs.length>0},
     {title:`Who are your favourite artists? 🌟`,sub:`Choose at least one artist to inspire your playlist.`,ok:artists.length>0},
     {title:`What's your vibe? ✨`,sub:`Pick moods you listen to most often.`,ok:moods.length>0},
@@ -54,60 +53,7 @@ function g(){
         children:[
           (0,m.jsx)(`h1`,{className:`text-2xl font-extrabold leading-tight`,children:E.title}),
           (0,m.jsx)(`p`,{className:`mt-2 text-sm text-muted-foreground`,children:E.sub}),
-                    step===0&&(0,m.jsxs)(`div`,{
-            className:`mt-6 space-y-4`,
-            children:[
-              (0,m.jsxs)(`button`,{
-                type:`button`,
-                onClick:()=>{
-                  setUiChoice(`classic`);
-                  if(typeof window.__im_setUiMode===`function`)window.__im_setUiMode(`classic`);
-                  else localStorage.setItem(`im_ui_mode`,`classic`);
-                },
-                className:`relative flex w-full flex-col rounded-2xl border p-4 text-left transition active:scale-[0.98] `+(uiChoice===`classic`?`border-brand-orange bg-brand-orange/15 shadow-md ring-2 ring-brand-orange`:`border-border bg-surface hover:border-brand-orange/40`),
-                children:[
-                  (0,m.jsxs)(`div`,{
-                    className:`flex items-center justify-between`,
-                    children:[
-                      (0,m.jsx)(`span`,{className:`rounded bg-surface-2 px-2 py-0.5 text-[10px] font-bold text-muted-foreground`,children:`DEFAULT`}),
-                      uiChoice===`classic`&&(0,m.jsx)(`span`,{className:`h-2.5 w-2.5 rounded-full bg-brand-orange`})
-                    ]
-                  }),
-                  (0,m.jsx)(`p`,{className:`mt-2 text-base font-bold text-foreground`,children:`Classic UI`}),
-                  (0,m.jsx)(`p`,{className:`mt-1 text-xs text-muted-foreground`,children:`Familiar, simple, high performance, and clean. Solid dark theme with standard mobile controls.`}),
-                  (0,m.jsx)(`div`,{
-                    className:`mt-3 rounded-xl border border-border/70 bg-background/60 p-2.5 text-xs text-muted-foreground`,
-                    children:`📱 Standard Mobile Layout • High Performance`
-                  })
-                ]
-              }),
-              (0,m.jsxs)(`button`,{
-                type:`button`,
-                onClick:()=>{
-                  setUiChoice(`liquid_glass`);
-                  if(typeof window.__im_setUiMode===`function`)window.__im_setUiMode(`liquid_glass`);
-                  else localStorage.setItem(`im_ui_mode`,`liquid_glass`);
-                },
-                className:`relative flex w-full flex-col rounded-2xl border p-4 text-left transition active:scale-[0.98] `+(uiChoice===`liquid_glass`?`border-cyan-400 bg-cyan-500/20 shadow-md ring-2 ring-cyan-400`:`border-border bg-surface hover:border-cyan-400/40`),
-                children:[
-                  (0,m.jsxs)(`div`,{
-                    className:`flex items-center justify-between`,
-                    children:[
-                      (0,m.jsx)(`span`,{className:`rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300`,children:`PREMIUM ✨`}),
-                      uiChoice===`liquid_glass`&&(0,m.jsx)(`span`,{className:`h-2.5 w-2.5 rounded-full bg-cyan-400 animate-pulse`})
-                    ]
-                  }),
-                  (0,m.jsx)(`p`,{className:`mt-2 text-base font-bold text-foreground`,children:`InstaMusic Liquid Glass`}),
-                  (0,m.jsx)(`p`,{className:`mt-1 text-xs text-muted-foreground`,children:`Apple-inspired translucent frosted glass, realistic reflections, floating controls & customizable wallpapers.`}),
-                  (0,m.jsx)(`div`,{
-                    className:`mt-3 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md p-2.5 text-xs text-cyan-200`,
-                    children:`✨ Translucent Glass • Floating Dock • Custom Wallpapers`
-                  })
-                ]
-              })
-            ]
-          }),
-          step===4&&(0,m.jsx)(`div`,{
+          step===0&&(0,m.jsx)(`div`,{
             className:`mt-6 grid grid-cols-2 gap-3`,
             children:u.map(e=>{
               let r=langs.includes(e.id);
@@ -122,7 +68,7 @@ function g(){
               },e.id);
             })
           }),
-          step===4&&(0,m.jsx)(`div`,{
+          step===1&&(0,m.jsx)(`div`,{
             className:`mt-6 flex flex-wrap gap-2 max-h-[52vh] overflow-y-auto pr-1`,
             children:artistList.map(e=>{
               let r=artists.includes(e);
@@ -137,7 +83,7 @@ function g(){
               },e);
             })
           }),
-          step===4&&(0,m.jsx)(`div`,{
+          step===2&&(0,m.jsx)(`div`,{
             className:`mt-6 grid grid-cols-2 gap-3`,
             children:d.map(e=>{
               let t=moods.includes(e);
@@ -148,7 +94,7 @@ function g(){
               },e);
             })
           }),
-          step===4&&(0,m.jsxs)(`div`,{
+          step===3&&(0,m.jsxs)(`div`,{
             className:`mt-6 space-y-4`,
             children:[
               (0,m.jsx)(`input`,{

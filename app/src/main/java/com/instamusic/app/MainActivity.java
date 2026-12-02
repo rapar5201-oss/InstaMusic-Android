@@ -37,8 +37,6 @@ public class MainActivity extends Activity {
     private static final String APP_URL = "https://instamusic.lovable.app";
     private static final long BACK_EXIT_MS = 2000;
     private static final int PERMISSION_REQ_NOTIFICATIONS = 1001;
-    private static final int FILECHOOSER_RESULTCODE = 1002;
-    private android.webkit.ValueCallback<android.net.Uri[]> mFilePathCallback;
 
     private static java.lang.ref.WeakReference<MainActivity> sInstanceRef;
 
@@ -517,29 +515,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        appView.setWebChromeClient(new WebChromeClient() {
-            @Override
-            public boolean onShowFileChooser(WebView webView, android.webkit.ValueCallback<android.net.Uri[]> filePathCallback, FileChooserParams fileChooserParams) {
-                if (mFilePathCallback != null) {
-                    mFilePathCallback.onReceiveValue(null);
-                    mFilePathCallback = null;
-                }
-                mFilePathCallback = filePathCallback;
-                try {
-                    android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_GET_CONTENT);
-                    intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);
-                    intent.setType("image/*");
-                    startActivityForResult(android.content.Intent.createChooser(intent, "Select Wallpaper"), FILECHOOSER_RESULTCODE);
-                    return true;
-                } catch (Exception e) {
-                    if (mFilePathCallback != null) {
-                        mFilePathCallback.onReceiveValue(null);
-                        mFilePathCallback = null;
-                    }
-                    return false;
-                }
-            }
-        });
+        appView.setWebChromeClient(new WebChromeClient());
     }
 
     private void injectMediaBridgeScript(WebView view) {
@@ -554,25 +530,6 @@ public class MainActivity extends Activity {
             String js = buffer.toString("UTF-8");
             view.evaluateJavascript(js, null);
         } catch (Exception ignored) {}
-    }
-
-    
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == FILECHOOSER_RESULTCODE) {
-            if (mFilePathCallback != null) {
-                android.net.Uri[] results = null;
-                if (resultCode == RESULT_OK && data != null) {
-                    android.net.Uri dataUri = data.getData();
-                    if (dataUri != null) {
-                        results = new android.net.Uri[]{ dataUri };
-                    }
-                }
-                mFilePathCallback.onReceiveValue(results);
-                mFilePathCallback = null;
-            }
-        }
     }
 
     private void revealWhenReady() {
