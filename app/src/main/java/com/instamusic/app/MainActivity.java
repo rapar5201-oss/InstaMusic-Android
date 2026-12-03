@@ -17,6 +17,7 @@ import android.os.Looper;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.HapticFeedbackConstants;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
@@ -222,6 +223,32 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void hapticFeedback(int type) {
+            handler.post(() -> {
+                if (appView != null) {
+                    appView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void saveData(String key, String value) {
+            try {
+                getSharedPreferences("im_cloud_store", Context.MODE_PRIVATE)
+                    .edit().putString(key, value).apply();
+            } catch (Exception ignored) {}
+        }
+
+        @JavascriptInterface
+        public String loadData(String key, String fallback) {
+            try {
+                return getSharedPreferences("im_cloud_store", Context.MODE_PRIVATE)
+                    .getString(key, fallback);
+            } catch (Exception e) {
+                return fallback;
+            }
+        }
+
         public void showToast(String message) {
             handler.post(() -> Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show());
         }
@@ -460,6 +487,13 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setUserAgentString(s.getUserAgentString() + " InstaMusicApp/1.0 (Android; Mobile)");
+        s.setDisplayZoomControls(false);
+        appView.setVerticalScrollBarEnabled(false);
+        appView.setHorizontalScrollBarEnabled(false);
+        appView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        appView.setHapticFeedbackEnabled(true);
+        appView.setOnLongClickListener(v -> true);
+        appView.setLongClickable(false);
 
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(appView, true);
@@ -553,6 +587,27 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (appView != null) {
+            appView.evaluateJavascript(
+                "(function(){" +
+                "  var m = document.querySelector('.im-modal-backdrop, .im-lyrics-screen, #im-sound-map-modal, #im-transfer-modal, #im-audio-lab-modal, #im-create-battle-modal, #im-track-battles-modal, #im-cloud-sync-modal, #im-saved-mixes-modal');" +
+                "  if (m) { m.remove(); return 'closed'; }" +
+                "  if (window.__im_closeSingAlong) { window.__im_closeSingAlong(); }" +
+                "  return 'none';" +
+                "})()",
+                result -> {
+                    if (result != null && result.contains("closed")) {
+                        return;
+                    }
+                    runOnUiThread(this::handleDefaultBackPressed);
+                }
+            );
+            return;
+        }
+        handleDefaultBackPressed();
+    }
+
+    private void handleDefaultBackPressed() {
         if (MusicPlaybackService.isMusicCurrentlyPlaying) {
             // Keep the WebView audio engine alive in background
             moveTaskToBack(true);

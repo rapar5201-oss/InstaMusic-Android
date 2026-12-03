@@ -330,36 +330,81 @@ html.light-mode .im-song-subtitle {
   background-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-/* 3. LIGHTWEIGHT DYNAMIC TITLE CARD BACKGROUND CHANGING EFFECT */
+/* 3. ULTRA-LIGHTWEIGHT DYNAMIC TITLE CARD AURA (Zero repaint, GPU composited) */
 @keyframes im-ambient-aura-shift {
-  0% {
-    background-position: 0% 50%;
-    opacity: 0.14;
-    filter: blur(18px);
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.12;
   }
   50% {
-    background-position: 100% 50%;
-    opacity: 0.24;
-    filter: blur(24px);
-  }
-  100% {
-    background-position: 0% 50%;
-    opacity: 0.14;
-    filter: blur(18px);
+    transform: translate3d(0, 0, 0) scale(1.05);
+    opacity: 0.20;
   }
 }
 
 .im-dynamic-title-card-bg {
   position: absolute !important;
-  inset: -8px !important;
+  inset: -4px !important;
   border-radius: inherit !important;
-  background: linear-gradient(135deg, #ff5722 0%, #ff5722 30%, #06b6d4 70%, #ec4899 100%) !important;
-  background-size: 300% 300% !important;
-  animation: im-ambient-aura-shift 12s ease-in-out infinite !important;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 87, 34, 0.24) 0%, rgba(255, 87, 34, 0.08) 55%, transparent 75%) !important;
+  animation: im-ambient-aura-shift 8s ease-in-out infinite !important;
+  transform: translate3d(0, 0, 0) !important;
+  will-change: transform, opacity !important;
   pointer-events: none !important;
-  z-index: 0 !important;
-  transform: translateZ(0) !important;
-  will-change: background-position, opacity !important;
+  contain: strict !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-dynamic-title-card-bg {
+    animation: none !important;
+    opacity: 0.14 !important;
+  }
+}
+
+/* OPTIMIZED BATTERY-FRIENDLY HARDWARE ACCELERATED PLAYER BACKGROUND */
+.im-player-bg-optimized {
+  transform: translate3d(0, 0, 0) scale(1.12) !important;
+  will-change: opacity !important;
+  filter: blur(18px) !important;
+  opacity: 0.38 !important;
+  contain: strict !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-player-bg-optimized {
+    filter: blur(12px) !important;
+    transform: none !important;
+  }
+}
+
+/* NATIVE ANDROID TOUCH & GESTURE OPTIMIZATIONS */
+*, *::before, *::after {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+html, body {
+  overscroll-behavior-y: none !important;
+  overscroll-behavior-x: none !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* NATIVE ANDROID BUTTON ACTIVE STATES */
+button, [role="button"], .im-spotify-row, .im-sound-map-card, .im-battle-card {
+  touch-action: manipulation !important;
+}
+
+button:active, [role="button"]:active {
+  transform: scale(0.97) !important;
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
 /* 4. MODAL & SHEET ARCHITECTURE */

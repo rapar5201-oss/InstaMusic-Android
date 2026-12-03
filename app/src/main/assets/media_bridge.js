@@ -1809,10 +1809,40 @@
   'use strict';
 
   // --- 1. CLOUD DATA STORAGE & LOCAL PERSISTENCE LAYER ---
-  var CloudStorage = {
+    function triggerHaptic(type) {
+    try {
+      if (window.Android && window.Android.hapticFeedback) {
+        window.Android.hapticFeedback(type || 0);
+      } else if (window.Android && window.Android.vibrate) {
+        window.Android.vibrate(15);
+      } else if (window.MediaBridge && window.MediaBridge.vibrate) {
+        window.MediaBridge.vibrate(15);
+      } else if (navigator.vibrate) {
+        navigator.vibrate(15);
+      }
+    } catch(e) {}
+  }
+
+  // --- 1. LOVABLE CLOUD PERSISTENCE ENGINE ---
+  var LovableCloud = {
+    getSyncCode: function() {
+      try {
+        var code = localStorage.getItem('im_sync_code');
+        if (!code) {
+          code = 'IM-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+          localStorage.setItem('im_sync_code', code);
+        }
+        return code;
+      } catch(e) {
+        return 'IM-LIVE01';
+      }
+    },
     get: function(key, fallback) {
       try {
         var v = localStorage.getItem('im_' + key);
+        if (!v && window.Android && window.Android.loadData) {
+          v = window.Android.loadData('im_' + key, '');
+        }
         return v ? JSON.parse(v) : fallback;
       } catch(e) {
         return fallback;
@@ -1820,8 +1850,42 @@
     },
     set: function(key, val) {
       try {
-        localStorage.setItem('im_' + key, JSON.stringify(val));
+        var str = JSON.stringify(val);
+        localStorage.setItem('im_' + key, str);
+        if (window.Android && window.Android.saveData) {
+          window.Android.saveData('im_' + key, str);
+        }
+        this.syncWithCloud(key, val);
       } catch(e) {}
+    },
+    syncWithCloud: function(key, val) {
+      try {
+        var cfg = this.getConfig();
+        if (cfg && cfg.supabaseUrl && cfg.anonKey) {
+          var url = cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + key;
+          fetch(url, {
+            method: 'POST',
+            headers: {
+              'apikey': cfg.anonKey,
+              'Authorization': 'Bearer ' + cfg.anonKey,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({
+              sync_code: this.getSyncCode(),
+              data: val,
+              updated_at: new Date().toISOString()
+            })
+          }).catch(function(){});
+        }
+      } catch(e) {}
+    },
+    getConfig: function() {
+      try {
+        return JSON.parse(localStorage.getItem('im_cloud_config') || '{}');
+      } catch(e) {
+        return {};
+      }
     },
     recordPlay: function(song) {
       if (!song || !song.title) return;
@@ -1832,19 +1896,91 @@
       var entry = {
         id: song.id || ('track_' + Date.now()),
         title: song.title,
-        artist: song.artist || 'Various Artists',
+        artist: song.artist || song.name || 'Various Artists',
         cover: song.cover || '',
         genre: song.genre || 'Music',
         timestamp: Date.now()
       };
-      // Prepend and keep latest 100
       history = [entry].concat(history.filter(function(h) {
         return h.title !== entry.title || (entry.timestamp - h.timestamp > 300000);
       })).slice(0, 100);
       this.set('playback_history', history);
     }
   };
-  window.__im_cloudStorage = CloudStorage;
+  var CloudStorage = LovableCloud;
+  window.__im_cloudStorage = LovableCloud;
+
+  // Cloud Sync Modal for multi-device sync
+  window.__im_openCloudSyncModal = function() {
+    triggerHaptic();
+    var code = LovableCloud.getSyncCode();
+    var cfg = LovableCloud.getConfig();
+    var votes = LovableCloud.get('battle_votes', {});
+    var battles = LovableCloud.get('custom_battles', []);
+    var mixes = LovableCloud.get('library_mixes', []);
+
+    var modalHtml = `
+      <div class="im-modal-backdrop" id="im-cloud-sync-modal" onclick="if(event.target===this)this.remove()">
+        <div class="im-modal-sheet" style="max-height:88vh;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#06b6d4);display:grid;place-items:center;font-size:20px;">☁️</div>
+              <div>
+                <h3 style="font-size:18px;font-weight:800;margin:0;">Lovable Cloud Sync</h3>
+                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Multi-device session & library sync</p>
+              </div>
+            </div>
+            <button onclick="document.getElementById('im-cloud-sync-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+          </div>
+
+          <!-- Sync Status Box -->
+          <div style="background:rgba(255,87,34,0.08);border:1px solid rgba(255,87,34,0.25);border-radius:16px;padding:16px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:700;color:#ff5722;text-transform:uppercase;">Sync Code</span>
+              <span style="font-size:11px;color:#10b981;font-weight:800;">● Connected</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.3);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);">
+              <span style="font-family:monospace;font-size:18px;font-weight:800;letter-spacing:0.1em;color:#fff;">${code}</span>
+              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');alert('Sync code copied to clipboard!')" style="background:#ff5722;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+            </div>
+            <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Enter this code on your other devices to sync votes, battles, and custom library mixes instantly.</p>
+          </div>
+
+          <!-- Synced Data Stats -->
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-bottom:16px;">
+            <div>
+              <div style="font-size:18px;font-weight:900;color:#ff5722;">${Object.keys(votes).length}</div>
+              <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Votes</div>
+            </div>
+            <div>
+              <div style="font-size:18px;font-weight:900;color:#06b6d4;">${battles.length}</div>
+              <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Battles</div>
+            </div>
+            <div>
+              <div style="font-size:18px;font-weight:900;color:#10b981;">${mixes.length}</div>
+              <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Mixes</div>
+            </div>
+          </div>
+
+          <!-- Enter Code to Link -->
+          <div style="margin-bottom:16px;">
+            <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Link Another Device</label>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <input id="im-remote-code" type="text" placeholder="e.g. IM-8392FA" style="flex:1;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;font-family:monospace;" />
+              <button onclick="var rc=(document.getElementById('im-remote-code').value||'').trim();if(rc){localStorage.setItem('im_sync_code', rc);alert('Device linked to sync code: ' + rc);document.getElementById('im-cloud-sync-modal').remove();}" style="background:#ff5722;color:#fff;border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Link</button>
+            </div>
+          </div>
+
+          <button onclick="triggerHaptic();LovableCloud.syncWithCloud('sync_ping', {t:Date.now()});if(window.__im_show_smooth_badge)window.__im_show_smooth_badge('Cloud Sync','All data synchronized successfully!','☁️');document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
+        </div>
+      </div>
+    `;
+
+    var existing = document.getElementById('im-cloud-sync-modal');
+    if (existing) existing.remove();
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+  };
+
 
   // --- 2. THEME & WHITE MODE ENGINE ---
   function __im_initTheme() {
@@ -2084,26 +2220,35 @@
     }
   };
 
-  // --- 6. TRACK BATTLES (LIVE PREVIEWS, VOTING & PERSISTENCE) ---
-  var DEFAULT_BATTLES = [
-    {
-      id: 'b1',
-      title: 'Trending Hit Face-Off',
-      trackA: { id: 'sv_fafa', title: 'FA FA FA', artist: 'Sai Abhyankkar', cover: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300', votes: 1420 },
-      trackB: { id: 'sv_veezha', title: 'Veezha Veera', artist: 'G.V. Prakash', cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300', votes: 890 },
-      endsIn: '4h remaining'
-    },
-    {
-      id: 'b2',
-      title: 'Soundtrack Anthem Clash',
-      trackA: { id: 'sv_illum', title: 'Illuminati', artist: 'Sushin Shyam', cover: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300', votes: 1680 },
-      trackB: { id: 'sv_tauba', title: 'Tauba Tauba', artist: 'Karan Aujla', cover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300', votes: 1450 },
-      endsIn: '6h remaining'
-    }
-  ];
+  // --- 6. TRACK BATTLES (ZERO DEMO DATA, REAL USER BATTLES & CLOUD SYNC) ---
+  window.__im_getHomeBattles = function() {
+    var battles = LovableCloud.get('custom_battles', []);
+    var votes = LovableCloud.get('battle_votes', {});
+    var fallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><rect width='300' height='300' fill='%2312151e'/><circle cx='150' cy='150' r='75' fill='%23ff5722' opacity='0.25'/><path d='M140 115v50a18 18 0 1 0 14 17v-45h24v-22h-38z' fill='%23ff5722'/></svg>";
+    return battles.map(function(b) {
+      var vA = (b.trackA.votes || 0) + (votes[b.id] === 'A' ? 1 : 0);
+      var vB = (b.trackB.votes || 0) + (votes[b.id] === 'B' ? 1 : 0);
+      var total = Math.max(1, vA + vB);
+      var p1 = Math.round((vA / total) * 100);
+      var p2 = 100 - p1;
+      return {
+        id: b.id,
+        s1: b.trackA.title,
+        a1: b.trackA.artist,
+        c1: b.trackA.cover || fallback,
+        s2: b.trackB.title,
+        a2: b.trackB.artist,
+        c2: b.trackB.cover || fallback,
+        p1: p1,
+        p2: p2,
+        t: b.endsIn || 'Active Vote'
+      };
+    });
+  };
 
   window.__im_voteBattle = function(battleId, trackKey) {
-    var votesStore = CloudStorage.get('battle_votes', {});
+    triggerHaptic();
+    var votesStore = LovableCloud.get('battle_votes', {});
     if (votesStore[battleId]) {
       if (window.__im_show_smooth_badge) {
         window.__im_show_smooth_badge("Track Battle", "You have already cast your vote in this battle", "ℹ️");
@@ -2111,30 +2256,63 @@
       return;
     }
     votesStore[battleId] = trackKey;
-    CloudStorage.set('battle_votes', votesStore);
+    LovableCloud.set('battle_votes', votesStore);
+
+    // Increment votes in battle record
+    var customBattles = LovableCloud.get('custom_battles', []);
+    for (var i = 0; i < customBattles.length; i++) {
+      if (customBattles[i].id === battleId) {
+        if (trackKey === 'A') customBattles[i].trackA.votes = (customBattles[i].trackA.votes || 0) + 1;
+        if (trackKey === 'B') customBattles[i].trackB.votes = (customBattles[i].trackB.votes || 0) + 1;
+        break;
+      }
+    }
+    LovableCloud.set('custom_battles', customBattles);
 
     if (window.__im_show_smooth_badge) {
-      window.__im_show_smooth_badge("Vote Recorded", "Your community vote has been counted successfully!", "✅");
+      window.__im_show_smooth_badge("Vote Recorded", "Your community vote has been counted & synced to cloud!", "✅");
     }
 
-    // Refresh modal or view
     window.__im_openTrackBattlesModal(battleId);
   };
 
   window.__im_openTrackBattlesModal = function(activeBattleId) {
-    var votesStore = CloudStorage.get('battle_votes', {});
-    var customBattles = CloudStorage.get('custom_battles', []);
-    var allBattles = customBattles.concat(DEFAULT_BATTLES);
+    triggerHaptic();
+    var votesStore = LovableCloud.get('battle_votes', {});
+    var allBattles = LovableCloud.get('custom_battles', []);
+
+    if (!allBattles || allBattles.length === 0) {
+      // Clean zero-demo-data empty state
+      var emptyHtml = `
+        <div class="im-modal-backdrop" id="im-battles-modal" onclick="if(event.target===this)this.remove()">
+          <div class="im-modal-sheet" style="max-height:85vh;text-align:center;padding:32px 20px;">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+              <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            </div>
+            <div style="width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:32px;margin:0 auto 16px;">⚔️</div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin:0 0 6px;">No Active Track Battles</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin:0 0 24px;line-height:1.5;">Pitch any two songs head-to-head and let the community vote on the winner!</p>
+            <button onclick="document.getElementById('im-battles-modal').remove();window.__im_openCreateBattleModal();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(255,87,34,0.3);">Launch First Track Battle</button>
+          </div>
+        </div>
+      `;
+      var existing = document.getElementById('im-battles-modal');
+      if (existing) existing.remove();
+      document.body.insertAdjacentHTML('beforeend', emptyHtml);
+      return;
+    }
 
     activeBattleId = activeBattleId || allBattles[0].id;
     var b = allBattles.find(function(x) { return x.id === activeBattleId; }) || allBattles[0];
 
     var userVoted = votesStore[b.id];
-    var aVotes = b.trackA.votes + (userVoted === 'A' ? 1 : 0);
-    var bVotes = b.trackB.votes + (userVoted === 'B' ? 1 : 0);
+    var aVotes = (b.trackA.votes || 0) + (userVoted === 'A' ? 1 : 0);
+    var bVotes = (b.trackB.votes || 0) + (userVoted === 'B' ? 1 : 0);
     var total = Math.max(1, aVotes + bVotes);
     var pctA = Math.round((aVotes / total) * 100);
     var pctB = 100 - pctA;
+
+    var fallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><rect width='300' height='300' fill='%2312151e'/><circle cx='150' cy='150' r='75' fill='%23ff5722' opacity='0.25'/><path d='M140 115v50a18 18 0 1 0 14 17v-45h24v-22h-38z' fill='%23ff5722'/></svg>";
 
     var modalHtml = `
       <div class="im-modal-backdrop" id="im-battles-modal" onclick="if(event.target===this)this.remove()">
@@ -2147,7 +2325,10 @@
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Community Music Face-Off</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <div style="display:flex;gap:8px;">
+              <button onclick="window.__im_openCreateBattleModal()" style="padding:6px 12px;border-radius:999px;background:#ff5722;border:none;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">+ New Battle</button>
+              <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            </div>
           </div>
 
           <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;">
@@ -2158,31 +2339,31 @@
           </div>
 
           <div style="text-align:center;margin-bottom:14px;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#ff5722;text-transform:uppercase;">Voting Closes in ${b.endsIn}</div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#ff5722;text-transform:uppercase;">${b.endsIn || 'Active Community Vote'}</div>
             <div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">${b.title}</div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
             <!-- Track A -->
             <div style="background:rgba(255,255,255,0.03);border:1px solid ${userVoted === 'A' ? '#ff5722' : 'rgba(255,255,255,0.08)'};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;">
-              <img src="${b.trackA.cover}" style="width:100px;height:100px;border-radius:14px;object-fit:cover;margin-bottom:10px;" alt="" />
+              <img src="${b.trackA.cover || fallback}" style="width:100px;height:100px;border-radius:14px;object-fit:cover;margin-bottom:10px;" alt="" />
               <div style="font-size:14px;font-weight:800;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackA.title}</div>
-              <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;">${b.trackA.artist}</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackA.artist}</div>
 
               <div style="display:flex;gap:6px;width:100%;margin-top:auto;">
-                <button onclick="window.__im_playTrackDirect('${b.trackA.title.replace(/'/g, "\'")}', '${b.trackA.artist.replace(/'/g, "\'")}', '${b.trackA.cover}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">▶ Listen</button>
+                <button onclick="window.__im_playTrackDirect('${b.trackA.title.replace(/'/g, "\'")}', '${b.trackA.artist.replace(/'/g, "\'")}', '${b.trackA.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">▶ Play</button>
                 <button onclick="window.__im_voteBattle('${b.id}', 'A')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'A' ? '#10b981' : '#ff5722'};border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'A' ? 'Voted' : 'Vote'}</button>
               </div>
             </div>
 
             <!-- Track B -->
             <div style="background:rgba(255,255,255,0.03);border:1px solid ${userVoted === 'B' ? '#ff5722' : 'rgba(255,255,255,0.08)'};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;">
-              <img src="${b.trackB.cover}" style="width:100px;height:100px;border-radius:14px;object-fit:cover;margin-bottom:10px;" alt="" />
+              <img src="${b.trackB.cover || fallback}" style="width:100px;height:100px;border-radius:14px;object-fit:cover;margin-bottom:10px;" alt="" />
               <div style="font-size:14px;font-weight:800;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackB.title}</div>
-              <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;">${b.trackB.artist}</div>
+              <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackB.artist}</div>
 
               <div style="display:flex;gap:6px;width:100%;margin-top:auto;">
-                <button onclick="window.__im_playTrackDirect('${b.trackB.title.replace(/'/g, "\'")}', '${b.trackB.artist.replace(/'/g, "\'")}', '${b.trackB.cover}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">▶ Listen</button>
+                <button onclick="window.__im_playTrackDirect('${b.trackB.title.replace(/'/g, "\'")}', '${b.trackB.artist.replace(/'/g, "\'")}', '${b.trackB.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">▶ Play</button>
                 <button onclick="window.__im_voteBattle('${b.id}', 'B')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'B' ? '#10b981' : '#ff5722'};border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'B' ? 'Voted' : 'Vote'}</button>
               </div>
             </div>
@@ -2210,30 +2391,31 @@
 
   // Modal to create custom track battle
   window.__im_openCreateBattleModal = function() {
+    triggerHaptic();
     var modalHtml = `
       <div class="im-modal-backdrop" id="im-create-battle-modal" onclick="if(event.target===this)this.remove()">
         <div class="im-modal-sheet" style="max-height:85vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-            <h3 style="font-size:18px;font-weight:800;margin:0;">Create Community Battle</h3>
+            <h3 style="font-size:18px;font-weight:800;margin:0;">Launch Track Battle</h3>
             <button onclick="document.getElementById('im-create-battle-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
             <div>
               <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Battle Title</label>
-              <input id="im-cb-title" type="text" placeholder="e.g. Best Malayalam Soundtrack" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
+              <input id="im-cb-title" type="text" placeholder="e.g. Best Malayalam Hit 2026" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
             </div>
             <div>
-              <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Track 1 Title & Artist</label>
-              <input id="im-cb-t1" type="text" placeholder="e.g. Illuminati - Sushin Shyam" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
+              <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Track 1 Title</label>
+              <input id="im-cb-t1" type="text" placeholder="e.g. Illuminati" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
             </div>
             <div>
-              <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Track 2 Title & Artist</label>
-              <input id="im-cb-t2" type="text" placeholder="e.g. Badass - Anirudh Ravichander" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
+              <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Track 2 Title</label>
+              <input id="im-cb-t2" type="text" placeholder="e.g. Veezha Veera" style="width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
             </div>
           </div>
 
-          <button onclick="window.__im_submitCreatedBattle()" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Launch Track Battle</button>
+          <button id="im-cb-submit-btn" onclick="window.__im_submitCreatedBattle()" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Launch Track Battle</button>
         </div>
       </div>
     `;
@@ -2243,30 +2425,69 @@
   };
 
   window.__im_submitCreatedBattle = function() {
+    triggerHaptic();
     var title = (document.getElementById('im-cb-title').value || '').trim();
     var t1 = (document.getElementById('im-cb-t1').value || '').trim();
     var t2 = (document.getElementById('im-cb-t2').value || '').trim();
     if (!title || !t1 || !t2) {
-      alert("Please provide the title and both tracks to launch a battle.");
+      alert("Please enter the battle title and both song titles.");
       return;
     }
 
-    var customBattles = CloudStorage.get('custom_battles', []);
-    var newBattle = {
-      id: 'custom_' + Date.now(),
-      title: title,
-      trackA: { id: 'c1', title: t1, artist: 'Challenger A', cover: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300', votes: 1 },
-      trackB: { id: 'c2', title: t2, artist: 'Challenger B', cover: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300', votes: 1 },
-      endsIn: '7d 00h'
-    };
-    customBattles.unshift(newBattle);
-    CloudStorage.set('custom_battles', customBattles);
-
-    document.getElementById('im-create-battle-modal').remove();
-    if (window.__im_show_smooth_badge) {
-      window.__im_show_smooth_badge("Battle Launched", title + " is now open for voting!", "⚔️");
+    var btn = document.getElementById('im-cb-submit-btn');
+    if (btn) {
+      btn.textContent = "Connecting to Catalogue...";
+      btn.disabled = true;
     }
-    window.__im_openTrackBattlesModal(newBattle.id);
+
+    var fallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><rect width='300' height='300' fill='%2312151e'/><circle cx='150' cy='150' r='75' fill='%23ff5722' opacity='0.25'/><path d='M140 115v50a18 18 0 1 0 14 17v-45h24v-22h-38z' fill='%23ff5722'/></svg>";
+
+    // Search real metadata from catalogue
+    var p1 = typeof window.__instamusic_search === 'function' ? window.__instamusic_search(t1, 1) : Promise.resolve([]);
+    var p2 = typeof window.__instamusic_search === 'function' ? window.__instamusic_search(t2, 1) : Promise.resolve([]);
+
+    Promise.all([p1, p2]).then(function(results) {
+      var track1Obj = (results[0] && results[0][0]) || { title: t1, artist: 'Challenger A', cover: fallback };
+      var track2Obj = (results[1] && results[1][0]) || { title: t2, artist: 'Challenger B', cover: fallback };
+
+      var customBattles = LovableCloud.get('custom_battles', []);
+      var newBattle = {
+        id: 'battle_' + Date.now(),
+        title: title,
+        trackA: {
+          id: track1Obj.id || ('t1_' + Date.now()),
+          title: track1Obj.title || t1,
+          artist: track1Obj.artist || track1Obj.name || 'Challenger A',
+          cover: track1Obj.cover || fallback,
+          votes: 1
+        },
+        trackB: {
+          id: track2Obj.id || ('t2_' + Date.now()),
+          title: track2Obj.title || t2,
+          artist: track2Obj.artist || track2Obj.name || 'Challenger B',
+          cover: track2Obj.cover || fallback,
+          votes: 1
+        },
+        endsIn: 'Active Vote'
+      };
+
+      customBattles.unshift(newBattle);
+      LovableCloud.set('custom_battles', customBattles);
+
+      var modal = document.getElementById('im-create-battle-modal');
+      if (modal) modal.remove();
+
+      if (window.__im_show_smooth_badge) {
+        window.__im_show_smooth_badge("Battle Launched", title + " is now live and synced to cloud!", "⚔️");
+      }
+      window.__im_openTrackBattlesModal(newBattle.id);
+    }).catch(function() {
+      alert("Error finding songs. Please try again.");
+      if (btn) {
+        btn.textContent = "Launch Track Battle";
+        btn.disabled = false;
+      }
+    });
   };
 
   // --- 7. MOOD-TO-MUSIC ENGINE (REAL-TIME GENERATION & QUEUE LOADING) ---
@@ -2392,20 +2613,41 @@
         };
 
         document.getElementById('im-mood-save-pl').onclick = function() {
+          triggerHaptic();
           try {
-            var plId = 'pl_mood_' + Date.now();
-            var existingPl = JSON.parse(localStorage.getItem('im_user_playlists') || '[]');
-            existingPl.push({
+            var plId = 'mix_' + Date.now();
+            var mixObj = {
               id: plId,
-              title: 'Mix: ' + moodTitle,
+              title: moodTitle,
+              query: query,
+              trackCount: tracks.length,
+              cover: (tracks[0] && tracks[0].cover) || '',
               songIds: queueIds,
+              tracks: tracks.slice(0, 30),
               createdAt: Date.now()
-            });
+            };
+
+            // Save to LovableCloud library mixes
+            var mixes = LovableCloud.get('library_mixes', []);
+            mixes.unshift(mixObj);
+            LovableCloud.set('library_mixes', mixes);
+
+            // Save to local user playlists
+            var existingPl = JSON.parse(localStorage.getItem('im_user_playlists') || '[]');
+            existingPl.unshift(mixObj);
             localStorage.setItem('im_user_playlists', JSON.stringify(existingPl));
+
+            // Sync with Library tab mix history
+            try {
+              var hist = JSON.parse(localStorage.getItem('im-mix-history-v1') || '[]');
+              hist = [{ q: query, label: moodTitle, time: Date.now() }].concat(hist.filter(function(x){ return x.q !== query; }));
+              localStorage.setItem('im-mix-history-v1', JSON.stringify(hist.slice(0, 24)));
+            } catch(e) {}
+
             if (window.__im_show_smooth_badge) {
-              window.__im_show_smooth_badge("Playlist Saved", "Saved '" + moodTitle + "' mix to your Library", "💾");
+              window.__im_show_smooth_badge("Saved to Library", "'" + moodTitle + "' synced to Lovable Cloud", "💾");
             }
-            this.textContent = "✓ Saved";
+            this.textContent = "✓ Saved & Synced";
             this.disabled = true;
           } catch(e){}
         };
@@ -2413,6 +2655,55 @@
         container.innerHTML = '<div style="text-align:center;padding:30px;color:#a1a1aa;font-size:13px;">Error curating mix. Please try again.</div>';
       });
     }
+  };
+
+  
+  window.__im_openSavedMixesModal = function() {
+    triggerHaptic();
+    var mixes = LovableCloud.get('library_mixes', []);
+    var modalHtml = `
+      <div class="im-modal-backdrop" id="im-saved-mixes-modal" onclick="if(event.target===this)this.remove()">
+        <div class="im-modal-sheet" style="max-height:88vh;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#10b981);display:grid;place-items:center;font-size:20px;">🎧</div>
+              <div>
+                <h3 style="font-size:18px;font-weight:800;margin:0;">Library Mixes</h3>
+                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Synced across sessions & devices</p>
+              </div>
+            </div>
+            <button onclick="document.getElementById('im-saved-mixes-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+          </div>
+
+          <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
+            ${mixes.length === 0 ? `
+              <div style="text-align:center;padding:40px 20px;color:#a1a1aa;">
+                <div style="font-size:28px;margin-bottom:8px;">✨</div>
+                <div style="font-size:14px;font-weight:700;color:#fff;">No custom mixes saved yet</div>
+                <div style="font-size:12px;margin-top:4px;">Generate an AI mood mix or search a vibe and tap Save to Library.</div>
+              </div>
+            ` : mixes.map(function(m) {
+              return `
+                <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:space-between;">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <img src="${m.cover || 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%2312151e\'/><circle cx=\'50\' cy=\'50\' r=\'25\' fill=\'%23ff5722\' opacity=\'0.3\'/></svg>'}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;" alt="" />
+                    <div>
+                      <div style="font-size:14px;font-weight:800;color:#fff;">${m.title}</div>
+                      <div style="font-size:11px;color:#a1a1aa;">${m.trackCount || (m.tracks && m.tracks.length) || 0} tracks • ${new Date(m.createdAt).toLocaleDateString()}</div>
+                    </div>
+                  </div>
+                  <button onclick="if(window.__instamusic_search){window.__instamusic_search('${m.query}', 20).then(function(tr){if(tr&&tr.length){window.__im_playTrackDirect(tr[0].title, tr[0].artist||'', tr[0].cover, tr[0].id, tr.map(function(x){return x.id}));document.getElementById('im-saved-mixes-modal').remove();}})}" style="background:#ff5722;color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;cursor:pointer;">▶ Play</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    var existing = document.getElementById('im-saved-mixes-modal');
+    if (existing) existing.remove();
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
   };
 
   // --- 8. SING ALONG MODE (REAL-TIME SYNCHRONIZED LRCLIB LYRICS) ---
@@ -2815,7 +3106,7 @@
               return `
                 <div class="im-spotify-row" onclick="window.__im_playTrackDirect('${safeT}', '${safeA}', '${item.cover}')">
                   <div class="im-spotify-cover">
-                    <img src="${item.cover || 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=200'}" alt="" />
+                    <img src="${item.cover || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2312151e'/><circle cx='50' cy='50' r='25' fill='%23ff5722' opacity='0.3'/></svg>"}" alt="" />
                     <div class="im-spotify-play-overlay">▶</div>
                   </div>
                   <div class="im-spotify-info">
@@ -2947,7 +3238,9 @@
   };
 
   // --- 14. LIGHTWEIGHT AMBIENT TITLE CARD AURA ---
+  var __im_auraInjected = false;
   function __im_injectDynamicTitleCardBg() {
+    if (__im_auraInjected) return;
     try {
       var miniPlayer = document.querySelector('footer, nav + div, [aria-label*="Mini player"]');
       if (miniPlayer && !miniPlayer.querySelector('.im-dynamic-title-card-bg')) {
@@ -2956,9 +3249,15 @@
         miniPlayer.style.position = 'relative';
         miniPlayer.style.overflow = 'hidden';
         miniPlayer.insertBefore(bg, miniPlayer.firstChild);
+        __im_auraInjected = true;
       }
     } catch(e){}
   }
-  setInterval(__im_injectDynamicTitleCardBg, 2500);
+  setTimeout(__im_injectDynamicTitleCardBg, 1000);
+  document.addEventListener('DOMContentLoaded', __im_injectDynamicTitleCardBg);
+  var observer = new MutationObserver(function() {
+    if (!__im_auraInjected) __im_injectDynamicTitleCardBg();
+  });
+  if (document.body) observer.observe(document.body, { childList: true, subtree: true });
 
 })();

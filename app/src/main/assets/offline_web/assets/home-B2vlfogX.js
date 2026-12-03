@@ -133,10 +133,7 @@ notifsOpen&&(0,k.jsxs)(`div`,{
       children:`View All →`
     })
   ]}),
-  (0,k.jsx)(`div`,{className:`flex gap-3 px-4 overflow-x-auto pb-2 overflow-x-auto`,children:[
-    { id:`b1`, s1:`FA FA FA`, a1:`Sai Abhyankkar`, c1:`https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300`, s2:`Veezha Veera`, a2:`G.V. Prakash`, c2:`https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300`, p1:64, p2:36, t:`Ends in 4h` },
-    { id:`b2`, s1:`Illuminati`, a1:`Sushin Shyam`, c1:`https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300`, s2:`Tauba Tauba`, a2:`Karan Aujla`, c2:`https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300`, p1:53, p2:47, t:`Ends in 6h` }
-  ].map(b=>(0,k.jsxs)(`div`,{
+  (0,k.jsx)(`div`,{className:`flex gap-3 px-4 overflow-x-auto pb-2 overflow-x-auto`,children:((window.__im_getHomeBattles&&window.__im_getHomeBattles())||[]).map(b=>(0,k.jsxs)(`div`,{
     key:b.id,
     className:`w-[290px] shrink-0 rounded-2xl border border-border bg-surface p-3.5 shadow-sm`,
     children:[
