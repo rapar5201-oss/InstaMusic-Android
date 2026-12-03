@@ -391,11 +391,7 @@ input, textarea, [contenteditable="true"] {
   user-select: text !important;
 }
 
-html, body {
-  overscroll-behavior-y: none !important;
-  overscroll-behavior-x: none !important;
-  -webkit-overflow-scrolling: touch !important;
-}
+
 
 /* NATIVE ANDROID BUTTON ACTIVE STATES */
 button, [role="button"], .im-spotify-row, .im-sound-map-card, .im-battle-card {
