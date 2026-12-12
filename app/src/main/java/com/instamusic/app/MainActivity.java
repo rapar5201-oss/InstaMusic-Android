@@ -232,6 +232,21 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void setSystemBarsTheme(boolean amoled) {
+            try {
+                getSharedPreferences("im_ui_prefs", Context.MODE_PRIVATE).edit().putBoolean("amoled", amoled).apply();
+            } catch (Exception ignored) {}
+            handler.post(() -> {
+                try {
+                    Window win = getWindow();
+                    int color = amoled ? 0xFF000000 : 0xFF080808;
+                    win.setStatusBarColor(color);
+                    win.setNavigationBarColor(color);
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
         public void saveData(String key, String value) {
             try {
                 getSharedPreferences("im_cloud_store", Context.MODE_PRIVATE)
@@ -357,8 +372,10 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         Window w = getWindow();
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        w.setStatusBarColor(0xFF080808);
-        w.setNavigationBarColor(0xFF080808);
+        boolean imAmoled = getSharedPreferences("im_ui_prefs", Context.MODE_PRIVATE).getBoolean("amoled", false);
+        int imBarColor = imAmoled ? 0xFF000000 : 0xFF080808;
+        w.setStatusBarColor(imBarColor);
+        w.setNavigationBarColor(imBarColor);
         setContentView(R.layout.activity_main);
 
         appView = findViewById(R.id.webview);

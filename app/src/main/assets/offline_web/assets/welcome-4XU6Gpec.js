@@ -19,10 +19,10 @@ function g(){
   };
 
   let T=[
-    {title:`Which languages do you love? 🎵`,sub:`Pick your music languages — we'll tailor your home mixes.`,ok:langs.length>0},
-    {title:`Who are your favourite artists? 🌟`,sub:`Choose at least one artist to inspire your playlist.`,ok:artists.length>0},
-    {title:`What's your vibe? ✨`,sub:`Pick moods you listen to most often.`,ok:moods.length>0},
-    {title:`Hey there 👋`,sub:`What should we call you?`,ok:!0}
+    {title:`Which languages do you listen to?`,sub:`Pick your music languages — we'll tailor your home mixes.`,ok:langs.length>0},
+    {title:`Who are your favourite artists?`,sub:`Choose at least one artist to inspire your playlist.`,ok:artists.length>0},
+    {title:`Which moods do you listen to?`,sub:`Pick moods you listen to most often.`,ok:moods.length>0},
+    {title:`Your name`,sub:`What should we call you?`,ok:!0}
   ];
   let E=T[step];
   let nextStep=()=>step===T.length-1?finishPrefs():setStep(step+1);
@@ -115,7 +115,7 @@ function g(){
         disabled:!E.ok,
         onClick:nextStep,
         className:`relative mt-8 h-14 w-full rounded-full bg-brand-gradient text-base font-bold text-primary-foreground shadow-glow transition active:scale-[0.98] disabled:opacity-40`,
-        children:step===T.length-1?`Start listening 🎧`:`Continue`
+        children:step===T.length-1?`Start listening`:`Continue`
       })
     ]
   });

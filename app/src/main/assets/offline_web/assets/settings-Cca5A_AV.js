@@ -55,7 +55,7 @@ function v(){
       return localStorage.getItem(`im_reminders_enabled`)!==`false`;
     }
   });
-  let [privacyModalOpen,setPrivacyModalOpen]=(0,_k.useState)(false);
+  let [amoledOn,setAmoledOn]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_ui_theme`)===`amoled`&&localStorage.getItem(`im_white_mode`)!==`true`; }catch{ return false; } }); let [netStatusShown,setNetStatusShown]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_show_network_status`)!==`false`; }catch{ return true; } }); let [privacyModalOpen,setPrivacyModalOpen]=(0,_k.useState)(false);
   let [licensesModalOpen,setLicensesModalOpen]=(0,_k.useState)(false);
   let [aboutModalOpen,setAboutModalOpen]=(0,_k.useState)(false);
 
@@ -209,11 +209,11 @@ function v(){
     {title:`Explicit content`,sub:`Include explicit tracks in search and mixes`,type:`switch`,key:`explicitContent`,default:true},
     {title:`Normalize volume`,sub:`Reduce loudness differences between tracks`,type:`switch`,key:`normalize`,default:true},
     {title:`Show artist names`,sub:`Display artist details in song lists`,type:`switch`,key:`showArtists`,default:true},
-    {title:`Show play counts`,sub:`Show track popularity in lists`,type:`switch`,key:`playCounts`,default:true},
+    {title:`Show play counts`,sub:`Show track popularity in lists`,type:`switch`,key:`playCounts`,default:true}, {title:`Show network status`,sub:`Show the connection indicator above the player`,type:`switch`,key:`showNetworkStatus`,default:true},
     {title:`Animated artwork`,sub:`Enable subtle motion effects on the player`,type:`switch`,key:`animatedArtwork`,default:true},
     {title:`Reduce motion`,sub:`Minimize animations and transitions`,type:`switch`,key:`reduceMotion`},
     {title:`Dark theme`,sub:`Use a darker interface`,type:`switch`,key:`darkTheme`,default:true},
-    {title:`White Mode (Light Theme)`,sub:`Switch to clean white aesthetic with high-contrast text`,type:`switch`,key:`whiteMode`,default:false},
+    {title:`White mode`,sub:`Use a light interface`,type:`switch`,key:`whiteMode`,default:false}, {title:`Pure black theme`,sub:`True black background for OLED screens`,type:`switch`,key:`amoledTheme`,default:false},
     {title:`High contrast`,sub:`Increase contrast for readability`,type:`switch`,key:`highContrast`},
     {title:`Large text`,sub:`Use larger labels and controls`,type:`switch`,key:`largeText`},
     {title:`Haptic seek feedback`,sub:`Vibrate while seeking`,type:`switch`,key:`hapticSeek`},
@@ -235,7 +235,7 @@ function v(){
 
   let renderSetting=(item)=>{
     if(item.type===`switch`){
-      let checked=item.key===`reminders`?remindersEnabled:(v[item.key]??item.default??false);
+      let checked=item.key===`reminders`?remindersEnabled:item.key===`showNetworkStatus`?netStatusShown:item.key===`amoledTheme`?(amoledOn&&(()=>{try{return localStorage.getItem(`im_white_mode`)!==`true`}catch{return true}})()):(v[item.key]??item.default??false);
       return (0,g.jsx)(_,{
         icon:(0,g.jsx)(h,{className:`h-4 w-4`}),
         title:item.title,
@@ -243,9 +243,7 @@ function v(){
         right:(0,g.jsx)(f,{
           "aria-label":item.title,
           checked:checked,
-          onCheckedChange:val=>{
-            if(item.key===`reminders`)toggleReminders(val);
-            else y(item.key,val);
+          onCheckedChange:val=>{ if(item.key===`reminders`)toggleReminders(val); else if(item.key===`amoledTheme`){ setAmoledOn(val); try{ if(window.__im_setAppTheme)window.__im_setAppTheme(val?`amoled`:`default`); }catch(e){} if(val)y(`whiteMode`,false); } else if(item.key===`showNetworkStatus`){ setNetStatusShown(val); try{ localStorage.setItem(`im_show_network_status`,val?`true`:`false`); if(typeof window.__im_setNetworkStatusVisible===`function`)window.__im_setNetworkStatusVisible(val); }catch(e){} } else y(item.key,val);
           }
         })
       },item.key);
@@ -291,7 +289,7 @@ function v(){
           if(item.key===`clearSearch`){
             localStorage.removeItem(`im_recent_searches`);
             localStorage.removeItem(`insta-music-recent-searches`);
-            r.success(`Recent searches cleared 🧹`);
+            r.success(`Recent searches cleared.`);
           }else if(item.key===`clearHistory`){
             localStorage.removeItem(`im-listening-history-v1`);
             localStorage.removeItem(`im_recent_plays`);
@@ -300,7 +298,7 @@ function v(){
               demo.recent=[];
               localStorage.setItem(`insta-music-demo-v1`,JSON.stringify(demo));
             }catch(e){}
-            r.success(`Listening history cleared 🧹`);
+            r.success(`Listening history cleared.`);
           }else if(item.key===`resetSettings`){
             localStorage.clear();
             r.success(`Settings reset to defaults`);
@@ -467,7 +465,7 @@ function v(){
               (0,g.jsxs)(`div`,{
                 className:`flex items-center gap-2.5`,
                 children:[
-                  (0,g.jsx)(`span`,{className:`text-xl`,children:`🎧`}),
+                  (0,g.jsx)(`span`,{className:`text-brand-orange`,children:(0,g.jsxs)(`svg`,{width:24,height:24,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:1.75,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":!0,className:`shrink-0`,children:[(0,g.jsx)(`path`,{d:`M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3`})]})}),
                   (0,g.jsxs)(`div`,{
                     children:[
                       (0,g.jsx)(`h3`,{className:`text-sm font-extrabold text-foreground`,children:`Hardware Audio Profile`}),
@@ -479,7 +477,7 @@ function v(){
               (0,g.jsx)(`button`,{
                 onClick:()=>window.__im_openAudioLab&&window.__im_openAudioLab(),
                 className:`rounded-full bg-brand-orange/15 px-3 py-1 text-xs font-bold text-brand-orange hover:bg-brand-orange/25 active:scale-95`,
-                children:`Audio Lab →`
+                children:`Audio settings`
               })
             ]
           }),
@@ -493,7 +491,7 @@ function v(){
                   (0,g.jsxs)(`div`,{
                     className:`flex items-center gap-3`,
                     children:[
-                      (0,g.jsx)(`span`,{className:`text-2xl`,children:`🔊`}),
+                      (0,g.jsx)(`span`,{className:`text-brand-orange`,children:(0,g.jsxs)(`svg`,{width:24,height:24,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:1.75,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":!0,className:`shrink-0`,children:[(0,g.jsx)(`path`,{d:`M11 5 6 9H2v6h4l5 4V5z`}),(0,g.jsx)(`path`,{d:`M15.54 8.46a5 5 0 0 1 0 7.07`}),(0,g.jsx)(`path`,{d:`M19.07 4.93a10 10 0 0 1 0 14.14`})]})}),
                       (0,g.jsxs)(`div`,{
                         children:[
                           (0,g.jsx)(`div`,{className:`text-sm font-bold text-foreground`,children:`Bluetooth Speaker (Bass Boost)`}),
@@ -512,7 +510,7 @@ function v(){
                   (0,g.jsxs)(`div`,{
                     className:`flex items-center gap-3`,
                     children:[
-                      (0,g.jsx)(`span`,{className:`text-2xl`,children:`🎧`}),
+                      (0,g.jsx)(`span`,{className:`text-brand-orange`,children:(0,g.jsxs)(`svg`,{width:24,height:24,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:1.75,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":!0,className:`shrink-0`,children:[(0,g.jsx)(`path`,{d:`M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3`})]})}),
                       (0,g.jsxs)(`div`,{
                         children:[
                           (0,g.jsx)(`div`,{className:`text-sm font-bold text-foreground`,children:`Headphones (Ear Protection & Safety)`}),
@@ -531,7 +529,7 @@ function v(){
                   (0,g.jsxs)(`div`,{
                     className:`flex items-center gap-3`,
                     children:[
-                      (0,g.jsx)(`span`,{className:`text-2xl`,children:`🎵`}),
+                      (0,g.jsx)(`span`,{className:`text-brand-orange`,children:(0,g.jsxs)(`svg`,{width:24,height:24,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:1.75,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":!0,className:`shrink-0`,children:[(0,g.jsx)(`path`,{d:`M9 18V5l12-2v13`}),(0,g.jsx)(`circle`,{cx:`6`,cy:`18`,r:`3`}),(0,g.jsx)(`circle`,{cx:`18`,cy:`16`,r:`3`})]})}),
                       (0,g.jsxs)(`div`,{
                         children:[
                           (0,g.jsx)(`div`,{className:`text-sm font-bold text-foreground`,children:`Standard Balanced Reference`}),
@@ -848,9 +846,9 @@ function v(){
                 (0,g.jsxs)(`div`,{
                   className:`mt-4 w-full rounded-xl border border-border/40 bg-surface/60 p-3 text-xs text-left space-y-1.5`,
                   children:[
-                    (0,g.jsx)(`p`,{children:`🎵 Audio Engine: Hardware-accelerated Web Audio`}),
-                    (0,g.jsx)(`p`,{children:`🚗 Car Integration: Android Auto MediaLibraryService`}),
-                    (0,g.jsx)(`p`,{children:`✉️ Contact: support@instamusic.app`})
+                    (0,g.jsx)(`p`,{children:`Audio engine: Hardware-accelerated Web Audio`}),
+                    (0,g.jsx)(`p`,{children:`Car integration: Android Auto MediaLibraryService`}),
+                    (0,g.jsx)(`p`,{children:`Contact: support@instamusic.app`})
                   ]
                 })
               ]

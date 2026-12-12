@@ -1,3 +1,8 @@
+(function(){
+  // Outline icon set used in place of emojis (consistent 1.75 stroke)
+  var M = {"music": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M9 18V5l12-2v13\"></path><circle cx=\"6\" cy=\"18\" r=\"3\"></circle><circle cx=\"18\" cy=\"16\" r=\"3\"></circle></svg>", "disc": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle></svg>", "sparkles": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M12 3l1.9 5.8L20 10l-5 3.6 1.5 6.4-4.5-3.4-4.5 3.4L9 13.6 4 10l6.1-1.2z\"></path></svg>", "flame": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path></svg>", "heart": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z\"></path></svg>", "swords": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M14.5 17.5 3 6V3h3l11.5 11.5\"></path><path d=\"M13 19l6-6\"></path><path d=\"M16 16l4 4\"></path><path d=\"M19 21l2-2\"></path><path d=\"M14.5 6.5 18 3h3v3l-3.5 3.5\"></path><path d=\"M5 14l4 4\"></path><path d=\"M7 17l-3 3\"></path><path d=\"M3 19l2 2\"></path></svg>", "target": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"6\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle></svg>", "globe": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M2 12h20\"></path><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"></path></svg>", "radio": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\"></path><path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\"></path><circle cx=\"12\" cy=\"12\" r=\"2\"></circle><path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\"></path><path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\"></path></svg>", "crown": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z\"></path><path d=\"M5 20h14\"></path></svg>", "mic": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z\"></path><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"></path><path d=\"M12 19v3\"></path></svg>", "guitar": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"8\" cy=\"16\" r=\"4\"></circle><path d=\"M10.8 13.2 20 4\"></path><path d=\"M18 2l4 4\"></path><path d=\"M7 16h.01\"></path></svg>", "smartphone": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"></rect><path d=\"M12 18h.01\"></path></svg>", "sliders": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M4 21v-7\"></path><path d=\"M4 10V3\"></path><path d=\"M12 21v-9\"></path><path d=\"M12 8V3\"></path><path d=\"M20 21v-5\"></path><path d=\"M20 12V3\"></path><path d=\"M1 14h6\"></path><path d=\"M9 8h6\"></path><path d=\"M17 16h6\"></path></svg>", "crossfade": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\"></path><path d=\"m18 2 4 4-4 4\"></path><path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\"></path><path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\"></path><path d=\"m18 14 4 4-4 4\"></path></svg>", "calendar": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"></rect><path d=\"M16 2v4\"></path><path d=\"M8 2v4\"></path><path d=\"M3 10h18\"></path></svg>", "trophy": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"></path><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"></path><path d=\"M4 22h16\"></path><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"></path><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"></path><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2z\"></path></svg>", "headphones": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path></svg>", "speaker": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M11 5 6 9H2v6h4l5 4V5z\"></path><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"></path><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"></path></svg>", "car": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"></path><circle cx=\"7\" cy=\"17\" r=\"2\"></circle><path d=\"M9 17h6\"></path><circle cx=\"17\" cy=\"17\" r=\"2\"></circle></svg>", "mail": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"></rect><path d=\"m22 7-10 6L2 7\"></path></svg>", "cloud": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z\"></path></svg>", "sun": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg>", "moon": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z\"></path></svg>", "check": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>", "hourglass": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M5 22h14\"></path><path d=\"M5 2h14\"></path><path d=\"M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.42A2 2 0 0 0 7 17.83V22\"></path><path d=\"M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.42A2 2 0 0 0 17 6.17V2\"></path></svg>", "focus": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18z\"></path><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18z\"></path><path d=\"M12 5v13\"></path></svg>", "coffee": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"></path><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z\"></path><path d=\"M6 2v2\"></path><path d=\"M10 2v2\"></path><path d=\"M14 2v2\"></path></svg>", "zap": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M13 2 3 14h9l-1 8 10-12h-9l1-8z\"></path></svg>", "rain": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2\"></path><path d=\"M16 14v6\"></path><path d=\"M8 14v6\"></path><path d=\"M12 16v6\"></path></svg>", "party": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M5.8 11.3 2 22l10.7-3.8\"></path><path d=\"M4 3h.01\"></path><path d=\"M22 8h.01\"></path><path d=\"M15 2h.01\"></path><path d=\"M22 20h.01\"></path><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"></path><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2z\"></path></svg>", "save": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"></path><path d=\"M17 21v-8H7v8\"></path><path d=\"M7 3v5h8\"></path></svg>", "signal": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M2 20h.01\"></path><path d=\"M7 20v-4\"></path><path d=\"M12 20v-8\"></path><path d=\"M17 20V8\"></path><path d=\"M22 4v16\"></path></svg>", "pin": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg>", "settings": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>", "badge": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"8\" r=\"6\"></circle><path d=\"M15.48 12.89 17 22l-5-3-5 3 1.52-9.11\"></path></svg>", "info": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 16v-4\"></path><path d=\"M12 8h.01\"></path></svg>", "play": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M6 3l14 9-14 9V3z\"></path></svg>", "list": "<svg width=\"__S__\" height=\"__S__\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex-shrink:0;display:inline-block;vertical-align:middle;\"><path d=\"M8 6h13\"></path><path d=\"M8 12h13\"></path><path d=\"M8 18h13\"></path><path d=\"M3 6h.01\"></path><path d=\"M3 12h.01\"></path><path d=\"M3 18h.01\"></path></svg>"};
+  window.__imIcon = function(name, size){ var s = M[name] || M.info; return s.replace(/__S__/g, String(size || 20)); };
+})();
 (function() {
   // Automatic proxy rewriter for broken JioSaavn endpoints
   try {
@@ -213,7 +218,7 @@
 
   // Network quality & speed querying
   var lastNetworkPercent = -1;
-  var chipIsCompact = false;
+  var chipIsCompact = true; // Compact by default: signal bars and percentage only
   var chipIdleTimer = null;
   var wasOffline = false;
   var onlineDismissTimer = null;
@@ -305,9 +310,7 @@
         pill.innerHTML = [
           iconSvg,
           '<div style="display:flex;align-items:center;gap:6px;">',
-          '  <span style="color:#FFFFFF;font-weight:600;font-size:12px;">Offline Mode</span>',
-          '  <span style="color:rgba(255,255,255,0.25);font-size:11px;" aria-hidden="true">•</span>',
-          '  <span style="color:#A1A1AA;font-weight:400;font-size:12px;">Saved Library ready</span>',
+          '  <span style="color:#FFFFFF;font-weight:600;font-size:12px;">You are offline. Some features may not work.</span>',
           '</div>',
           '<button id="__im_offline_btn_lib" aria-label="Open your saved music library" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border:1px solid rgba(255,255,255,0.22);border-radius:9999px;padding:4px 11px;font-size:11px;font-weight:500;cursor:pointer;margin-left:4px;letter-spacing:0.2px;transition:all 0.2s;outline:none;">Open Library</button>'
         ].join('');
@@ -362,9 +365,9 @@
 
   // Movable & Draggable Network Quality Chip with Long-Press Dismiss
   function updateNetworkQualityUI() {
-    // If user long-pressed to dismiss in this session, respect it
+    // Hidden by long press or by the "Show network status" setting (persisted)
     try {
-      if (sessionStorage.getItem('__im_net_chip_dismissed') === '1') {
+      if (localStorage.getItem('im_show_network_status') === 'false') {
         var existing = document.getElementById('__im_network_quality_chip');
         if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
         return;
@@ -401,18 +404,16 @@
       else if (document.documentElement) document.documentElement.appendChild(chip);
     }
 
-    // Apply position: user custom coordinates or auto resting spot
-    if (userChipPos && typeof userChipPos.left === 'number' && typeof userChipPos.top === 'number') {
+    // Anchored above the bottom navigation and mini player so it never covers controls
+    if (false) {
       chip.style.left = userChipPos.left + 'px';
       chip.style.top = userChipPos.top + 'px';
       chip.style.right = 'auto';
       chip.style.bottom = 'auto';
     } else {
       // Default lower-right resting position (floating gracefully above mini player or navigation)
-      var playerBar = document.querySelector('[data-player-bar], .mini-player, [data-bottom-player]') ||
-                      (document.querySelector('audio') && document.querySelector('div.fixed.bottom-0'));
-      var targetBottom = playerBar ? '138px' : '82px';
-      chip.style.right = '14px';
+      var targetBottom = (__imBottomChromeOffset() + 8) + 'px';
+      chip.style.right = '12px';
       chip.style.bottom = targetBottom;
       chip.style.left = 'auto';
       chip.style.top = 'auto';
@@ -427,7 +428,22 @@
     lastNetworkPercent = q.percent;
   }
 
-  // Movable drag logic and long-press deletion handler
+  // Height of fixed bottom chrome (bottom navigation + mini player)
+  function __imBottomChromeOffset() {
+    var vh = window.innerHeight || 640, minTop = vh;
+    try {
+      var nodes = document.querySelectorAll('nav[aria-label="Main"], [data-mini-player], [data-player-bar], .fixed.bottom-0, .fixed.inset-x-0');
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (n.id === '__im_network_quality_chip') continue;
+        var r = n.getBoundingClientRect();
+        if (r.height > 0 && r.height < vh * 0.5 && r.bottom >= vh - 2 && r.top < minTop) minTop = r.top;
+      }
+    } catch(e) {}
+    return Math.max(16, Math.round(vh - minTop));
+  }
+
+  // Long-press handler (dragging removed so the pill stays anchored)
   function attachMovableGestureHandler(chip) {
     var startX = 0, startY = 0;
     var initialLeft = 0, initialTop = 0;
@@ -452,7 +468,7 @@
         if (!hasMoved) {
           triggerChipDismiss(chip);
         }
-      }, 550);
+      }, 500);
 
       // Subtle hold feedback
       chip.style.transform = 'scale(0.95)';
@@ -465,7 +481,7 @@
 
       if (!hasMoved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
         hasMoved = true;
-        isDragging = true;
+        isDragging = false;
         if (longPressTimer) {
           clearTimeout(longPressTimer);
           longPressTimer = null;
@@ -561,21 +577,52 @@
     });
   }
 
-  // Long-press deletion animation & session storage persistence
+  // Long press hides the pill: light haptic, 200 ms fade, persisted
   function triggerChipDismiss(chip) {
     if (!chip) return;
     try {
-      if (navigator.vibrate) navigator.vibrate(40);
+      var hb = window.MediaBridge || window.Android;
+      if (hb && typeof hb.hapticFeedback === 'function') hb.hapticFeedback(0);
+      else if (navigator.vibrate) navigator.vibrate(15);
     } catch(e) {}
-
-    chip.style.animation = 'imLongPressDissolve 0.38s cubic-bezier(0.16,1,0.3,1) forwards';
-    try {
-      sessionStorage.setItem('__im_net_chip_dismissed', '1');
-    } catch(e) {}
-
+    chip.style.animation = 'none';
+    chip.style.transition = 'opacity 0.2s ease';
+    chip.style.opacity = '0';
+    try { localStorage.setItem('im_show_network_status', 'false'); } catch(e) {}
     setTimeout(function() {
       if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
-    }, 390);
+    }, 210);
+  }
+
+  window.__im_setNetworkStatusVisible = function(show) {
+    try { localStorage.setItem('im_show_network_status', show ? 'true' : 'false'); } catch(e) {}
+    if (show) { updateNetworkQualityUI(); }
+    else {
+      var c = document.getElementById('__im_network_quality_chip');
+      if (c && c.parentNode) c.parentNode.removeChild(c);
+    }
+  };
+
+  // One-time inline banner when the connection becomes very poor (shown even if the pill is hidden)
+  var __imWeakBannerShown = false;
+  function updateWeakConnectionBanner() {
+    var q = queryNetworkQuality();
+    var el = document.getElementById('__im_weak_banner');
+    var weak = q.online && q.percent > 0 && q.percent < 25;
+    if (weak && !__imWeakBannerShown && !el) {
+      __imWeakBannerShown = true;
+      el = document.createElement('div');
+      el.id = '__im_weak_banner';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);left:50%;transform:translateX(-50%);z-index:99999;max-width:calc(100% - 32px);padding:8px 14px;border-radius:9999px;background:rgba(18,18,22,0.94);border:1px solid rgba(245,158,11,0.4);color:#FFFFFF;font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;gap:8px;transition:opacity 0.2s ease;';
+      el.innerHTML = ((window.__imIcon && window.__imIcon('signal', 14)) || '') + '<span>Your connection is weak. Some features may not work.</span>';
+      (document.body || document.documentElement).appendChild(el);
+    } else if (el && (!q.online || q.percent >= 40)) {
+      el.style.opacity = '0';
+      setTimeout(function() { if (el && el.parentNode) el.parentNode.removeChild(el); }, 210);
+    }
+    if (!weak && q.online && q.percent >= 40) __imWeakBannerShown = false;
   }
 
   function resetChipIdleTimer() {
@@ -618,17 +665,14 @@
     var labelText = q.online ? q.label : 'Offline';
     var percentText = q.online ? (q.percent + '%') : 'Offline';
 
-    var accessibilityText = q.online ?
-      ('Connection quality: ' + q.percent + '% ' + q.label + '. Movable indicator. Long press to hide.') :
-      'App is offline. Saved Library is ready. Movable indicator. Long press to hide.';
+    var accessibilityText = 'Network status. Long press to hide.';
     chip.setAttribute('aria-label', accessibilityText);
 
-    var dotHtml = [
-      '<div style="position:relative;width:8px;height:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">',
-      '  <div style="position:absolute;width:16px;height:16px;border-radius:50%;background:' + accentColor + ';opacity:0.25;animation:imPulseAura 2.4s infinite;"></div>',
-      '  <div style="width:7px;height:7px;border-radius:50%;background:' + accentColor + ';box-shadow:0 0 6px ' + accentColor + ';"></div>',
-      '</div>'
-    ].join('');
+    var bars = !q.online ? 0 : (q.percent >= 75 ? 4 : q.percent >= 50 ? 3 : q.percent >= 25 ? 2 : 1);
+    var dotHtml = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0;">' +
+      [['M4 20v-3',1],['M9.5 20v-7',2],['M15 20v-11',3],['M20.5 20V4',4]].map(function(p){
+        return '<path d="' + p[0] + '" stroke="' + (bars >= p[1] ? accentColor : 'rgba(255,255,255,0.22)') + '"></path>';
+      }).join('') + '</svg>';
 
     var labelStyle = chipIsCompact ? 'max-width:0;opacity:0;overflow:hidden;margin-left:0;' : 'max-width:140px;opacity:1;margin-left:2px;';
 
@@ -688,6 +732,7 @@
   function handlePeriodicNetworkUpdates() {
     updateOfflineUI();
     updateNetworkQualityUI();
+    try { updateWeakConnectionBanner(); } catch(e) {}
   }
 
   window.addEventListener('online', handlePeriodicNetworkUpdates);
@@ -780,7 +825,7 @@
         try {
           var b = bridge();
           if (b && b.showToast) {
-            b.showToast('Song is not saved offline. Open Library to listen to your saved songs!');
+            b.showToast('This song is not saved offline. Open Library to play your saved songs.');
           }
         } catch(e) {}
       }
@@ -1097,7 +1142,7 @@
 
   setInterval(sync, 1000);
 
-    // Top-to-bottom smooth badge notification 📛
+    // Top-to-bottom smooth badge notification
   window.__im_show_smooth_badge = function(title, message, icon) {
     var id = "__im_top_smooth_badge";
     var existing = document.getElementById(id);
@@ -1117,16 +1162,17 @@
       "cursor:pointer;-webkit-tap-highlight-color:transparent;"
     ].join("");
 
-    var ico = icon || "📛";
+    var ico = (window.__imIcon && window.__imIcon(icon || "info", 20)) || "";
+    var isSoon = !title || /coming soon|in development/i.test(String(title) + " " + String(message || ""));
     var t = title || "Coming Soon";
-    var m = message || "This feature is currently in production and launching in the next release!";
+    var m = message || "This feature is in development.";
 
     badge.innerHTML = [
-      '<div style="flex-shrink:0;width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg, rgba(255,87,34,0.25), rgba(225,29,72,0.25));border:1px solid rgba(255,87,34,0.4);display:flex;align-items:center;justify-content:center;font-size:20px;">' + ico + '</div>',
+      '<div style="flex-shrink:0;width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg, rgba(255,87,34,0.25), rgba(225,29,72,0.25));border:1px solid rgba(255,87,34,0.4);display:flex;align-items:center;justify-content:center;color:#FFFFFF;">' + ico + '</div>',
       '<div style="flex:1;min-width:0;">',
       '  <div style="display:flex;align-items:center;gap:6px;">',
       '    <span style="color:#FFFFFF;font-size:13.5px;font-weight:700;letter-spacing:-0.2px;">' + t + '</span>',
-      '    <span style="font-size:9.5px;font-weight:800;background:linear-gradient(135deg,#FF5722,#E11D48);color:#FFF;padding:2px 7px;border-radius:9999px;text-transform:uppercase;">Coming Soon</span>',
+      (isSoon ? '    <span style="font-size:9.5px;font-weight:800;background:linear-gradient(135deg,#FF5722,#E11D48);color:#FFF;padding:2px 7px;border-radius:9999px;text-transform:uppercase;">Coming Soon</span>' : ''),
       '  </div>',
       '  <div style="color:#9CA3AF;font-size:11.5px;line-height:1.4;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">' + m + '</div>',
       '</div>',
@@ -1153,7 +1199,7 @@
     (document.body || document.documentElement).appendChild(badge);
   };
   window.__im_show_create_loading_soon = function() {
-    window.__im_show_smooth_badge("InstaMusic Studio", "AI stems, remixing & original song creation tools are dropping soon! 📛", "📛");
+    window.__im_show_smooth_badge("InstaMusic Studio", "AI stems, remixing and song creation tools are in development.", "info");
   };
 
   // Intercept click on Create navigation or AI Mood Mix card
@@ -1181,7 +1227,7 @@
         if (target.closest && (target.closest("button") || target.closest("a") || target.closest("[role='button']"))) {
           e.preventDefault();
           e.stopPropagation();
-          window.__im_show_smooth_badge("AI Mood Mix", "Personalized AI Mood Playlists tailored to your vibe are coming in the next release! 📛", "📛");
+          window.__im_show_smooth_badge("AI Mood Mix", "Personalized mood playlists are in development.", "info");
           return;
         }
       }
@@ -1924,10 +1970,10 @@
         <div class="im-modal-sheet" style="max-height:88vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#06b6d4);display:grid;place-items:center;font-size:20px;">☁️</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#06b6d4);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;">Lovable Cloud Sync</h3>
-                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Multi-device session & library sync</p>
+                <h3 style="font-size:18px;font-weight:800;margin:0;">Data storage</h3>
+                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Your data is saved on this device</p>
               </div>
             </div>
             <button onclick="document.getElementById('im-cloud-sync-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
@@ -1941,7 +1987,7 @@
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.3);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);">
               <span style="font-family:monospace;font-size:18px;font-weight:800;letter-spacing:0.1em;color:#fff;">${code}</span>
-              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');alert('Sync code copied to clipboard!')" style="background:#ff5722;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');alert('Sync code copied.')" style="background:#ff5722;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
             </div>
             <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Enter this code on your other devices to sync votes, battles, and custom library mixes instantly.</p>
           </div>
@@ -1971,7 +2017,7 @@
             </div>
           </div>
 
-          <button onclick="triggerHaptic();LovableCloud.syncWithCloud('sync_ping', {t:Date.now()});if(window.__im_show_smooth_badge)window.__im_show_smooth_badge('Cloud Sync','All data synchronized successfully!','☁️');document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
+          <button onclick="triggerHaptic();LovableCloud.syncWithCloud('sync_ping', {t:Date.now()});if(window.__im_show_smooth_badge)window.__im_show_smooth_badge('Data storage','Your data is saved on this device.','cloud');document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
         </div>
       </div>
     `;
@@ -2000,6 +2046,7 @@
 
   window.__im_toggleWhiteMode = function(enable) {
     try {
+      if (enable && window.__im_setAppTheme) window.__im_setAppTheme('default', true);
       if (enable) {
         document.documentElement.classList.add('light-mode');
         document.documentElement.classList.remove('dark');
@@ -2011,9 +2058,9 @@
         localStorage.setItem('im_theme', 'dark');
         localStorage.setItem('im_white_mode', 'false');
       }
-      var msg = enable ? "White Mode Activated" : "Classic Dark Mode Activated";
+      var msg = enable ? "White mode is on." : "Dark mode is on.";
       if (window.__im_show_smooth_badge) {
-        window.__im_show_smooth_badge("Display Mode", msg, enable ? "☀️" : "🌙");
+        window.__im_show_smooth_badge("Display mode", msg, enable ? "sun" : "moon");
       }
     } catch(e){}
   };
@@ -2050,11 +2097,11 @@
     // Trigger visual toast
     if (window.__im_show_smooth_badge) {
       if (profile === 'bluetooth_speaker') {
-        window.__im_show_smooth_badge("Hardware DSP", "Bluetooth Speaker Profile: +8.5 dB Bass Resonance", "🔊");
+        window.__im_show_smooth_badge("Hardware DSP", "Bluetooth speaker profile: +8.5 dB bass", "speaker");
       } else if (profile === 'headphones') {
-        window.__im_show_smooth_badge("Hearing Protection", "Headphone Profile: 85 dB Acoustic Safety Limiter", "🎧");
+        window.__im_show_smooth_badge("Hearing Protection", "Headphone profile: 85 dB safety limiter", "headphones");
       } else {
-        window.__im_show_smooth_badge("Hardware DSP", "Balanced Studio Profile Active", "🎛️");
+        window.__im_show_smooth_badge("Hardware DSP", "Balanced profile is on.", "sliders");
       }
     }
   }
@@ -2070,7 +2117,7 @@
 
     // Visual feedback
     if (window.__im_show_smooth_badge) {
-      window.__im_show_smooth_badge("Now Playing", title + (artist ? " • " + artist : ""), "▶");
+      window.__im_show_smooth_badge("Now Playing", title + (artist ? " • " + artist : ""), "play");
     }
 
     // Record to persistent playback history
@@ -2115,14 +2162,14 @@
 
   // --- 5. SOUND MAP (WORLD MUSIC DISCOVERY WITH LIVE SEARCH) ---
   var SOUND_MAP_REGIONS = [
-    { code: 'IN', name: 'India', flag: '🇮🇳', query: 'Top Hindi 2026', desc: 'Bollywood & Independent' },
-    { code: 'US', name: 'United States', flag: '🇺🇸', query: 'Billboard Hot 100', desc: 'Billboard Top Charts' },
-    { code: 'GB', name: 'United Kingdom', flag: '🇬🇧', query: 'UK Top 40', desc: 'British Pop & Electronic' },
-    { code: 'KR', name: 'South Korea', flag: '🇰🇷', query: 'K-Pop Top Hits', desc: 'K-Pop Global Charts' },
-    { code: 'JP', name: 'Japan', flag: '🇯🇵', query: 'J-Pop Top Hits', desc: 'J-Pop & Anime Sounds' },
-    { code: 'NG', name: 'Nigeria', flag: '🇳🇬', query: 'Afrobeats Top Hits', desc: 'Afrobeats & Amapiano' },
-    { code: 'BR', name: 'Brazil', flag: '🇧🇷', query: 'Latin Hits Top', desc: 'Latin & Brazilian Funk' },
-    { code: 'ES', name: 'Spain', flag: '🇪🇸', query: 'Reggaeton Hits', desc: 'Spanish Reggaeton & Urban' }
+    { code: 'IN', name: 'India', query: 'Top Hindi 2026', desc: 'Bollywood & Independent' },
+    { code: 'US', name: 'United States', query: 'Billboard Hot 100', desc: 'Billboard Top Charts' },
+    { code: 'GB', name: 'United Kingdom', query: 'UK Top 40', desc: 'British Pop & Electronic' },
+    { code: 'KR', name: 'South Korea', query: 'K-Pop Top Hits', desc: 'K-Pop Global Charts' },
+    { code: 'JP', name: 'Japan', query: 'J-Pop Top Hits', desc: 'J-Pop & Anime Sounds' },
+    { code: 'NG', name: 'Nigeria', query: 'Afrobeats Top Hits', desc: 'Afrobeats & Amapiano' },
+    { code: 'BR', name: 'Brazil', query: 'Latin Hits Top', desc: 'Latin & Brazilian Funk' },
+    { code: 'ES', name: 'Spain', query: 'Reggaeton Hits', desc: 'Spanish Reggaeton & Urban' }
   ];
 
   window.__im_openSoundMap = function(selectedCode) {
@@ -2137,9 +2184,9 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#ff9800);display:grid;place-items:center;font-size:22px;">🌍</div>
+              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#ff9800);display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">World Sound Map</h3>
+                <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Regional Sounds</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Stream real-time regional chart leaders</p>
               </div>
             </div>
@@ -2150,22 +2197,22 @@
             ${SOUND_MAP_REGIONS.map(function(r) {
               var isSel = r.code === activeRegion.code;
               return `<button onclick="window.__im_openSoundMap('${r.code}')" style="display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:${isSel ? '1.5px solid #ff5722' : '1px solid rgba(255,255,255,0.1)'};background:${isSel ? 'rgba(255,87,34,0.18)' : 'rgba(255,255,255,0.04)'};color:${isSel ? '#ff5722' : '#e4e4e7'};font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
-                <span>${r.flag}</span> <span>${r.name}</span>
+                <span style="font-size:10px;font-weight:800;opacity:0.7;letter-spacing:0.04em;">${r.code}</span> <span>${r.name}</span>
               </button>`;
             }).join('')}
           </div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,87,34,0.08);border:1px solid rgba(255,87,34,0.2);border-radius:16px;margin-bottom:14px;">
             <div>
-              <div style="font-size:14px;font-weight:800;color:#fff;">${activeRegion.flag} ${activeRegion.name} • Top Charts</div>
+              <div style="font-size:14px;font-weight:800;color:#fff;">${activeRegion.name} • Top Charts</div>
               <div style="font-size:11px;color:#a1a1aa;">${activeRegion.desc} • Live saavn catalogue</div>
             </div>
-            <button id="im-soundmap-playall" style="background:#ff5722;color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;">▶ Play All</button>
+            <button id="im-soundmap-playall" style="background:#ff5722;color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play all</button>
           </div>
 
           <div id="im-sound-map-tracks" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;min-height:220px;">
             <div style="text-align:center;padding:40px 20px;color:#a1a1aa;">
-              <div style="font-size:24px;margin-bottom:8px;">⏳</div>
+              <div style="font-size:24px;margin-bottom:8px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.42A2 2 0 0 0 7 17.83V22"></path><path d="M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.42A2 2 0 0 0 17 6.17V2"></path></svg></div>
               <div style="font-size:13px;font-weight:600;">Loading verified regional tracks...</div>
             </div>
           </div>
@@ -2204,7 +2251,7 @@
             <div class="im-spotify-row" onclick="window.__im_playTrackDirect('${safeTitle}', '${safeArtist}', '${safeCover}', '${safeId}', ${JSON.stringify(queueIds).replace(/"/g, '&quot;')})">
               <div class="im-spotify-cover">
                 <img src="${safeCover}" alt="" />
-                <div class="im-spotify-play-overlay">▶</div>
+                <div class="im-spotify-play-overlay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg></div>
               </div>
               <div class="im-spotify-info">
                 <div class="im-song-title">${t.title}</div>
@@ -2270,7 +2317,7 @@
     LovableCloud.set('custom_battles', customBattles);
 
     if (window.__im_show_smooth_badge) {
-      window.__im_show_smooth_badge("Vote Recorded", "Your community vote has been counted & synced to cloud!", "✅");
+      window.__im_show_smooth_badge("Vote Recorded", "Your vote has been recorded.", "check");
     }
 
     window.__im_openTrackBattlesModal(battleId);
@@ -2289,9 +2336,9 @@
             <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
               <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
             </div>
-            <div style="width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:32px;margin:0 auto 16px;">⚔️</div>
-            <h3 style="font-size:20px;font-weight:800;color:#fff;margin:0 0 6px;">No Active Track Battles</h3>
-            <p style="font-size:13px;color:#a1a1aa;margin:0 0 24px;line-height:1.5;">Pitch any two songs head-to-head and let the community vote on the winner!</p>
+            <div style="width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:32px;margin:0 auto 16px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg></div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin:0 0 6px;">No active song battles</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin:0 0 24px;line-height:1.5;">Pitch any two songs head-to-head and let listeners vote for the winner.</p>
             <button onclick="document.getElementById('im-battles-modal').remove();window.__im_openCreateBattleModal();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(255,87,34,0.3);">Launch First Track Battle</button>
           </div>
         </div>
@@ -2319,9 +2366,9 @@
         <div class="im-modal-sheet" style="max-height:92vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:22px;">⚔️</div>
+              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Track Battles</h3>
+                <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Song Battles</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Community Music Face-Off</p>
               </div>
             </div>
@@ -2351,7 +2398,7 @@
               <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackA.artist}</div>
 
               <div style="display:flex;gap:6px;width:100%;margin-top:auto;">
-                <button onclick="window.__im_playTrackDirect('${b.trackA.title.replace(/'/g, "\'")}', '${b.trackA.artist.replace(/'/g, "\'")}', '${b.trackA.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">▶ Play</button>
+                <button onclick="window.__im_playTrackDirect('${b.trackA.title.replace(/'/g, "\'")}', '${b.trackA.artist.replace(/'/g, "\'")}', '${b.trackA.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
                 <button onclick="window.__im_voteBattle('${b.id}', 'A')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'A' ? '#10b981' : '#ff5722'};border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'A' ? 'Voted' : 'Vote'}</button>
               </div>
             </div>
@@ -2363,7 +2410,7 @@
               <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackB.artist}</div>
 
               <div style="display:flex;gap:6px;width:100%;margin-top:auto;">
-                <button onclick="window.__im_playTrackDirect('${b.trackB.title.replace(/'/g, "\'")}', '${b.trackB.artist.replace(/'/g, "\'")}', '${b.trackB.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">▶ Play</button>
+                <button onclick="window.__im_playTrackDirect('${b.trackB.title.replace(/'/g, "\'")}', '${b.trackB.artist.replace(/'/g, "\'")}', '${b.trackB.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
                 <button onclick="window.__im_voteBattle('${b.id}', 'B')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'B' ? '#10b981' : '#ff5722'};border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'B' ? 'Voted' : 'Vote'}</button>
               </div>
             </div>
@@ -2396,7 +2443,7 @@
       <div class="im-modal-backdrop" id="im-create-battle-modal" onclick="if(event.target===this)this.remove()">
         <div class="im-modal-sheet" style="max-height:85vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-            <h3 style="font-size:18px;font-weight:800;margin:0;">Launch Track Battle</h3>
+            <h3 style="font-size:18px;font-weight:800;margin:0;">New song battle</h3>
             <button onclick="document.getElementById('im-create-battle-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
           </div>
 
@@ -2478,7 +2525,7 @@
       if (modal) modal.remove();
 
       if (window.__im_show_smooth_badge) {
-        window.__im_show_smooth_badge("Battle Launched", title + " is now live and synced to cloud!", "⚔️");
+        window.__im_show_smooth_badge("Battle Launched", title + " is now live.", "swords");
       }
       window.__im_openTrackBattlesModal(newBattle.id);
     }).catch(function() {
@@ -2492,13 +2539,13 @@
 
   // --- 7. MOOD-TO-MUSIC ENGINE (REAL-TIME GENERATION & QUEUE LOADING) ---
   var MOOD_PRESETS = [
-    { name: 'Focus & Study', icon: '🧠', query: 'Instrumental Study Focus Beats' },
-    { name: 'Deep Chill', icon: '☕', query: 'Chill Lo-Fi Acoustic Slow' },
-    { name: 'High Energy', icon: '⚡', query: 'Workout High Energy Gym Dance' },
-    { name: 'Late Night Drive', icon: '🌙', query: 'Late Night Drive Synthwave' },
-    { name: 'Rain & Melancholy', icon: '🌧️', query: 'Emotional Melancholy Acoustic Slow' },
-    { name: 'Retro Rewind', icon: '📻', query: 'Golden Old Retro Hits Classic' },
-    { name: 'Party Anthem', icon: '🎉', query: 'Club Party Dance Electronic Pop' }
+    { name: 'Focus & Study', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18z"></path><path d="M12 5v13"></path></svg>', query: 'Instrumental Study Focus Beats' },
+    { name: 'Deep Chill', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"></path><path d="M6 2v2"></path><path d="M10 2v2"></path><path d="M14 2v2"></path></svg>', query: 'Chill Lo-Fi Acoustic Slow' },
+    { name: 'High Energy', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>', query: 'Workout High Energy Gym Dance' },
+    { name: 'Late Night Drive', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path></svg>', query: 'Late Night Drive Synthwave' },
+    { name: 'Rain & Melancholy', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path></svg>', query: 'Emotional Melancholy Acoustic Slow' },
+    { name: 'Retro Rewind', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>', query: 'Golden Old Retro Hits Classic' },
+    { name: 'Party Anthem', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M5.8 11.3 2 22l10.7-3.8"></path><path d="M4 3h.01"></path><path d="M22 8h.01"></path><path d="M15 2h.01"></path><path d="M22 20h.01"></path><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2z"></path></svg>', query: 'Club Party Dance Electronic Pop' }
   ];
 
   window.__im_openMoodToMusicModal = function() {
@@ -2507,20 +2554,20 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#ff9800);display:grid;place-items:center;font-size:22px;">✨</div>
+              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#ff9800);display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 3l1.9 5.8L20 10l-5 3.6 1.5 6.4-4.5-3.4-4.5 3.4L9 13.6 4 10l6.1-1.2z"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Mood-to-Music</h3>
-                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">AI Music Curation Engine</p>
+                <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Mood Mix</h3>
+                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Tell us how you feel and get a matching playlist.</p>
               </div>
             </div>
             <button onclick="document.getElementById('im-mood-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
           </div>
 
           <div style="margin-bottom:12px;">
-            <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Describe your vibe</label>
+            <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">How do you feel?</label>
             <div style="display:flex;gap:8px;margin-top:4px;">
               <input id="im-mood-prompt" type="text" placeholder="e.g. Rainy evening with calm coffee shop beats" style="flex:1;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
-              <button onclick="window.__im_generateMoodPlaylist(document.getElementById('im-mood-prompt').value)" style="background:#ff5722;color:#fff;border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Generate</button>
+              <button onclick="window.__im_generateMoodPlaylist(document.getElementById('im-mood-prompt').value)" style="background:#ff5722;color:#fff;border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Create Mix</button>
             </div>
           </div>
 
@@ -2534,7 +2581,7 @@
 
           <div id="im-mood-results-box" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;min-height:220px;">
             <div style="text-align:center;padding:40px 20px;color:#a1a1aa;">
-              <div style="font-size:26px;margin-bottom:8px;">🎧</div>
+              <div style="font-size:26px;margin-bottom:8px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></div>
               <div style="font-size:14px;font-weight:700;color:#fff;">Select or enter a mood</div>
               <div style="font-size:12px;margin-top:4px;">Our recommendation engine will compile an instant dynamic queue for you.</div>
             </div>
@@ -2557,7 +2604,7 @@
 
     container.innerHTML = `
       <div style="text-align:center;padding:40px 20px;color:#a1a1aa;">
-        <div style="font-size:28px;margin-bottom:8px;" class="animate-spin">⏳</div>
+        <div style="font-size:28px;margin-bottom:8px;" class="animate-spincolor:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.42A2 2 0 0 0 7 17.83V22"></path><path d="M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.42A2 2 0 0 0 17 6.17V2"></path></svg></div>
         <div style="font-size:14px;font-weight:700;color:#fff;">Curating ${moodTitle}...</div>
         <div style="font-size:12px;margin-top:4px;">Analyzing catalogue audio features and tempo signatures</div>
       </div>
@@ -2575,12 +2622,12 @@
         var headerHtml = `
           <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,87,34,0.08);border:1px solid rgba(255,87,34,0.2);border-radius:16px;margin-bottom:10px;">
             <div>
-              <div style="font-size:14px;font-weight:800;color:#fff;">✨ ${moodTitle}</div>
+              <div style="font-size:14px;font-weight:800;color:#fff;">${moodTitle}</div>
               <div style="font-size:11px;color:#a1a1aa;">${tracks.length} tracks curated from your music library</div>
             </div>
             <div style="display:flex;gap:6px;">
               <button id="im-mood-save-pl" style="background:rgba(255,255,255,0.08);color:#fff;border:none;border-radius:24px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">+ Library</button>
-              <button id="im-mood-play-pl" style="background:#ff5722;color:#fff;border:none;border-radius:24px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;">▶ Play Mix</button>
+              <button id="im-mood-play-pl" style="background:#ff5722;color:#fff;border:none;border-radius:24px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play mix</button>
             </div>
           </div>
         `;
@@ -2594,7 +2641,7 @@
             <div class="im-spotify-row" onclick="window.__im_playTrackDirect('${safeTitle}', '${safeArtist}', '${safeCover}', '${safeId}', ${JSON.stringify(queueIds).replace(/"/g, '&quot;')})">
               <div class="im-spotify-cover">
                 <img src="${safeCover}" alt="" />
-                <div class="im-spotify-play-overlay">▶</div>
+                <div class="im-spotify-play-overlay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg></div>
               </div>
               <div class="im-spotify-info">
                 <div class="im-song-title">${t.title}</div>
@@ -2645,9 +2692,9 @@
             } catch(e) {}
 
             if (window.__im_show_smooth_badge) {
-              window.__im_show_smooth_badge("Saved to Library", "'" + moodTitle + "' synced to Lovable Cloud", "💾");
+              window.__im_show_smooth_badge("Saved to Library", "'" + moodTitle + "' saved to your library.", "save");
             }
-            this.textContent = "✓ Saved & Synced";
+            this.textContent = "Saved";
             this.disabled = true;
           } catch(e){}
         };
@@ -2666,7 +2713,7 @@
         <div class="im-modal-sheet" style="max-height:88vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#10b981);display:grid;place-items:center;font-size:20px;">🎧</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#10b981);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Library Mixes</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Synced across sessions & devices</p>
@@ -2678,7 +2725,7 @@
           <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
             ${mixes.length === 0 ? `
               <div style="text-align:center;padding:40px 20px;color:#a1a1aa;">
-                <div style="font-size:28px;margin-bottom:8px;">✨</div>
+                <div style="font-size:28px;margin-bottom:8px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 3l1.9 5.8L20 10l-5 3.6 1.5 6.4-4.5-3.4-4.5 3.4L9 13.6 4 10l6.1-1.2z"></path></svg></div>
                 <div style="font-size:14px;font-weight:700;color:#fff;">No custom mixes saved yet</div>
                 <div style="font-size:12px;margin-top:4px;">Generate an AI mood mix or search a vibe and tap Save to Library.</div>
               </div>
@@ -2692,7 +2739,7 @@
                       <div style="font-size:11px;color:#a1a1aa;">${m.trackCount || (m.tracks && m.tracks.length) || 0} tracks • ${new Date(m.createdAt).toLocaleDateString()}</div>
                     </div>
                   </div>
-                  <button onclick="if(window.__instamusic_search){window.__instamusic_search('${m.query}', 20).then(function(tr){if(tr&&tr.length){window.__im_playTrackDirect(tr[0].title, tr[0].artist||'', tr[0].cover, tr[0].id, tr.map(function(x){return x.id}));document.getElementById('im-saved-mixes-modal').remove();}})}" style="background:#ff5722;color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;cursor:pointer;">▶ Play</button>
+                  <button onclick="if(window.__instamusic_search){window.__instamusic_search('${m.query}', 20).then(function(tr){if(tr&&tr.length){window.__im_playTrackDirect(tr[0].title, tr[0].artist||'', tr[0].cover, tr[0].id, tr.map(function(x){return x.id}));document.getElementById('im-saved-mixes-modal').remove();}})}" style="background:#ff5722;color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
                 </div>
               `;
             }).join('')}
@@ -2790,7 +2837,7 @@
           <!-- Lyrics Display -->
           <div id="im-sing-along-scroll" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:30px 10px;scroll-behavior:smooth;">
             <div style="text-align:center;padding:60px 20px;color:#a1a1aa;">
-              <div style="font-size:32px;margin-bottom:10px;">🎙️</div>
+              <div style="font-size:32px;margin-bottom:10px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><path d="M12 19v3"></path></svg></div>
               <div style="font-size:16px;font-weight:700;color:#fff;">Fetching synchronized lyrics...</div>
               <div style="font-size:12px;margin-top:6px;">Connecting to LRCLIB timing provider</div>
             </div>
@@ -2833,7 +2880,7 @@
       })
       .then(function(res) {
         if (!res) {
-          scrollBox.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#a1a1aa;"><div style="font-size:28px;margin-bottom:10px;">🎶</div><div style="font-size:16px;font-weight:700;color:#fff;">Lyrics Not Yet Synchronized</div><div style="font-size:13px;margin-top:6px;">Enjoy the high-fidelity audio stream!</div></div>';
+          scrollBox.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#a1a1aa;"><div style="font-size:28px;margin-bottom:10px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div><div style="font-size:16px;font-weight:700;color:#fff;">Lyrics Not Yet Synchronized</div><div style="font-size:13px;margin-top:6px;">Playback continues on this device.</div></div>';
           return;
         }
 
@@ -2917,9 +2964,9 @@
         <div class="im-modal-sheet">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#ffb300);display:grid;place-items:center;font-size:20px;">⚡</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#ffb300);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;">Smart Transitions</h3>
+                <h3 style="font-size:18px;font-weight:800;margin:0;">Crossfade</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Web Audio Gapless Crossfade</p>
               </div>
             </div>
@@ -2987,10 +3034,10 @@
 
   // --- 10. FAN MISSIONS & LISTENER MILESTONES ---
   var FAN_MISSIONS = [
-    { id: 'm1', title: 'Global Explorer', desc: 'Stream tracks from the World Sound Map', icon: '🌍', reward: 'Globetrotter Badge', required: 2 },
-    { id: 'm2', title: 'Vocal Performer', desc: 'Engage in a live Sing Along session with synced lyrics', icon: '🎤', reward: 'Sing Along Master', required: 1 },
-    { id: 'm3', title: 'Community Critic', desc: 'Cast a vote in an active Track Battle', icon: '⚔️', reward: 'Battle Decider', required: 1 },
-    { id: 'm4', title: 'Audiophile', desc: 'Tune your acoustic output in Personal Audio Lab', icon: '🎛️', reward: 'Sound Architect', required: 1 }
+    { id: 'm1', title: 'Global Explorer', desc: 'Play songs from Regional Sounds', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>', reward: 'Globetrotter Badge', required: 2 },
+    { id: 'm2', title: 'Vocal Performer', desc: 'Use Sing along with synced lyrics', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><path d="M12 19v3"></path></svg>', reward: 'Sing-along badge', required: 1 },
+    { id: 'm3', title: 'Community Critic', desc: 'Vote in an active song battle', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg>', reward: 'Battle Decider', required: 1 },
+    { id: 'm4', title: 'Audiophile', desc: 'Adjust your sound in Audio settings', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>', reward: 'Sound Architect', required: 1 }
   ];
 
   window.__im_openFanMissionsModal = function() {
@@ -3002,9 +3049,9 @@
         <div class="im-modal-sheet" style="max-height:88vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#ffc107);display:grid;place-items:center;font-size:20px;">🏆</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#ffc107);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;">Listener Milestones</h3>
+                <h3 style="font-size:18px;font-weight:800;margin:0;">Fan Rewards</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Complete quests & unlock listener accolades</p>
               </div>
             </div>
@@ -3046,7 +3093,7 @@
     claimed.push(mId);
     CloudStorage.set('fan_badges', claimed);
     if (window.__im_show_smooth_badge) {
-      window.__im_show_smooth_badge("Badge Unlocked", "Congratulations! Listener milestone verified.", "🏆");
+      window.__im_show_smooth_badge("Badge Unlocked", "Milestone reached.", "trophy");
     }
     window.__im_openFanMissionsModal();
   };
@@ -3099,7 +3146,7 @@
           <!-- History List -->
           <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
             ${history.length === 0 ? `
-              <div style="text-align:center;padding:40px;color:#a1a1aa;font-size:13px;">No playback history recorded yet. Play any song to see your timeline!</div>
+              <div style="text-align:center;padding:40px;color:#a1a1aa;font-size:13px;">No listening history yet. Play a song to start your timeline.</div>
             ` : history.map(function(item) {
               var safeT = (item.title || 'Track').replace(/'/g, "\'");
               var safeA = (item.artist || 'Artist').replace(/'/g, "\'");
@@ -3107,7 +3154,7 @@
                 <div class="im-spotify-row" onclick="window.__im_playTrackDirect('${safeT}', '${safeA}', '${item.cover}')">
                   <div class="im-spotify-cover">
                     <img src="${item.cover || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2312151e'/><circle cx='50' cy='50' r='25' fill='%23ff5722' opacity='0.3'/></svg>"}" alt="" />
-                    <div class="im-spotify-play-overlay">▶</div>
+                    <div class="im-spotify-play-overlay"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg></div>
                   </div>
                   <div class="im-spotify-info">
                     <div class="im-song-title">${item.title}</div>
@@ -3134,10 +3181,10 @@
   // --- 12. PLAYBACK TRANSFER (DEVICE AUDIO ROUTING) ---
   window.__im_openPlaybackTransfer = function() {
     var devices = [
-      { id: 'dev_phone', name: 'This Android Device', icon: '📱', desc: 'Internal Hi-Fi DAC', active: __im_activeAudioProfile === 'default' },
-      { id: 'dev_bt', name: 'Bluetooth Speaker', icon: '🔊', desc: 'Enhanced Bass Resonance (+8.5dB)', active: __im_activeAudioProfile === 'bluetooth_speaker' },
-      { id: 'dev_hp', name: 'Wired / Wireless Headphones', icon: '🎧', desc: 'Acoustic Limiter (85dB Safe)', active: __im_activeAudioProfile === 'headphones' },
-      { id: 'dev_car', name: 'Android Auto / Car Audio', icon: '🚗', desc: 'Car Media Dynamic Equalizer', active: false }
+      { id: 'dev_phone', name: 'This Android Device', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>', desc: 'Internal Hi-Fi DAC', active: __im_activeAudioProfile === 'default' },
+      { id: 'dev_bt', name: 'Bluetooth Speaker', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>', desc: 'Enhanced Bass Resonance (+8.5dB)', active: __im_activeAudioProfile === 'bluetooth_speaker' },
+      { id: 'dev_hp', name: 'Wired / Wireless Headphones', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg>', desc: 'Acoustic Limiter (85dB Safe)', active: __im_activeAudioProfile === 'headphones' },
+      { id: 'dev_car', name: 'Android Auto / Car Audio', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>', desc: 'Car Media Dynamic Equalizer', active: false }
     ];
 
     var modalHtml = `
@@ -3145,7 +3192,7 @@
         <div class="im-modal-sheet">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#4caf50);display:grid;place-items:center;font-size:20px;">📡</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#4caf50);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M2 20h.01"></path><path d="M7 20v-4"></path><path d="M12 20v-8"></path><path d="M17 20V8"></path><path d="M22 4v16"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Audio Output & Connect</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Route sound & engage hardware DSP</p>
@@ -3197,9 +3244,9 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:20px;">🎛️</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg></div>
               <div>
-                <h3 style="font-size:18px;font-weight:800;margin:0;">Personal Audio Lab</h3>
+                <h3 style="font-size:18px;font-weight:800;margin:0;">Audio settings</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Hardware DSP & Equalizer</p>
               </div>
             </div>
@@ -3208,12 +3255,12 @@
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
             <div onclick="window.__im_setAudioDeviceProfile('bluetooth_speaker')" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px;cursor:pointer;text-align:center;">
-              <div style="font-size:20px;margin-bottom:4px;">🔊</div>
+              <div style="font-size:20px;margin-bottom:4px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></div>
               <div style="font-size:13px;font-weight:800;color:#fff;">Bass Boost</div>
               <div style="font-size:10px;color:#ff5722;">+8.5 dB Speaker DSP</div>
             </div>
             <div onclick="window.__im_setAudioDeviceProfile('headphones')" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px;cursor:pointer;text-align:center;">
-              <div style="font-size:20px;margin-bottom:4px;">🎧</div>
+              <div style="font-size:20px;margin-bottom:4px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></div>
               <div style="font-size:13px;font-weight:800;color:#fff;">Ear Protection</div>
               <div style="font-size:10px;color:#10b981;">85 dB Limiter</div>
             </div>
@@ -3221,7 +3268,7 @@
 
           <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="window.__im_openSmartTransitionSettings()">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="font-size:20px;">⚡</span>
+              <span style="font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
               <div>
                 <div style="font-size:14px;font-weight:800;color:#fff;">Smart Song Transitions</div>
                 <div style="font-size:11px;color:#a1a1aa;">Gapless playback and crossfade duration</div>
@@ -3260,4 +3307,199 @@
   });
   if (document.body) observer.observe(document.body, { childList: true, subtree: true });
 
+})();
+
+// ===== InstaMusic UI polish: Pure Black (AMOLED) theme, appearance picker, player action row =====
+(function() {
+  if (window.__imThemeModuleV1) { try { window.__im_applyStoredTheme(false); } catch(e) {} return; }
+  window.__imThemeModuleV1 = true;
+
+  // AMOLED token set. The default theme keeps the app's existing tokens untouched.
+  var CSS = [
+    'html[data-im-theme="amoled"]{',
+    '  --background:#000000;--foreground:#FFFFFF;',
+    '  --card:#0A0A0A;--card-foreground:#FFFFFF;--popover:#121212;--popover-foreground:#FFFFFF;',
+    '  --surface:#0A0A0A;--surface-2:#121212;',
+    '  --secondary:#121212;--secondary-foreground:#FFFFFF;',
+    '  --muted:#121212;--muted-foreground:#A3A3A3;',
+    '  --accent:#181818;--accent-foreground:#FFFFFF;',
+    '  --border:#1F1F1F;--input:#1F1F1F;',
+    '  --sidebar:#000000;--sidebar-border:#1F1F1F;--sidebar-accent:#181818;--sidebar-foreground:#FFFFFF;',
+    '  --shadow-glow:none;',
+    '  --gradient-fade:linear-gradient(to top,#000000 0%,rgba(0,0,0,0.6) 45%,transparent 100%);',
+    '  color-scheme:dark;background:#000000;',
+    '}',
+    'html[data-im-theme="amoled"] body,html[data-im-theme="amoled"] #root{background:#000000!important;}',
+    'html[data-im-theme="amoled"] .im-dynamic-title-card-bg,html[data-im-theme="amoled"] .im-player-bg-optimized{display:none!important;}',
+    'html[data-im-theme="amoled"] .bg-\\[\\#121622\\]\\/95{background:#0A0A0A!important;}',
+    'html[data-im-theme="amoled"] .shadow-glow,html[data-im-theme="amoled"] .shadow-2xl{box-shadow:none!important;}',
+    'html[data-im-theme="amoled"] .skeleton-shimmer,html[data-im-theme="amoled"] .skeleton-box{background-color:#121212!important;background-image:linear-gradient(90deg,#121212 0%,#1A1A1A 50%,#121212 100%)!important;}',
+    'html[data-im-theme="amoled"] [style*="rgba(18,22,34"],html[data-im-theme="amoled"] [style*="rgba(18,18,22"],html[data-im-theme="amoled"] [style*="rgba(24,24,27"]{background:#121212!important;}',
+    'html[data-im-theme="amoled"] .text-muted-foreground{color:#A3A3A3;}',
+    'html.im-theme-switching,html.im-theme-switching *{transition:background-color .2s ease,border-color .2s ease,color .2s ease!important;}',
+    '@media (prefers-reduced-motion: reduce){html.im-theme-switching,html.im-theme-switching *{transition:none!important;}}',
+    // Player action row: equal-height chips, horizontal scroll, right-edge fade
+    '.im-action-row{overflow-x:auto;justify-content:flex-start!important;gap:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);}',
+    '.im-action-row.im-at-end{-webkit-mask-image:none;mask-image:none;}',
+    '.im-action-row::-webkit-scrollbar{display:none;}',
+    '.im-action-row>button{flex:0 0 auto;min-height:44px;white-space:nowrap;padding:8px 12px!important;}',
+    '.im-np-title.im-title-expanded{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}',
+    // Appearance picker on the Tastes screen
+    '#im-appearance{position:relative;margin:24px 0 0;}',
+    '#im-appearance h2{font-size:13px;font-weight:700;letter-spacing:.02em;margin:0 0 8px;color:var(--foreground);}',
+    '#im-appearance .im-ap-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}',
+    '#im-appearance button{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface);color:var(--foreground);text-align:left;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;min-height:44px;}',
+    '#im-appearance button[aria-checked="true"]{border-color:#FF5722;}',
+    '#im-appearance button:focus-visible{outline:2px solid #FF5722;outline-offset:2px;}',
+    '#im-appearance .im-ap-prev{height:54px;border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,0.08);}',
+    '#im-appearance .im-ap-prev i{display:block;height:6px;border-radius:3px;}',
+    '#im-appearance .im-ap-sub{font-size:11px;font-weight:400;color:var(--muted-foreground);}'
+  ].join('\n');
+
+  function ensureStyle() {
+    if (document.getElementById('im-theme-tokens')) return;
+    var s = document.createElement('style');
+    s.id = 'im-theme-tokens';
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function storedTheme() {
+    try {
+      return (localStorage.getItem('im_ui_theme') === 'amoled' && localStorage.getItem('im_white_mode') !== 'true') ? 'amoled' : 'default';
+    } catch(e) { return 'default'; }
+  }
+  function applyTheme(theme, animate) {
+    ensureStyle();
+    var h = document.documentElement;
+    if (animate) {
+      h.classList.add('im-theme-switching');
+      setTimeout(function() { h.classList.remove('im-theme-switching'); }, 260);
+    }
+    if (theme === 'amoled') {
+      h.setAttribute('data-im-theme', 'amoled');
+      h.classList.remove('light-mode');
+      h.classList.add('dark');
+    } else {
+      h.removeAttribute('data-im-theme');
+    }
+    try {
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta && !h.classList.contains('light-mode')) meta.setAttribute('content', theme === 'amoled' ? '#000000' : '#05080D');
+    } catch(e) {}
+    try {
+      var nb = window.MediaBridge || window.Android;
+      if (nb && typeof nb.setSystemBarsTheme === 'function') nb.setSystemBarsTheme(theme === 'amoled');
+    } catch(e) {}
+    refreshPicker();
+  }
+  window.__im_applyStoredTheme = function(animate) { applyTheme(storedTheme(), !!animate); };
+  window.__im_setAppTheme = function(theme, silent) {
+    try {
+      localStorage.setItem('im_ui_theme', theme === 'amoled' ? 'amoled' : 'default');
+      if (theme === 'amoled') {
+        localStorage.setItem('im_white_mode', 'false');
+        localStorage.setItem('im_theme', 'dark');
+      }
+    } catch(e) {}
+    applyTheme(theme === 'amoled' ? 'amoled' : 'default', !silent);
+  };
+
+  // ---- Appearance picker (Tastes screen) ----
+  function previewHtml(bg, card, line) {
+    return '<span class="im-ap-prev" aria-hidden="true" style="background:' + bg + ';">' +
+      '<i style="width:55%;background:' + line + ';"></i><i style="width:80%;background:' + card + ';height:14px;"></i><i style="width:35%;background:#FF5722;"></i></span>';
+  }
+  function refreshPicker() {
+    var box = document.getElementById('im-appearance');
+    if (!box) return;
+    var cur = storedTheme();
+    var btns = box.querySelectorAll('button[data-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-theme') === cur;
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      btns[i].tabIndex = on ? 0 : -1;
+    }
+  }
+  function buildPicker() {
+    var box = document.createElement('section');
+    box.id = 'im-appearance';
+    box.setAttribute('aria-labelledby', 'im-appearance-title');
+    box.innerHTML =
+      '<h2 id="im-appearance-title">Appearance</h2>' +
+      '<div class="im-ap-row" role="radiogroup" aria-labelledby="im-appearance-title">' +
+      '<button type="button" role="radio" data-theme="default" aria-label="Default theme">' + previewHtml('#0E1219', '#1A1F2A', '#2A3140') + '<span>Default<br><span class="im-ap-sub">Classic InstaMusic look</span></span></button>' +
+      '<button type="button" role="radio" data-theme="amoled" aria-label="Pure black theme">' + previewHtml('#000000', '#121212', '#1F1F1F') + '<span>Pure black<br><span class="im-ap-sub">Best for OLED screens</span></span></button>' +
+      '</div>';
+    box.addEventListener('click', function(e) {
+      var b = e.target.closest ? e.target.closest('button[data-theme]') : null;
+      if (!b) return;
+      e.preventDefault();
+      window.__im_setAppTheme(b.getAttribute('data-theme'));
+    });
+    box.addEventListener('keydown', function(e) {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) === -1) return;
+      e.preventDefault();
+      var next = storedTheme() === 'amoled' ? 'default' : 'amoled';
+      window.__im_setAppTheme(next);
+      var nb = box.querySelector('button[data-theme="' + next + '"]');
+      if (nb) nb.focus();
+    });
+    return box;
+  }
+  function mountPicker() {
+    try {
+      var onWelcome = /^\/welcome\/?$/.test(location.pathname);
+      var existing = document.getElementById('im-appearance');
+      if (!onWelcome) { if (existing && existing.parentNode) existing.parentNode.removeChild(existing); return; }
+      var root = document.querySelector('div.relative.mx-auto.flex.min-h-screen.max-w-md.flex-col');
+      if (!root) return;
+      // Only on the first Tastes step (header shows "1 / N")
+      var header = root.querySelector(':scope > div.relative.flex.items-center.justify-between');
+      var firstStep = !header || /(^|\D)1\s*\/\s*\d/.test(header.textContent || '');
+      if (!firstStep) { if (existing && existing.parentNode) existing.parentNode.removeChild(existing); return; }
+      if (existing && root.contains(existing)) return;
+      var box = buildPicker();
+      // Directly below the logo header and step progress, above the step content
+      var progress = root.querySelector(':scope > div.relative.mt-4.flex');
+      var anchor = progress ? progress.nextSibling : (root.children[2] ? root.children[2].nextSibling : null);
+      root.insertBefore(box, anchor);
+      refreshPicker();
+    } catch(e) {}
+  }
+
+  // ---- Player action row: drop the edge fade once scrolled to the end ----
+  document.addEventListener('scroll', function(e) {
+    var el = e.target;
+    if (!el || !el.classList || !el.classList.contains('im-action-row')) return;
+    el.classList.toggle('im-at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+  }, true);
+  function checkActionRows() {
+    var rows = document.querySelectorAll('.im-action-row');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].classList.toggle('im-at-end', rows[i].scrollWidth <= rows[i].clientWidth + 4);
+    }
+  }
+
+  var pending = false;
+  function tick() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function() {
+      pending = false;
+      ensureStyle();
+      var want = storedTheme();
+      var has = document.documentElement.getAttribute('data-im-theme') === 'amoled' ? 'amoled' : 'default';
+      if (want !== has) applyTheme(want, false);
+      mountPicker();
+      checkActionRows();
+    });
+  }
+  applyTheme(storedTheme(), false);
+  function startObserver() {
+    if (!document.body) { setTimeout(startObserver, 50); return; }
+    new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
+    tick();
+  }
+  startObserver();
+  window.addEventListener('popstate', tick);
 })();
