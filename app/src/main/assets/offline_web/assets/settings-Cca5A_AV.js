@@ -55,7 +55,7 @@ function v(){
       return localStorage.getItem(`im_reminders_enabled`)!==`false`;
     }
   });
-  let [amoledOn,setAmoledOn]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_ui_theme`)===`amoled`&&localStorage.getItem(`im_white_mode`)!==`true`; }catch{ return false; } }); let [netStatusShown,setNetStatusShown]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_show_network_status`)!==`false`; }catch{ return true; } }); let [privacyModalOpen,setPrivacyModalOpen]=(0,_k.useState)(false);
+  let [amoledOn,setAmoledOn]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_ui_theme`)===`amoled`&&localStorage.getItem(`im_white_mode`)!==`true`; }catch{ return false; } }); let [grayArtOn,setGrayArtOn]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_grayscale_art`)===`true`; }catch{ return false; } }); let [netStatusShown,setNetStatusShown]=(0,_k.useState)(()=>{ try{ return localStorage.getItem(`im_show_network_status`)!==`false`; }catch{ return true; } }); let [privacyModalOpen,setPrivacyModalOpen]=(0,_k.useState)(false);
   let [licensesModalOpen,setLicensesModalOpen]=(0,_k.useState)(false);
   let [aboutModalOpen,setAboutModalOpen]=(0,_k.useState)(false);
 
@@ -213,7 +213,7 @@ function v(){
     {title:`Animated artwork`,sub:`Enable subtle motion effects on the player`,type:`switch`,key:`animatedArtwork`,default:true},
     {title:`Reduce motion`,sub:`Minimize animations and transitions`,type:`switch`,key:`reduceMotion`},
     {title:`Dark theme`,sub:`Use a darker interface`,type:`switch`,key:`darkTheme`,default:true},
-    {title:`White mode`,sub:`Use a light interface`,type:`switch`,key:`whiteMode`,default:false}, {title:`Pure black theme`,sub:`True black background for OLED screens`,type:`switch`,key:`amoledTheme`,default:false},
+    {title:`White mode`,sub:`Use a light interface`,type:`switch`,key:`whiteMode`,default:false}, {title:`Black and White theme`,sub:`Strict monochrome interface`,type:`switch`,key:`amoledTheme`,default:false}, {title:`Grayscale artwork`,sub:`Show album covers and photos in grayscale`,type:`switch`,key:`grayscaleArtwork`,default:false},
     {title:`High contrast`,sub:`Increase contrast for readability`,type:`switch`,key:`highContrast`},
     {title:`Large text`,sub:`Use larger labels and controls`,type:`switch`,key:`largeText`},
     {title:`Haptic seek feedback`,sub:`Vibrate while seeking`,type:`switch`,key:`hapticSeek`},
@@ -235,7 +235,7 @@ function v(){
 
   let renderSetting=(item)=>{
     if(item.type===`switch`){
-      let checked=item.key===`reminders`?remindersEnabled:item.key===`showNetworkStatus`?netStatusShown:item.key===`amoledTheme`?(amoledOn&&(()=>{try{return localStorage.getItem(`im_white_mode`)!==`true`}catch{return true}})()):(v[item.key]??item.default??false);
+      let checked=item.key===`grayscaleArtwork`?grayArtOn:item.key===`reminders`?remindersEnabled:item.key===`showNetworkStatus`?netStatusShown:item.key===`amoledTheme`?(amoledOn&&(()=>{try{return localStorage.getItem(`im_white_mode`)!==`true`}catch{return true}})()):(v[item.key]??item.default??false);
       return (0,g.jsx)(_,{
         icon:(0,g.jsx)(h,{className:`h-4 w-4`}),
         title:item.title,
@@ -243,7 +243,7 @@ function v(){
         right:(0,g.jsx)(f,{
           "aria-label":item.title,
           checked:checked,
-          onCheckedChange:val=>{ if(item.key===`reminders`)toggleReminders(val); else if(item.key===`amoledTheme`){ setAmoledOn(val); try{ if(window.__im_setAppTheme)window.__im_setAppTheme(val?`amoled`:`default`); }catch(e){} if(val)y(`whiteMode`,false); } else if(item.key===`showNetworkStatus`){ setNetStatusShown(val); try{ localStorage.setItem(`im_show_network_status`,val?`true`:`false`); if(typeof window.__im_setNetworkStatusVisible===`function`)window.__im_setNetworkStatusVisible(val); }catch(e){} } else y(item.key,val);
+          onCheckedChange:val=>{ if(item.key===`grayscaleArtwork`){ setGrayArtOn(val); try{ if(window.__im_setGrayscaleArtwork)window.__im_setGrayscaleArtwork(val); else localStorage.setItem(`im_grayscale_art`,val?`true`:`false`); }catch(e){} } else if(item.key===`reminders`)toggleReminders(val); else if(item.key===`amoledTheme`){ setAmoledOn(val); try{ if(window.__im_setAppTheme)window.__im_setAppTheme(val?`amoled`:`default`); }catch(e){} if(val)y(`whiteMode`,false); } else if(item.key===`showNetworkStatus`){ setNetStatusShown(val); try{ localStorage.setItem(`im_show_network_status`,val?`true`:`false`); if(typeof window.__im_setNetworkStatusVisible===`function`)window.__im_setNetworkStatusVisible(val); }catch(e){} } else y(item.key,val);
           }
         })
       },item.key);

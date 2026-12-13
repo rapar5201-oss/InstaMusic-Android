@@ -198,7 +198,7 @@ function j(){let e=v(),o=c(),[showLyrics,setShowLyrics]=(0,k.useState)(!0),[lyri
               key:idx,
               onClick:()=>e.seek(item.t),
               title:`Tap to seek to ${Math.floor(item.t/60)}:${Math.floor(item.t%60).toString().padStart(2,'0')}`,
-              className:r(`cursor-pointer transition-all duration-300 select-none py-1.5 px-3 rounded-xl`,isActive?`text-base font-black text-brand-orange scale-105 bg-brand-orange/15 shadow-glow`:`text-xs text-white/60 hover:text-white hover:bg-white/5`),
+              className:r(`im-lyric cursor-pointer transition-all duration-300 select-none py-1.5 px-3 rounded-xl`,isActive?`im-lyric-active text-base font-black text-brand-orange scale-105 bg-brand-orange/15 shadow-glow`:`text-xs text-white/60 hover:text-white hover:bg-white/5`),
               children:lineText
             });
           }) : lyricsState.plain && lyricsState.plain.length > 0 ? (0,A.jsx)(`div`,{

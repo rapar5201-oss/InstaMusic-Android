@@ -11,7 +11,7 @@ function g(){
   let[nameVal,setNameVal]=(0,p.useState)(e.profile.name===`Listener`?``:e.profile.name);
 
   let finishPrefs=()=>{
-    let t=nameVal.trim()||`Music Lover`;
+    let t=nameVal.trim()||`Listener`;
     e.set(`profile`,p=>({...p,name:t,username:t.toLowerCase().replace(/[^a-z0-9]+/g,`.`),authProvider:`direct`}));
     e.set(`prefs`,{languages:langs,artists:artists,moods:moods,onboarded:!0});
     toast.success(`Preferences saved! Welcome to InstaMusic, ${t}.`);

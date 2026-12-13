@@ -22,6 +22,7 @@
   --ink: #080808;
   --paper: #fbf6f2;
 }
+html.bw { --orange: #ffffff; --orange-hi: #ffffff; --orange-lo: #d4d4d4; --ink: #000000; --paper: #000000; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); }
 
@@ -33,6 +34,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); 
 .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; will-change: transform; z-index: 5; }
 .half.l { left: 0; background: linear-gradient(160deg, var(--orange-hi) 0%, var(--orange) 55%, var(--orange-lo) 100%); --glyph: #ffffff; --ring: #ffffff; }
 .half.r { right: 0; background: var(--ink); --glyph: var(--orange); --ring: var(--orange); }
+html.bw .half.l { background: #ffffff; --glyph: #000000; --ring: #000000; }
 /* each half holds a full-screen layer, so the glyph lines up across the split */
 .half .in { position: absolute; top: 0; height: 100%; width: 200%; }
 .half.l .in { left: 0; }
@@ -45,6 +47,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); 
 </style>
 </head>
 <body>
+<script>if(location.hash==='#bw')document.documentElement.classList.add('bw');</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>

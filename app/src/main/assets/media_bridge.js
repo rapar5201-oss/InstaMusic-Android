@@ -318,7 +318,7 @@
         var btn = pill.querySelector('#__im_offline_btn_lib');
         if (btn) {
           btn.onfocus = function() {
-            btn.style.boxShadow = '0 0 0 2px #10B981';
+            btn.style.boxShadow = '0 0 0 2px var(--imk-success, #10B981)';
           };
           btn.onblur = function() {
             btn.style.boxShadow = 'none';
@@ -338,10 +338,10 @@
     } else {
       if (wasOffline && pill) {
         wasOffline = false;
-        var checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>';
+        var checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;stroke:var(--imk-success, #10B981);" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>';
         pill.innerHTML = [
           checkSvg,
-          '<span style="color:#10B981;font-weight:600;font-size:12px;">Back Online</span>'
+          '<span style="color:var(--imk-success, #10B981);font-weight:600;font-size:12px;">Back Online</span>'
         ].join('');
 
         onlineDismissTimer = setTimeout(function() {
@@ -615,7 +615,7 @@
       el.id = '__im_weak_banner';
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
-      el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);left:50%;transform:translateX(-50%);z-index:99999;max-width:calc(100% - 32px);padding:8px 14px;border-radius:9999px;background:rgba(18,18,22,0.94);border:1px solid rgba(245,158,11,0.4);color:#FFFFFF;font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;gap:8px;transition:opacity 0.2s ease;';
+      el.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);left:50%;transform:translateX(-50%);z-index:99999;max-width:calc(100% - 32px);padding:8px 14px;border-radius:9999px;background:rgba(18,18,22,0.94);border:1px solid rgba(var(--imk-accent-rgb, 245,158,11),0.4);color:#FFFFFF;font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;gap:8px;transition:opacity 0.2s ease;';
       el.innerHTML = ((window.__imIcon && window.__imIcon('signal', 14)) || '') + '<span>Your connection is weak. Some features may not work.</span>';
       (document.body || document.documentElement).appendChild(el);
     } else if (el && (!q.online || q.percent >= 40)) {
@@ -643,20 +643,20 @@
   }
 
   function renderChipContent(chip, q, isDrop) {
-    var accentColor = '#10B981'; // Emerald
+    var accentColor = 'var(--imk-success, #10B981)';
     if (!q.online) {
       accentColor = '#6B7280'; // Slate
     } else if (q.percent < 35) {
-      accentColor = '#EF4444'; // Red
+      accentColor = 'var(--imk-danger, #EF4444)';
     } else if (q.percent < 60) {
-      accentColor = '#F59E0B'; // Amber
+      accentColor = 'var(--imk-accent, #F59E0B)';
     }
 
     if (isDrop) {
       chip.style.animation = 'none';
       void chip.offsetWidth; // trigger reflow
       chip.style.animation = 'imQualityDrop 0.65s cubic-bezier(0.16,1,0.3,1)';
-      chip.style.borderColor = 'rgba(245,158,11,0.45)';
+      chip.style.borderColor = 'rgba(var(--imk-accent-rgb, 245,158,11),0.45)';
       setTimeout(function() {
         if (chip) chip.style.borderColor = 'rgba(255,255,255,0.14)';
       }, 1200);
@@ -671,7 +671,7 @@
     var bars = !q.online ? 0 : (q.percent >= 75 ? 4 : q.percent >= 50 ? 3 : q.percent >= 25 ? 2 : 1);
     var dotHtml = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0;">' +
       [['M4 20v-3',1],['M9.5 20v-7',2],['M15 20v-11',3],['M20.5 20V4',4]].map(function(p){
-        return '<path d="' + p[0] + '" stroke="' + (bars >= p[1] ? accentColor : 'rgba(255,255,255,0.22)') + '"></path>';
+        return '<path d="' + p[0] + '" style="stroke:' + (bars >= p[1] ? accentColor : 'rgba(255,255,255,0.22)') + '"></path>';
       }).join('') + '</svg>';
 
     var labelStyle = chipIsCompact ? 'max-width:0;opacity:0;overflow:hidden;margin-left:0;' : 'max-width:140px;opacity:1;margin-left:2px;';
@@ -1155,8 +1155,8 @@
       "position:fixed;top:16px;left:50%;transform:translate(-50%, -100px);z-index:9999999;",
       "width:calc(100% - 32px);max-width:390px;",
       "background:rgba(18,22,34,0.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);",
-      "border:1.5px solid rgba(255,87,34,0.45);border-radius:24px;padding:12px 16px;",
-      "box-shadow:0 16px 40px rgba(0,0,0,0.7),0 0 25px rgba(255,87,34,0.25);",
+      "border:1.5px solid rgba(var(--imk-accent-rgb, 255,87,34),0.45);border-radius:24px;padding:12px 16px;",
+      "box-shadow:var(--imk-shadow, 0 16px 40px rgba(0,0,0,0.7),0 0 25px rgba(var(--imk-accent-rgb, 255,87,34),0.25));",
       "display:flex;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;",
       "animation:imBadgeSlideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;",
       "cursor:pointer;-webkit-tap-highlight-color:transparent;"
@@ -1168,11 +1168,11 @@
     var m = message || "This feature is in development.";
 
     badge.innerHTML = [
-      '<div style="flex-shrink:0;width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg, rgba(255,87,34,0.25), rgba(225,29,72,0.25));border:1px solid rgba(255,87,34,0.4);display:flex;align-items:center;justify-content:center;color:#FFFFFF;">' + ico + '</div>',
+      '<div style="flex-shrink:0;width:38px;height:38px;border-radius:14px;background:var(--imk-grad, linear-gradient(135deg, rgba(var(--imk-accent-rgb, 255,87,34),0.25), rgba(var(--imk-accent-rgb, 225,29,72),0.25)));border:1px solid rgba(var(--imk-accent-rgb, 255,87,34),0.4);display:flex;align-items:center;justify-content:center;color:#FFFFFF;">' + ico + '</div>',
       '<div style="flex:1;min-width:0;">',
       '  <div style="display:flex;align-items:center;gap:6px;">',
       '    <span style="color:#FFFFFF;font-size:13.5px;font-weight:700;letter-spacing:-0.2px;">' + t + '</span>',
-      (isSoon ? '    <span style="font-size:9.5px;font-weight:800;background:linear-gradient(135deg,#FF5722,#E11D48);color:#FFF;padding:2px 7px;border-radius:9999px;text-transform:uppercase;">Coming Soon</span>' : ''),
+      (isSoon ? '    <span style="font-size:9.5px;font-weight:800;background:var(--imk-grad, linear-gradient(135deg,#FF5722,#E11D48));color:#FFF;padding:2px 7px;border-radius:9999px;text-transform:uppercase;">Coming Soon</span>' : ''),
       '  </div>',
       '  <div style="color:#9CA3AF;font-size:11.5px;line-height:1.4;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">' + m + '</div>',
       '</div>',
@@ -1970,24 +1970,24 @@
         <div class="im-modal-sheet" style="max-height:88vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#06b6d4);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"></path></svg></div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#06b6d4));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Data storage</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Your data is saved on this device</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-cloud-sync-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-cloud-sync-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <!-- Sync Status Box -->
-          <div style="background:rgba(255,87,34,0.08);border:1px solid rgba(255,87,34,0.25);border-radius:16px;padding:16px;margin-bottom:16px;">
+          <div style="background:rgba(var(--imk-accent-rgb, 255,87,34),0.08);border:1px solid rgba(var(--imk-accent-rgb, 255,87,34),0.25);border-radius:16px;padding:16px;margin-bottom:16px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:700;color:#ff5722;text-transform:uppercase;">Sync Code</span>
-              <span style="font-size:11px;color:#10b981;font-weight:800;">● Connected</span>
+              <span style="font-size:12px;font-weight:700;color:var(--imk-accent, #ff5722);text-transform:uppercase;">Sync Code</span>
+              <span style="font-size:11px;color:var(--imk-success, #10b981);font-weight:800;">Connected</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.3);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);">
               <span style="font-family:monospace;font-size:18px;font-weight:800;letter-spacing:0.1em;color:#fff;">${code}</span>
-              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');alert('Sync code copied.')" style="background:#ff5722;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');alert('Sync code copied.')" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
             </div>
             <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Enter this code on your other devices to sync votes, battles, and custom library mixes instantly.</p>
           </div>
@@ -1995,15 +1995,15 @@
           <!-- Synced Data Stats -->
           <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-bottom:16px;">
             <div>
-              <div style="font-size:18px;font-weight:900;color:#ff5722;">${Object.keys(votes).length}</div>
+              <div style="font-size:18px;font-weight:900;color:var(--imk-accent, #ff5722);">${Object.keys(votes).length}</div>
               <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Votes</div>
             </div>
             <div>
-              <div style="font-size:18px;font-weight:900;color:#06b6d4;">${battles.length}</div>
+              <div style="font-size:18px;font-weight:900;color:var(--imk-accent, #06b6d4);">${battles.length}</div>
               <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Battles</div>
             </div>
             <div>
-              <div style="font-size:18px;font-weight:900;color:#10b981;">${mixes.length}</div>
+              <div style="font-size:18px;font-weight:900;color:var(--imk-success, #10b981);">${mixes.length}</div>
               <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Mixes</div>
             </div>
           </div>
@@ -2013,11 +2013,11 @@
             <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">Link Another Device</label>
             <div style="display:flex;gap:8px;margin-top:4px;">
               <input id="im-remote-code" type="text" placeholder="e.g. IM-8392FA" style="flex:1;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;font-family:monospace;" />
-              <button onclick="var rc=(document.getElementById('im-remote-code').value||'').trim();if(rc){localStorage.setItem('im_sync_code', rc);alert('Device linked to sync code: ' + rc);document.getElementById('im-cloud-sync-modal').remove();}" style="background:#ff5722;color:#fff;border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Link</button>
+              <button onclick="var rc=(document.getElementById('im-remote-code').value||'').trim();if(rc){localStorage.setItem('im_sync_code', rc);alert('Device linked to sync code: ' + rc);document.getElementById('im-cloud-sync-modal').remove();}" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Link</button>
             </div>
           </div>
 
-          <button onclick="triggerHaptic();LovableCloud.syncWithCloud('sync_ping', {t:Date.now()});if(window.__im_show_smooth_badge)window.__im_show_smooth_badge('Data storage','Your data is saved on this device.','cloud');document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
+          <button onclick="triggerHaptic();LovableCloud.syncWithCloud('sync_ping', {t:Date.now()});if(window.__im_show_smooth_badge)window.__im_show_smooth_badge('Data storage','Your data is saved on this device.','cloud');document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
         </div>
       </div>
     `;
@@ -2184,30 +2184,30 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#ff9800);display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+              <div style="width:42px;height:42px;border-radius:14px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#ff9800));display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Regional Sounds</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Stream real-time regional chart leaders</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-sound-map-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-sound-map-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px;" class="im-country-chips">
             ${SOUND_MAP_REGIONS.map(function(r) {
               var isSel = r.code === activeRegion.code;
-              return `<button onclick="window.__im_openSoundMap('${r.code}')" style="display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:${isSel ? '1.5px solid #ff5722' : '1px solid rgba(255,255,255,0.1)'};background:${isSel ? 'rgba(255,87,34,0.18)' : 'rgba(255,255,255,0.04)'};color:${isSel ? '#ff5722' : '#e4e4e7'};font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
+              return `<button onclick="window.__im_openSoundMap('${r.code}')" style="display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:${isSel ? '1.5px solid var(--imk-accent, #ff5722)' : '1px solid rgba(255,255,255,0.1)'};background:${isSel ? 'rgba(var(--imk-accent-rgb, 255,87,34),0.18)' : 'rgba(255,255,255,0.04)'};color:${isSel ? 'var(--imk-accent, #ff5722)' : '#e4e4e7'};font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
                 <span style="font-size:10px;font-weight:800;opacity:0.7;letter-spacing:0.04em;">${r.code}</span> <span>${r.name}</span>
               </button>`;
             }).join('')}
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,87,34,0.08);border:1px solid rgba(255,87,34,0.2);border-radius:16px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(var(--imk-accent-rgb, 255,87,34),0.08);border:1px solid rgba(var(--imk-accent-rgb, 255,87,34),0.2);border-radius:16px;margin-bottom:14px;">
             <div>
               <div style="font-size:14px;font-weight:800;color:#fff;">${activeRegion.name} • Top Charts</div>
               <div style="font-size:11px;color:#a1a1aa;">${activeRegion.desc} • Live saavn catalogue</div>
             </div>
-            <button id="im-soundmap-playall" style="background:#ff5722;color:#fff;border:none;border-radius:24px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play all</button>
+            <button id="im-soundmap-playall" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:24px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play all</button>
           </div>
 
           <div id="im-sound-map-tracks" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;min-height:220px;">
@@ -2257,7 +2257,7 @@
                 <div class="im-song-title">${t.title}</div>
                 <div class="im-song-subtitle">${safeArtist}</div>
               </div>
-              <div style="font-size:12px;font-weight:800;color:#ff5722;padding:4px 8px;border-radius:8px;background:rgba(255,87,34,0.12);">#${idx + 1}</div>
+              <div style="font-size:12px;font-weight:800;color:var(--imk-accent, #ff5722);padding:4px 8px;border-radius:8px;background:rgba(var(--imk-accent-rgb, 255,87,34),0.12);">#${idx + 1}</div>
             </div>
           `;
         }).join('');
@@ -2298,7 +2298,7 @@
     var votesStore = LovableCloud.get('battle_votes', {});
     if (votesStore[battleId]) {
       if (window.__im_show_smooth_badge) {
-        window.__im_show_smooth_badge("Track Battle", "You have already cast your vote in this battle", "ℹ️");
+        window.__im_show_smooth_badge("Track Battle", "You have already cast your vote in this battle", "info");
       }
       return;
     }
@@ -2334,12 +2334,12 @@
         <div class="im-modal-backdrop" id="im-battles-modal" onclick="if(event.target===this)this.remove()">
           <div class="im-modal-sheet" style="max-height:85vh;text-align:center;padding:32px 20px;">
             <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
-              <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+              <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
-            <div style="width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:32px;margin:0 auto 16px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg></div>
+            <div style="width:60px;height:60px;border-radius:20px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#e91e63));display:grid;place-items:center;font-size:32px;margin:0 auto 16px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg></div>
             <h3 style="font-size:20px;font-weight:800;color:#fff;margin:0 0 6px;">No active song battles</h3>
             <p style="font-size:13px;color:#a1a1aa;margin:0 0 24px;line-height:1.5;">Pitch any two songs head-to-head and let listeners vote for the winner.</p>
-            <button onclick="document.getElementById('im-battles-modal').remove();window.__im_openCreateBattleModal();" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(255,87,34,0.3);">Launch First Track Battle</button>
+            <button onclick="document.getElementById('im-battles-modal').remove();window.__im_openCreateBattleModal();" style="width:100%;background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:14px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:var(--imk-shadow, 0 4px 16px rgba(var(--imk-accent-rgb, 255,87,34),0.3));">Launch First Track Battle</button>
           </div>
         </div>
       `;
@@ -2366,52 +2366,52 @@
         <div class="im-modal-sheet" style="max-height:92vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg></div>
+              <div style="width:42px;height:42px;border-radius:14px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#e91e63));display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"></path><path d="M5 14l4 4"></path><path d="M7 17l-3 3"></path><path d="M3 19l2 2"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Song Battles</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Community Music Face-Off</p>
               </div>
             </div>
             <div style="display:flex;gap:8px;">
-              <button onclick="window.__im_openCreateBattleModal()" style="padding:6px 12px;border-radius:999px;background:#ff5722;border:none;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">+ New Battle</button>
-              <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+              <button onclick="window.__im_openCreateBattleModal()" style="padding:6px 12px;border-radius:999px;background:var(--imk-accent, #ff5722);border:none;color:var(--imk-on-accent,#fff);font-size:11px;font-weight:800;cursor:pointer;">+ New Battle</button>
+              <button onclick="document.getElementById('im-battles-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
           </div>
 
           <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;">
             ${allBattles.map(function(item) {
               var isSel = item.id === b.id;
-              return `<button onclick="window.__im_openTrackBattlesModal('${item.id}')" style="padding:7px 14px;border-radius:999px;border:${isSel ? '1.5px solid #ff5722' : '1px solid rgba(255,255,255,0.1)'};background:${isSel ? 'rgba(255,87,34,0.18)' : 'rgba(255,255,255,0.04)'};color:${isSel ? '#ff5722' : '#e4e4e7'};font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">${item.title}</button>`;
+              return `<button onclick="window.__im_openTrackBattlesModal('${item.id}')" style="padding:7px 14px;border-radius:999px;border:${isSel ? '1.5px solid var(--imk-accent, #ff5722)' : '1px solid rgba(255,255,255,0.1)'};background:${isSel ? 'rgba(var(--imk-accent-rgb, 255,87,34),0.18)' : 'rgba(255,255,255,0.04)'};color:${isSel ? 'var(--imk-accent, #ff5722)' : '#e4e4e7'};font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">${item.title}</button>`;
             }).join('')}
           </div>
 
           <div style="text-align:center;margin-bottom:14px;">
-            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#ff5722;text-transform:uppercase;">${b.endsIn || 'Active Community Vote'}</div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--imk-accent, #ff5722);text-transform:uppercase;">${b.endsIn || 'Active Community Vote'}</div>
             <div style="font-size:16px;font-weight:800;color:#fff;margin-top:2px;">${b.title}</div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
             <!-- Track A -->
-            <div style="background:rgba(255,255,255,0.03);border:1px solid ${userVoted === 'A' ? '#ff5722' : 'rgba(255,255,255,0.08)'};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+            <div style="background:rgba(255,255,255,0.03);border:1px solid ${userVoted === 'A' ? 'var(--imk-accent, #ff5722)' : 'rgba(255,255,255,0.08)'};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;">
               <img src="${b.trackA.cover || fallback}" style="width:100px;height:100px;border-radius:14px;object-fit:cover;margin-bottom:10px;" alt="" />
               <div style="font-size:14px;font-weight:800;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackA.title}</div>
               <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackA.artist}</div>
 
               <div style="display:flex;gap:6px;width:100%;margin-top:auto;">
                 <button onclick="window.__im_playTrackDirect('${b.trackA.title.replace(/'/g, "\'")}', '${b.trackA.artist.replace(/'/g, "\'")}', '${b.trackA.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
-                <button onclick="window.__im_voteBattle('${b.id}', 'A')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'A' ? '#10b981' : '#ff5722'};border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'A' ? 'Voted' : 'Vote'}</button>
+                <button onclick="window.__im_voteBattle('${b.id}', 'A')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'A' ? 'var(--imk-success, #10b981)' : 'var(--imk-accent, #ff5722)'};border:none;border-radius:999px;padding:7px;color:var(--imk-on-accent,#fff);font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'A' ? 'Voted' : 'Vote'}</button>
               </div>
             </div>
 
             <!-- Track B -->
-            <div style="background:rgba(255,255,255,0.03);border:1px solid ${userVoted === 'B' ? '#ff5722' : 'rgba(255,255,255,0.08)'};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+            <div style="background:rgba(255,255,255,0.03);border:1px solid ${userVoted === 'B' ? 'var(--imk-accent, #ff5722)' : 'rgba(255,255,255,0.08)'};border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;">
               <img src="${b.trackB.cover || fallback}" style="width:100px;height:100px;border-radius:14px;object-fit:cover;margin-bottom:10px;" alt="" />
               <div style="font-size:14px;font-weight:800;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackB.title}</div>
               <div style="font-size:11px;color:#a1a1aa;margin-bottom:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.trackB.artist}</div>
 
               <div style="display:flex;gap:6px;width:100%;margin-top:auto;">
                 <button onclick="window.__im_playTrackDirect('${b.trackB.title.replace(/'/g, "\'")}', '${b.trackB.artist.replace(/'/g, "\'")}', '${b.trackB.cover || ''}')" style="flex:1;background:rgba(255,255,255,0.08);border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
-                <button onclick="window.__im_voteBattle('${b.id}', 'B')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'B' ? '#10b981' : '#ff5722'};border:none;border-radius:999px;padding:7px;color:#fff;font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'B' ? 'Voted' : 'Vote'}</button>
+                <button onclick="window.__im_voteBattle('${b.id}', 'B')" ${userVoted ? 'disabled' : ''} style="flex:1;background:${userVoted === 'B' ? 'var(--imk-success, #10b981)' : 'var(--imk-accent, #ff5722)'};border:none;border-radius:999px;padding:7px;color:var(--imk-on-accent,#fff);font-size:11px;font-weight:800;cursor:${userVoted ? 'default' : 'pointer'};">${userVoted === 'B' ? 'Voted' : 'Vote'}</button>
               </div>
             </div>
           </div>
@@ -2419,12 +2419,12 @@
           <!-- Progress Split -->
           <div style="background:rgba(255,255,255,0.04);border-radius:16px;padding:12px;margin-bottom:14px;">
             <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px;">
-              <span style="color:#ff5722;">${b.trackA.title}: ${pctA}%</span>
-              <span style="color:#e91e63;">${pctB}% :${b.trackB.title}</span>
+              <span style="color:var(--imk-accent, #ff5722);">${b.trackA.title}: ${pctA}%</span>
+              <span style="color:var(--imk-accent, #e91e63);">${pctB}% :${b.trackB.title}</span>
             </div>
             <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;display:flex;">
-              <div style="width:${pctA}%;background:#ff5722;transition:width 0.4s ease;"></div>
-              <div style="width:${pctB}%;background:#e91e63;transition:width 0.4s ease;"></div>
+              <div style="width:${pctA}%;background:var(--imk-accent, #ff5722);transition:width 0.4s ease;"></div>
+              <div style="width:${pctB}%;background:var(--imk-accent, #e91e63);transition:width 0.4s ease;"></div>
             </div>
           </div>
         </div>
@@ -2444,7 +2444,7 @@
         <div class="im-modal-sheet" style="max-height:85vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <h3 style="font-size:18px;font-weight:800;margin:0;">New song battle</h3>
-            <button onclick="document.getElementById('im-create-battle-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-create-battle-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
@@ -2462,7 +2462,7 @@
             </div>
           </div>
 
-          <button id="im-cb-submit-btn" onclick="window.__im_submitCreatedBattle()" style="width:100%;background:#ff5722;color:#fff;border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Launch Track Battle</button>
+          <button id="im-cb-submit-btn" onclick="window.__im_submitCreatedBattle()" style="width:100%;background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Launch Track Battle</button>
         </div>
       </div>
     `;
@@ -2554,20 +2554,20 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff5722,#ff9800);display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 3l1.9 5.8L20 10l-5 3.6 1.5 6.4-4.5-3.4-4.5 3.4L9 13.6 4 10l6.1-1.2z"></path></svg></div>
+              <div style="width:42px;height:42px;border-radius:14px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#ff9800));display:grid;place-items:center;font-size:22px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M12 3l1.9 5.8L20 10l-5 3.6 1.5 6.4-4.5-3.4-4.5 3.4L9 13.6 4 10l6.1-1.2z"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;letter-spacing:-0.02em;">Mood Mix</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Tell us how you feel and get a matching playlist.</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-mood-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-mood-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="margin-bottom:12px;">
             <label style="font-size:11px;font-weight:700;color:#a1a1aa;text-transform:uppercase;">How do you feel?</label>
             <div style="display:flex;gap:8px;margin-top:4px;">
               <input id="im-mood-prompt" type="text" placeholder="e.g. Rainy evening with calm coffee shop beats" style="flex:1;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:13px;" />
-              <button onclick="window.__im_generateMoodPlaylist(document.getElementById('im-mood-prompt').value)" style="background:#ff5722;color:#fff;border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Create Mix</button>
+              <button onclick="window.__im_generateMoodPlaylist(document.getElementById('im-mood-prompt').value)" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:12px;padding:0 16px;font-size:13px;font-weight:800;cursor:pointer;">Create Mix</button>
             </div>
           </div>
 
@@ -2620,14 +2620,14 @@
         var queueIds = tracks.map(function(t) { return t.id; });
 
         var headerHtml = `
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(255,87,34,0.08);border:1px solid rgba(255,87,34,0.2);border-radius:16px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(var(--imk-accent-rgb, 255,87,34),0.08);border:1px solid rgba(var(--imk-accent-rgb, 255,87,34),0.2);border-radius:16px;margin-bottom:10px;">
             <div>
               <div style="font-size:14px;font-weight:800;color:#fff;">${moodTitle}</div>
               <div style="font-size:11px;color:#a1a1aa;">${tracks.length} tracks curated from your music library</div>
             </div>
             <div style="display:flex;gap:6px;">
               <button id="im-mood-save-pl" style="background:rgba(255,255,255,0.08);color:#fff;border:none;border-radius:24px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">+ Library</button>
-              <button id="im-mood-play-pl" style="background:#ff5722;color:#fff;border:none;border-radius:24px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play mix</button>
+              <button id="im-mood-play-pl" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:24px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play mix</button>
             </div>
           </div>
         `;
@@ -2713,13 +2713,13 @@
         <div class="im-modal-sheet" style="max-height:88vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#10b981);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#10b981));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Library Mixes</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Synced across sessions & devices</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-saved-mixes-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-saved-mixes-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
@@ -2739,7 +2739,7 @@
                       <div style="font-size:11px;color:#a1a1aa;">${m.trackCount || (m.tracks && m.tracks.length) || 0} tracks • ${new Date(m.createdAt).toLocaleDateString()}</div>
                     </div>
                   </div>
-                  <button onclick="if(window.__instamusic_search){window.__instamusic_search('${m.query}', 20).then(function(tr){if(tr&&tr.length){window.__im_playTrackDirect(tr[0].title, tr[0].artist||'', tr[0].cover, tr[0].id, tr.map(function(x){return x.id}));document.getElementById('im-saved-mixes-modal').remove();}})}" style="background:#ff5722;color:#fff;border:none;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
+                  <button onclick="if(window.__instamusic_search){window.__instamusic_search('${m.query}', 20).then(function(tr){if(tr&&tr.length){window.__im_playTrackDirect(tr[0].title, tr[0].artist||'', tr[0].cover, tr[0].id, tr.map(function(x){return x.id}));document.getElementById('im-saved-mixes-modal').remove();}})}" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 3l14 9-14 9V3z"></path></svg>Play</button>
                 </div>
               `;
             }).join('')}
@@ -2830,7 +2830,7 @@
             <div style="display:flex;align-items:center;gap:8px;">
               <button onclick="window.__im_changeLyricsFontSize(-2)" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">A-</button>
               <button onclick="window.__im_changeLyricsFontSize(2)" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">A+</button>
-              <button onclick="window.__im_closeSingAlong()" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+              <button onclick="window.__im_closeSingAlong()" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
           </div>
 
@@ -2964,21 +2964,21 @@
         <div class="im-modal-sheet">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#ffb300);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#ffb300));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Crossfade</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Web Audio Gapless Crossfade</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-trans-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-trans-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
               <span style="font-size:14px;font-weight:700;color:#fff;">Crossfade Duration</span>
-              <span id="im-crossfade-val" style="font-size:14px;font-weight:800;color:#ff5722;">${__im_transitionDuration}s</span>
+              <span id="im-crossfade-val" style="font-size:14px;font-weight:800;color:var(--imk-accent, #ff5722);">${__im_transitionDuration}s</span>
             </div>
-            <input type="range" min="0" max="12" step="1" value="${__im_transitionDuration}" oninput="document.getElementById('im-crossfade-val').textContent=this.value+'s';window.__im_setTransitionDuration(this.value)" style="width:100%;accent-color:#ff5722;" />
+            <input type="range" min="0" max="12" step="1" value="${__im_transitionDuration}" oninput="document.getElementById('im-crossfade-val').textContent=this.value+'s';window.__im_setTransitionDuration(this.value)" style="width:100%;accent-color:var(--imk-accent, #ff5722);" />
             <div style="display:flex;justify-content:space-between;font-size:11px;color:#a1a1aa;margin-top:6px;">
               <span>0s (Gapless)</span>
               <span>4s (Standard)</span>
@@ -2991,7 +2991,7 @@
               <div style="font-size:14px;font-weight:700;color:#fff;">Tempo Matching</div>
               <div style="font-size:11px;color:#a1a1aa;">Smooth BPM alignment during track handoff</div>
             </div>
-            <input type="checkbox" checked style="width:18px;height:18px;accent-color:#ff5722;" />
+            <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--imk-accent, #ff5722);" />
           </div>
         </div>
       </div>
@@ -3049,13 +3049,13 @@
         <div class="im-modal-sheet" style="max-height:88vh;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#ffc107);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg></div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#ffc107));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Fan Rewards</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Complete quests & unlock listener accolades</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-missions-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-missions-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px;">
@@ -3068,11 +3068,11 @@
                     <div>
                       <div style="font-size:14px;font-weight:800;color:#fff;">${m.title}</div>
                       <div style="font-size:11px;color:#a1a1aa;">${m.desc}</div>
-                      <div style="font-size:11px;color:#ff5722;font-weight:700;margin-top:2px;">Award: ${m.reward}</div>
+                      <div style="font-size:11px;color:var(--imk-accent, #ff5722);font-weight:700;margin-top:2px;">Award: ${m.reward}</div>
                     </div>
                   </div>
-                  <button onclick="window.__im_claimMission('${m.id}')" style="background:${isClaimed ? '#10b981' : '#ff5722'};color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;cursor:${isClaimed ? 'default' : 'pointer'};">
-                    ${isClaimed ? 'Unlocked ✓' : 'Claim'}
+                  <button onclick="window.__im_claimMission('${m.id}')" style="background:${isClaimed ? 'var(--imk-success, #10b981)' : 'var(--imk-accent, #ff5722)'};color:var(--imk-on-accent,#fff);border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;cursor:${isClaimed ? 'default' : 'pointer'};">
+                    ${isClaimed ? 'Unlocked' : 'Claim'}
                   </button>
                 </div>
               `;
@@ -3110,29 +3110,29 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#00bcd4);display:grid;place-items:center;font-size:20px;">⏱️</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#00bcd4));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M10 2h4"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">My Music Timeline</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Listening History & Analytics</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-timeline-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-timeline-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <!-- Stats Overview Card -->
           <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:14px;display:flex;align-items:center;justify-content:space-around;margin-bottom:14px;">
             <div style="text-align:center;">
-              <div style="font-size:18px;font-weight:900;color:#ff5722;">${history.length}</div>
+              <div style="font-size:18px;font-weight:900;color:var(--imk-accent, #ff5722);">${history.length}</div>
               <div style="font-size:11px;color:#a1a1aa;font-weight:600;">Total Streams</div>
             </div>
             <div style="width:1px;height:24px;background:rgba(255,255,255,0.1);"></div>
             <div style="text-align:center;">
-              <div style="font-size:18px;font-weight:900;color:#00bcd4;">${totalMins}m</div>
+              <div style="font-size:18px;font-weight:900;color:var(--imk-accent, #00bcd4);">${totalMins}m</div>
               <div style="font-size:11px;color:#a1a1aa;font-weight:600;">Time Listened</div>
             </div>
             <div style="width:1px;height:24px;background:rgba(255,255,255,0.1);"></div>
             <div style="text-align:center;">
-              <div style="font-size:18px;font-weight:900;color:#10b981;">100%</div>
+              <div style="font-size:18px;font-weight:900;color:var(--imk-success, #10b981);">100%</div>
               <div style="font-size:11px;color:#a1a1aa;font-weight:600;">Quality Sync</div>
             </div>
           </div>
@@ -3140,7 +3140,7 @@
           <!-- Privacy Action Row -->
           <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,0.02);border-radius:12px;margin-bottom:12px;">
             <span style="font-size:13px;color:#fff;font-weight:700;">Private Session (Pause Logging)</span>
-            <input type="checkbox" ${isPrivate ? 'checked' : ''} onchange="localStorage.setItem('im_private_session', this.checked ? 'true' : 'false')" style="width:18px;height:18px;accent-color:#ff5722;" />
+            <input type="checkbox" ${isPrivate ? 'checked' : ''} onchange="localStorage.setItem('im_private_session', this.checked ? 'true' : 'false')" style="width:18px;height:18px;accent-color:var(--imk-accent, #ff5722);" />
           </div>
 
           <!-- History List -->
@@ -3167,7 +3167,7 @@
           </div>
 
           ${history.length > 0 ? `
-            <button onclick="localStorage.removeItem('im_playback_history');window.__im_openTimelineModal()" style="margin-top:10px;background:transparent;border:none;color:#ef4444;font-size:12px;font-weight:700;cursor:pointer;padding:8px;">Clear Stream History</button>
+            <button onclick="localStorage.removeItem('im_playback_history');window.__im_openTimelineModal()" style="margin-top:10px;background:transparent;border:none;color:var(--imk-danger, #ef4444);font-size:12px;font-weight:700;cursor:pointer;padding:8px;">Clear Stream History</button>
           ` : ''}
         </div>
       </div>
@@ -3192,19 +3192,19 @@
         <div class="im-modal-sheet">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#4caf50);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M2 20h.01"></path><path d="M7 20v-4"></path><path d="M12 20v-8"></path><path d="M17 20V8"></path><path d="M22 4v16"></path></svg></div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#4caf50));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M2 20h.01"></path><path d="M7 20v-4"></path><path d="M12 20v-8"></path><path d="M17 20V8"></path><path d="M22 4v16"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Audio Output & Connect</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Route sound & engage hardware DSP</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-transfer-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-transfer-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px;">
             ${devices.map(function(d) {
               return `
-                <div onclick="window.__im_transferToDevice('${d.id}')" style="background:${d.active ? 'rgba(255,87,34,0.12)' : 'rgba(255,255,255,0.03)'};border:1px solid ${d.active ? '#ff5722' : 'rgba(255,255,255,0.08)'};border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+                <div onclick="window.__im_transferToDevice('${d.id}')" style="background:${d.active ? 'rgba(var(--imk-accent-rgb, 255,87,34),0.12)' : 'rgba(255,255,255,0.03)'};border:1px solid ${d.active ? 'var(--imk-accent, #ff5722)' : 'rgba(255,255,255,0.08)'};border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
                   <div style="display:flex;align-items:center;gap:12px;">
                     <div style="font-size:24px;">${d.icon}</div>
                     <div>
@@ -3212,7 +3212,7 @@
                       <div style="font-size:11px;color:#a1a1aa;">${d.desc}</div>
                     </div>
                   </div>
-                  ${d.active ? '<span style="font-size:11px;font-weight:800;color:#ff5722;padding:4px 8px;border-radius:999px;background:rgba(255,87,34,0.18);">Connected</span>' : ''}
+                  ${d.active ? '<span style="font-size:11px;font-weight:800;color:var(--imk-accent, #ff5722);padding:4px 8px;border-radius:999px;background:rgba(var(--imk-accent-rgb, 255,87,34),0.18);">Connected</span>' : ''}
                 </div>
               `;
             }).join('')}
@@ -3244,25 +3244,25 @@
         <div class="im-modal-sheet" style="max-height:90vh;display:flex;flex-direction:column;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ff5722,#e91e63);display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg></div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#e91e63));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Audio settings</h3>
                 <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Hardware DSP & Equalizer</p>
               </div>
             </div>
-            <button onclick="document.getElementById('im-audio-lab-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            <button onclick="document.getElementById('im-audio-lab-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
             <div onclick="window.__im_setAudioDeviceProfile('bluetooth_speaker')" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px;cursor:pointer;text-align:center;">
               <div style="font-size:20px;margin-bottom:4px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></div>
               <div style="font-size:13px;font-weight:800;color:#fff;">Bass Boost</div>
-              <div style="font-size:10px;color:#ff5722;">+8.5 dB Speaker DSP</div>
+              <div style="font-size:10px;color:var(--imk-accent, #ff5722);">+8.5 dB Speaker DSP</div>
             </div>
             <div onclick="window.__im_setAudioDeviceProfile('headphones')" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px;cursor:pointer;text-align:center;">
               <div style="font-size:20px;margin-bottom:4px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></div>
               <div style="font-size:13px;font-weight:800;color:#fff;">Ear Protection</div>
-              <div style="font-size:10px;color:#10b981;">85 dB Limiter</div>
+              <div style="font-size:10px;color:var(--imk-success, #10b981);">85 dB Limiter</div>
             </div>
           </div>
 
@@ -3274,7 +3274,7 @@
                 <div style="font-size:11px;color:#a1a1aa;">Gapless playback and crossfade duration</div>
               </div>
             </div>
-            <span style="font-size:14px;color:#ff5722;">→</span>
+            <span style="display:inline-grid;color:var(--imk-accent, #ff5722);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
           </div>
         </div>
       </div>
@@ -3316,28 +3316,6 @@
 
   // AMOLED token set. The default theme keeps the app's existing tokens untouched.
   var CSS = [
-    'html[data-im-theme="amoled"]{',
-    '  --background:#000000;--foreground:#FFFFFF;',
-    '  --card:#0A0A0A;--card-foreground:#FFFFFF;--popover:#121212;--popover-foreground:#FFFFFF;',
-    '  --surface:#0A0A0A;--surface-2:#121212;',
-    '  --secondary:#121212;--secondary-foreground:#FFFFFF;',
-    '  --muted:#121212;--muted-foreground:#A3A3A3;',
-    '  --accent:#181818;--accent-foreground:#FFFFFF;',
-    '  --border:#1F1F1F;--input:#1F1F1F;',
-    '  --sidebar:#000000;--sidebar-border:#1F1F1F;--sidebar-accent:#181818;--sidebar-foreground:#FFFFFF;',
-    '  --shadow-glow:none;',
-    '  --gradient-fade:linear-gradient(to top,#000000 0%,rgba(0,0,0,0.6) 45%,transparent 100%);',
-    '  color-scheme:dark;background:#000000;',
-    '}',
-    'html[data-im-theme="amoled"] body,html[data-im-theme="amoled"] #root{background:#000000!important;}',
-    'html[data-im-theme="amoled"] .im-dynamic-title-card-bg,html[data-im-theme="amoled"] .im-player-bg-optimized{display:none!important;}',
-    'html[data-im-theme="amoled"] .bg-\\[\\#121622\\]\\/95{background:#0A0A0A!important;}',
-    'html[data-im-theme="amoled"] .shadow-glow,html[data-im-theme="amoled"] .shadow-2xl{box-shadow:none!important;}',
-    'html[data-im-theme="amoled"] .skeleton-shimmer,html[data-im-theme="amoled"] .skeleton-box{background-color:#121212!important;background-image:linear-gradient(90deg,#121212 0%,#1A1A1A 50%,#121212 100%)!important;}',
-    'html[data-im-theme="amoled"] [style*="rgba(18,22,34"],html[data-im-theme="amoled"] [style*="rgba(18,18,22"],html[data-im-theme="amoled"] [style*="rgba(24,24,27"]{background:#121212!important;}',
-    'html[data-im-theme="amoled"] .text-muted-foreground{color:#A3A3A3;}',
-    'html.im-theme-switching,html.im-theme-switching *{transition:background-color .2s ease,border-color .2s ease,color .2s ease!important;}',
-    '@media (prefers-reduced-motion: reduce){html.im-theme-switching,html.im-theme-switching *{transition:none!important;}}',
     // Player action row: equal-height chips, horizontal scroll, right-edge fade
     '.im-action-row{overflow-x:auto;justify-content:flex-start!important;gap:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent);}',
     '.im-action-row.im-at-end{-webkit-mask-image:none;mask-image:none;}',
@@ -3349,8 +3327,8 @@
     '#im-appearance h2{font-size:13px;font-weight:700;letter-spacing:.02em;margin:0 0 8px;color:var(--foreground);}',
     '#im-appearance .im-ap-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}',
     '#im-appearance button{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface);color:var(--foreground);text-align:left;font-family:inherit;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;min-height:44px;}',
-    '#im-appearance button[aria-checked="true"]{border-color:#FF5722;}',
-    '#im-appearance button:focus-visible{outline:2px solid #FF5722;outline-offset:2px;}',
+    '#im-appearance button{position:relative;}','#im-appearance button[aria-checked="true"]{border-color:var(--foreground);}','#im-appearance .im-ap-check{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--foreground);color:var(--background);display:none;place-items:center;}','#im-appearance button[aria-checked="true"] .im-ap-check{display:grid;}',
+    '#im-appearance button:focus-visible{outline:2px solid var(--foreground);outline-offset:2px;}',
     '#im-appearance .im-ap-prev{height:54px;border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,0.08);}',
     '#im-appearance .im-ap-prev i{display:block;height:6px;border-radius:3px;}',
     '#im-appearance .im-ap-sub{font-size:11px;font-weight:400;color:var(--muted-foreground);}'
@@ -3393,6 +3371,32 @@
     refreshPicker();
   }
   window.__im_applyStoredTheme = function(animate) { applyTheme(storedTheme(), !!animate); };
+  function applyGrayArt() {
+    var on = false;
+    try { on = localStorage.getItem('im_grayscale_art') === 'true'; } catch(e) {}
+    document.documentElement.classList.toggle('im-gray-art', on);
+  }
+  window.__im_setGrayscaleArtwork = function(on) {
+    try { localStorage.setItem('im_grayscale_art', on ? 'true' : 'false'); } catch(e) {}
+    applyGrayArt();
+  };
+  applyGrayArt();
+  // Hide the navigation pill while the on-screen keyboard is open
+  (function() {
+    var base = window.innerHeight;
+    function onResize() {
+      var vv = window.visualViewport;
+      var h = vv ? vv.height : window.innerHeight;
+      if (h > base) base = h;
+      var a = document.activeElement;
+      var typing = a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable) && !/^(range|checkbox|radio|button|submit|file|color)$/i.test(a.type || '');
+      document.documentElement.classList.toggle('im-kb-open', !!typing && h < base * 0.78);
+    }
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('focusout', function() { setTimeout(onResize, 120); }, true);
+    window.addEventListener('orientationchange', function() { base = 0; setTimeout(onResize, 300); });
+  })();
   window.__im_setAppTheme = function(theme, silent) {
     try {
       localStorage.setItem('im_ui_theme', theme === 'amoled' ? 'amoled' : 'default');
@@ -3405,9 +3409,10 @@
   };
 
   // ---- Appearance picker (Tastes screen) ----
-  function previewHtml(bg, card, line) {
+  var CHECK = '<span class="im-ap-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>';
+  function previewHtml(bg, card, line, dot) {
     return '<span class="im-ap-prev" aria-hidden="true" style="background:' + bg + ';">' +
-      '<i style="width:55%;background:' + line + ';"></i><i style="width:80%;background:' + card + ';height:14px;"></i><i style="width:35%;background:#FF5722;"></i></span>';
+      '<i style="width:55%;background:' + line + ';"></i><i style="width:80%;background:' + card + ';height:14px;"></i><i style="width:35%;background:' + (dot || '#FF5722') + ';"></i></span>';
   }
   function refreshPicker() {
     var box = document.getElementById('im-appearance');
@@ -3427,8 +3432,8 @@
     box.innerHTML =
       '<h2 id="im-appearance-title">Appearance</h2>' +
       '<div class="im-ap-row" role="radiogroup" aria-labelledby="im-appearance-title">' +
-      '<button type="button" role="radio" data-theme="default" aria-label="Default theme">' + previewHtml('#0E1219', '#1A1F2A', '#2A3140') + '<span>Default<br><span class="im-ap-sub">Classic InstaMusic look</span></span></button>' +
-      '<button type="button" role="radio" data-theme="amoled" aria-label="Pure black theme">' + previewHtml('#000000', '#121212', '#1F1F1F') + '<span>Pure black<br><span class="im-ap-sub">Best for OLED screens</span></span></button>' +
+      '<button type="button" role="radio" data-theme="default" aria-label="Default theme">' + CHECK + previewHtml('#0E1219', '#1A1F2A', '#2A3140') + '<span>Default<br><span class="im-ap-sub">The current InstaMusic look</span></span></button>' +
+      '<button type="button" role="radio" data-theme="amoled" aria-label="Black and White theme">' + CHECK + previewHtml('#000000', '#141414', '#262626', '#FFFFFF') + '<span>Black and White<br><span class="im-ap-sub">Strict monochrome interface</span></span></button>' +
       '</div>';
     box.addEventListener('click', function(e) {
       var b = e.target.closest ? e.target.closest('button[data-theme]') : null;

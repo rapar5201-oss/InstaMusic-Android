@@ -27,6 +27,7 @@ let[readNotifs,setReadNotifs]=(0,O.useState)(()=>{try{return JSON.parse(localSto
   {id:`n5`,icon:(0,k.jsxs)(`svg`,{width:20,height:20,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:1.75,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":!0,className:`shrink-0`,children:[(0,k.jsx)(`path`,{d:`M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z`})]}),tag:`Smart Taste`,title:`A new song matches your music taste`,body:`Personalized recommendation matching your genres.`,time:`Yesterday`,song:G.data?.[0]}
 ],[J,U,H.data,V.data,G.data]);
 let unreadNotifsCount=notifsList.filter(e=>!readNotifs.includes(e.id)).length;
+(0,O.useEffect)(()=>{try{localStorage.setItem(`im_unread_notifs`,String(unreadNotifsCount));window.dispatchEvent(new Event(`im-notifs`))}catch{}},[unreadNotifsCount]);
 let markAllNotifsRead=()=>{let ids=notifsList.map(e=>e.id);setReadNotifs(ids);try{localStorage.setItem('im_read_notifs',JSON.stringify(ids))}catch{}};
 let playNotifTrack=(n)=>{if(n.song&&n.song.id)e.play(n.song.id,[n.song.id]);else if(J&&J.id)e.play(J.id,[J.id]);let u=[...readNotifs,n.id];setReadNotifs(u);try{localStorage.setItem('im_read_notifs',JSON.stringify(u))}catch{};setNotifsOpen(!1)};
 return(0,k.jsxs)(`div`,{className:`pb-6`,children:[
@@ -52,7 +53,7 @@ notifsOpen&&(0,k.jsxs)(`div`,{
             className:`flex items-center gap-2`,
             children:[
               unreadNotifsCount>0&&(0,k.jsx)(`button`,{type:`button`,onClick:markAllNotifsRead,className:`text-xs font-semibold text-brand-blue hover:underline`,children:`Mark all read`}),
-              (0,k.jsx)(`button`,{type:`button`,"aria-label":`Close`,onClick:()=>setNotifsOpen(!1),className:`grid h-8 w-8 place-items-center rounded-full bg-surface-2 text-muted-foreground hover:text-foreground`,children:`✕`})
+              (0,k.jsx)(`button`,{type:`button`,"aria-label":`Close`,onClick:()=>setNotifsOpen(!1),className:`grid h-8 w-8 place-items-center rounded-full bg-surface-2 text-muted-foreground hover:text-foreground`,children:(0,k.jsxs)(`svg`,{width:18,height:18,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:1.75,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":!0,children:[(0,k.jsx)(`path`,{d:`M18 6 6 18`}),(0,k.jsx)(`path`,{d:`m6 6 12 12`})]})})
             ]
           })
         ]

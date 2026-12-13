@@ -485,7 +485,9 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         splashView.setBackgroundColor(0xFF080808);
         splashView.addJavascriptInterface(new SplashBridge(), "AndroidBridge");
-        splashView.loadUrl("file:///android_asset/splash.html");
+        boolean bwSplash = getSharedPreferences("im_ui_prefs", Context.MODE_PRIVATE).getBoolean("amoled", false);
+        splashView.setBackgroundColor(bwSplash ? 0xFF000000 : 0xFF080808);
+        splashView.loadUrl("file:///android_asset/splash.html" + (bwSplash ? "#bw" : ""));
     }
 
     private void setupApp() {
