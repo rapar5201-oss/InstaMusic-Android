@@ -3508,3 +3508,6 @@
   startObserver();
   window.addEventListener('popstate', tick);
 })();
+
+/* Low-end device hint for lighter tab transitions */
+(function(){try{var c=navigator.hardwareConcurrency||4,m=navigator.deviceMemory||4;if(c<=4||m<=2)document.documentElement.classList.add('im-lowend');}catch(e){}})();

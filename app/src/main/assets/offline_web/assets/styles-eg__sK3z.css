@@ -711,3 +711,19 @@ html[data-im-theme="amoled"] .ring-brand{background:#0A0A0A!important;border:2px
 html[data-im-theme="amoled"] .im-lyric{color:#5C5C5C!important;background:none!important;box-shadow:none!important}
 html[data-im-theme="amoled"] .im-lyric.im-lyric-active{color:#FFFFFF!important}
 html[data-im-theme="amoled"] .blur-3xl,html[data-im-theme="amoled"] .blur-2xl{display:none!important}
+
+/* Tab transitions: compositor-only (transform + opacity), no fill after the end so fixed elements inside pages stay correct */
+@keyframes im-slide-f{from{opacity:0;transform:translate3d(32px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes im-slide-b{from{opacity:0;transform:translate3d(-32px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes im-slide-up{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.im-slide{animation-duration:.28s;animation-timing-function:cubic-bezier(.22,.9,.3,1);animation-fill-mode:backwards;backface-visibility:hidden}
+.im-slide-f{animation-name:im-slide-f}
+.im-slide-b{animation-name:im-slide-b}
+.im-slide-up{animation-name:im-slide-up;animation-duration:.24s}
+html.im-lowend .im-slide{animation-duration:.2s}
+html.im-lowend .im-slide-f{animation-name:im-slide-f-lite}
+html.im-lowend .im-slide-b{animation-name:im-slide-b-lite}
+@keyframes im-slide-f-lite{from{opacity:.4;transform:translate3d(20px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes im-slide-b-lite{from{opacity:.4;transform:translate3d(-20px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+html.reduce-motion .im-slide,html.reduce-motion .page-enter{animation:none!important}
+@media (prefers-reduced-motion:reduce){.im-slide{animation:none!important}}
