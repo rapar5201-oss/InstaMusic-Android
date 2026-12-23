@@ -42,6 +42,11 @@ html.bw .half.l { background: #ffffff; --glyph: #000000; --ring: #000000; }
 .gw { position: absolute; left: 50%; top: 46%; width: min(62vw, 260px); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0; will-change: transform; }
 .gw svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
+/* Song counter: sits in both halves so it splits colour with the glyph */
+.cnt { position: absolute; left: 50%; top: calc(46% + min(31vw, 130px) + 34px); width: 100vw; transform: translateX(-50%); text-align: center; color: var(--glyph); opacity: 0; will-change: opacity, transform; pointer-events: none; }
+.cnt b { display: block; font: 800 clamp(30px, 9.5vw, 42px)/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cnt span { display: block; margin-top: 10px; font: 600 11px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.78; }
+
 /* Dev helper: remove in your app */
 #replay { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 20; display: none; border: 0; border-radius: 999px; padding: 8px 14px; font: 700 12px system-ui, sans-serif; background: var(--ink); color: #fff; cursor: pointer; }
 </style>
@@ -71,8 +76,8 @@ html.bw .half.l { background: #ffffff; --glyph: #000000; --ring: #000000; }
 <div id="stage">
   <main id="app"></main>
 
-  <div class="half l"><div class="in"><div class="gw"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#glyph"/></svg></div></div></div>
-  <div class="half r"><div class="in"><div class="gw"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#glyph"/></svg></div></div></div>
+  <div class="half l"><div class="in"><div class="gw"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#glyph"/></svg></div><div class="cnt" aria-hidden="true"><b>0</b><span>Songs across the world</span></div></div></div>
+  <div class="half r"><div class="in"><div class="gw"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#glyph"/></svg></div><div class="cnt" aria-hidden="true"><b>0</b><span>Songs across the world</span></div></div></div>
 
   <button id="replay" type="button">Replay</button>
 </div>
@@ -86,6 +91,8 @@ html.bw .half.l { background: #ffffff; --glyph: #000000; --ring: #000000; }
     bounce:   [0.90, 1.20],   // equalizer starts
     enlarge:  [1.90, 2.70],   // glyph grows to fill the screen
     fadeGlyph:[2.45, 2.75],
+    count:    [0.70, 1.55],   // 0 to 200,000,000 song counter
+    cntFade:  [1.95, 2.25],
     open:     [2.70, 3.60],   // halves slide apart, app is revealed
     total: 3.8
   };
@@ -108,6 +115,10 @@ html.bw .half.l { background: #ffffff; --glyph: #000000; --ring: #000000; }
     { el: document.getElementById('bar2'), cx: 708, cy: 602 }
   ];
   var TAU = Math.PI * 2;
+  var cnts = document.querySelectorAll('.cnt'), nums = document.querySelectorAll('.cnt b');
+  var TARGET = 200000000, lastTxt = '';
+  function easeOutExpo(p) { return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); }
+  function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
   function render(t) {
     // halves slide in, then apart
@@ -141,6 +152,19 @@ html.bw .half.l { background: #ffffff; --glyph: #000000; --ring: #000000; }
     } else {
       wave.setAttribute('stroke-opacity', 0);
     }
+
+    // fast song counter: rushes up, settles on 200,000,000+
+    var cp = prog(t, TIMELINE.count);
+    var val = Math.round(TARGET * easeOutExpo(cp));
+    var txt = cp >= 1 ? '200,000,000+' : fmt(Math.max(1, val));
+    if (cp <= 0) txt = '1';
+    var cop = clamp((t - TIMELINE.count[0]) / 0.18) * (1 - prog(t, TIMELINE.cntFade));
+    var cy = (1 - easeOutCubic(clamp((t - TIMELINE.count[0]) / 0.35))) * 14;
+    for (var c = 0; c < cnts.length; c++) {
+      cnts[c].style.opacity = cop;
+      cnts[c].style.transform = 'translate(-50%,' + cy.toFixed(1) + 'px)';
+    }
+    if (txt !== lastTxt) { lastTxt = txt; for (var q = 0; q < nums.length; q++) nums[q].textContent = txt; }
 
     // app settles in as the halves open
     app.style.visibility = open > 0 ? 'visible' : 'hidden';

@@ -155,10 +155,10 @@ public class OfflineCacheManager {
         if (host == null) return null;
 
         // Transparent proxy for legacy/broken JioSaavn endpoints
-        if (host.equalsIgnoreCase("jiosavan-api2.vercel.app") || host.equalsIgnoreCase("saavn.sumit.co")) {
+        if (false && host.equalsIgnoreCase("saavnx.vercel.app")) { // catalogue hosts send CORS headers; no native proxy needed
             String path = uri.getPath();
             String query = uri.getQuery();
-            String targetUrl = "https://saavnx.vercel.app" + (path != null ? path : "") + (query != null ? "?" + query : "");
+            String targetUrl = "https://jiosavan-api2.vercel.app" + (path != null ? path : "") + (query != null ? "?" + query : "");
             try {
                 HttpURLConnection conn = (HttpURLConnection) new URL(targetUrl).openConnection();
                 conn.setRequestMethod("GET");

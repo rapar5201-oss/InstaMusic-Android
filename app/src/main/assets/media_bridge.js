@@ -10,12 +10,12 @@
     if (_origFetch) {
       window.fetch = function(url, options) {
         if (typeof url === 'string') {
-          if (url.indexOf('jiosavan-api2.vercel.app/api') !== -1 || url.indexOf('saavn.sumit.co/api') !== -1) {
-            url = url.replace(/https:\/\/(jiosavan-api2\.vercel\.app|saavn\.sumit\.co)\/api/g, 'https://saavnx.vercel.app/api');
+          if (url.indexOf('saavnx.vercel.app/api') !== -1) {
+            url = url.replace(/https:\/\/saavnx\.vercel\.app\/api/g, 'https://jiosavan-api2.vercel.app/api');
           }
         } else if (url && url.url) {
-          if (url.url.indexOf('jiosavan-api2.vercel.app/api') !== -1 || url.url.indexOf('saavn.sumit.co/api') !== -1) {
-            var patched = url.url.replace(/https:\/\/(jiosavan-api2\.vercel\.app|saavn\.sumit\.co)\/api/g, 'https://saavnx.vercel.app/api');
+          if (url.url.indexOf('saavnx.vercel.app/api') !== -1) {
+            var patched = url.url.replace(/https:\/\/saavnx\.vercel\.app\/api/g, 'https://jiosavan-api2.vercel.app/api');
             try { url = new Request(patched, url); } catch(e) {}
           }
         }
