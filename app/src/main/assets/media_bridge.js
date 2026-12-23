@@ -1905,26 +1905,7 @@
       } catch(e) {}
     },
     syncWithCloud: function(key, val) {
-      try {
-        var cfg = this.getConfig();
-        if (cfg && cfg.supabaseUrl && cfg.anonKey) {
-          var url = cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + key;
-          fetch(url, {
-            method: 'POST',
-            headers: {
-              'apikey': cfg.anonKey,
-              'Authorization': 'Bearer ' + cfg.anonKey,
-              'Content-Type': 'application/json',
-              'Prefer': 'resolution=merge-duplicates'
-            },
-            body: JSON.stringify({
-              sync_code: this.getSyncCode(),
-              data: val,
-              updated_at: new Date().toISOString()
-            })
-          }).catch(function(){});
-        }
-      } catch(e) {}
+      try { if (window.__imSB) window.__imSB.onLocalSet(key, val); } catch(e) {}
     },
     getConfig: function() {
       try {
@@ -1973,7 +1954,7 @@
               <div style="width:40px;height:40px;border-radius:12px;background:var(--imk-grad, linear-gradient(135deg,#ff5722,#06b6d4));display:grid;place-items:center;font-size:20px;color:#FFFFFF;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;display:inline-block;vertical-align:middle;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"></path></svg></div>
               <div>
                 <h3 style="font-size:18px;font-weight:800;margin:0;">Data storage</h3>
-                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Your data is saved on this device</p>
+                <p style="font-size:12px;color:#a1a1aa;margin:2px 0 0;">Backed up to InstaMusic Cloud</p>
               </div>
             </div>
             <button onclick="document.getElementById('im-cloud-sync-modal').remove()" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
@@ -1982,14 +1963,14 @@
           <!-- Sync Status Box -->
           <div style="background:rgba(var(--imk-accent-rgb, 255,87,34),0.08);border:1px solid rgba(var(--imk-accent-rgb, 255,87,34),0.25);border-radius:16px;padding:16px;margin-bottom:16px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:700;color:var(--imk-accent, #ff5722);text-transform:uppercase;">Sync Code</span>
+              <span style="font-size:12px;font-weight:700;color:var(--imk-accent, #ff5722);text-transform:uppercase;">Backup ID</span>
               <span style="font-size:11px;color:var(--imk-success, #10b981);font-weight:800;">Connected</span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.3);padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);">
               <span style="font-family:monospace;font-size:18px;font-weight:800;letter-spacing:0.1em;color:#fff;">${code}</span>
-              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');alert('Sync code copied.')" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+              <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');window.__im_show_smooth_badge&&window.__im_show_smooth_badge('Backup ID','Copied','check')" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
             </div>
-            <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Enter this code on your other devices to sync votes, battles, and custom library mixes instantly.</p>
+            <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Your follows, recent music, mood tags, battle votes and mixes are backed up automatically and restored if app data is cleared. Works offline and syncs when you reconnect.</p>
           </div>
 
           <!-- Synced Data Stats -->
@@ -2017,7 +1998,7 @@
             </div>
           </div>
 
-          <button onclick="triggerHaptic();LovableCloud.syncWithCloud('sync_ping', {t:Date.now()});if(window.__im_show_smooth_badge)window.__im_show_smooth_badge('Data storage','Your data is saved on this device.','cloud');document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
+          <button onclick="triggerHaptic();if(window.__imSB)window.__imSB.syncNow();document.getElementById('im-cloud-sync-modal').remove();" style="width:100%;background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">Sync Now</button>
         </div>
       </div>
     `;
@@ -3679,4 +3660,330 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   // SPA links (pushState without popstate)
   try { var ps = history.pushState; history.pushState = function () { var r = ps.apply(this, arguments); setTimeout(render, 60); return r; }; } catch (e) {}
+})();
+
+/* ===== InstaMusic Cloud (Supabase) — sync, follows, moods, battles, mixes, live listeners ===== */
+(function () {
+  if (window.__imSB) return;
+  var URL_ = 'https://dvhbqsiupygqxwmfvyla.supabase.co';
+  var KEY = 'sb_publishable_7t1uaRwZrGuFYXjBawE9dw_3ZXDUFRD'; // public client key; data is protected by row-level security
+  var SKEY = 'im_sb_session', OKEY = 'im_sb_outbox';
+  var st = { session: null, ready: false, syncing: false, lastSync: 0, listeners: 0, followers: {} };
+
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); if (!v && window.Android && Android.loadData) v = Android.loadData(k, ''); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { var s = JSON.stringify(v); localStorage.setItem(k, s); if (window.Android && Android.saveData) Android.saveData(k, s); } catch (e) {} }
+  function ctx() { return window.__instamusic_ctx || null; }
+  function isPrivate() { return localStorage.getItem('im_private_session') === 'true'; }
+  function badge(t, m, i) { try { window.__im_show_smooth_badge && window.__im_show_smooth_badge(t, m, i || 'cloud'); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(n) { n = n || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n.toLocaleString(); }
+
+  /* ---------- auth (guest account, no sign-up screen) ---------- */
+  function saveSession(d) {
+    if (!d || !d.access_token) return null;
+    st.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: d.expires_at || (Math.floor(Date.now() / 1000) + (d.expires_in || 3600)), uid: (d.user && d.user.id) || (st.session && st.session.uid) };
+    lsSet(SKEY, st.session); return st.session;
+  }
+  function authPost(path, body) {
+    return fetch(URL_ + '/auth/v1/' + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); });
+  }
+  var authP = null;
+  function session() {
+    var s = st.session || lsGet(SKEY, null);
+    if (s && s.access_token && s.expires_at - 60 > Date.now() / 1000) { st.session = s; return Promise.resolve(s); }
+    if (authP) return authP;
+    authP = (s && s.refresh_token ? authPost('token?grant_type=refresh_token', { refresh_token: s.refresh_token }).catch(function () { return authPost('signup', {}); }) : authPost('signup', {}))
+      .then(saveSession).finally(function () { authP = null; });
+    return authP;
+  }
+
+  /* ---------- REST with offline outbox ---------- */
+  function api(method, path, body, prefer) {
+    return session().then(function (s) {
+      var h = { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' };
+      if (prefer) h.Prefer = prefer;
+      return fetch(URL_ + '/rest/v1/' + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined });
+    }).then(function (r) {
+      if (r.status === 401) { st.session = null; lsSet(SKEY, null); }
+      if (!r.ok) return r.text().then(function (t) { var e = new Error(t); e.status = r.status; throw e; });
+      return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
+  }
+  function pub(path) { return fetch(URL_ + '/rest/v1/' + path, { headers: { apikey: KEY } }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); }
+  function write(method, path, body, prefer) {
+    return api(method, path, body, prefer).catch(function (e) {
+      if (!e.status || e.status >= 500 || e.status === 401) { var q = lsGet(OKEY, []); q.push([method, path, body, prefer]); lsSet(OKEY, q.slice(-200)); }
+    });
+  }
+  function flush() {
+    var q = lsGet(OKEY, []); if (!q.length || !navigator.onLine) return Promise.resolve();
+    lsSet(OKEY, []);
+    return q.reduce(function (p, it) { return p.then(function () { return write(it[0], it[1], it[2], it[3]); }); }, Promise.resolve());
+  }
+  var UPSERT = 'resolution=merge-duplicates,return=minimal';
+
+  /* ---------- local -> cloud hooks (called by the existing storage layer) ---------- */
+  function onLocalSet(key, val) {
+    if (key === 'battle_votes' && val) {
+      Object.keys(val).forEach(function (bid) { write('POST', 'battle_votes?on_conflict=user_id,battle_id', { battle_id: bid, song_id: String(val[bid]) }, UPSERT); });
+    } else if (key === 'custom_battles' && Array.isArray(val)) {
+      var mine = lsGet('im_sb_my_battles', []);
+      val.forEach(function (b) {
+        if (!b || !b.id || b.__remote || mine.indexOf(b.id) >= 0) return;
+        var d = JSON.parse(JSON.stringify(b)); delete d.__remote;
+        api('POST', 'custom_battles?on_conflict=id', { id: b.id, data: d }, UPSERT).then(function () {
+          var m2 = lsGet('im_sb_my_battles', []); if (m2.indexOf(b.id) < 0) { m2.push(b.id); lsSet('im_sb_my_battles', m2); }
+        }).catch(function () {});
+      });
+    } else if (key === 'library_mixes' && Array.isArray(val)) {
+      clearTimeout(st.mixT);
+      st.mixT = setTimeout(function () {
+        write('DELETE', 'library_mixes?user_id=neq.00000000-0000-0000-0000-000000000000').then(function () {
+          var rows = val.slice(0, 100).map(function (m) { return { name: m.title || m.name || 'Mix', songs: m }; });
+          if (rows.length) return write('POST', 'library_mixes', rows, 'return=minimal');
+        });
+      }, 800);
+    }
+  }
+
+  /* ---------- cloud -> local pull ---------- */
+  function cloudGet(k, d) { return window.__im_cloudStorage ? window.__im_cloudStorage.get(k, d) : lsGet('im_' + k, d); }
+  function localRaw(k, v) { try { localStorage.setItem('im_' + k, JSON.stringify(v)); if (window.Android && Android.saveData) Android.saveData('im_' + k, JSON.stringify(v)); } catch (e) {} }
+
+  function pullAll() {
+    if (st.syncing || !navigator.onLine) return Promise.resolve();
+    st.syncing = true;
+    return session().then(flush).then(function () {
+      return Promise.all([
+        api('GET', 'artist_follows?select=artist_id&limit=1000').catch(function () { return null; }),
+        api('GET', 'listening_history?select=song_id,played_at&order=played_at.desc&limit=150').catch(function () { return null; }),
+        api('GET', 'battle_votes?select=battle_id,song_id').catch(function () { return null; }),
+        api('GET', 'library_mixes?select=songs&order=updated_at.desc&limit=100').catch(function () { return null; }),
+        pub('custom_battles?select=id,data&order=created_at.desc&limit=60'),
+        pub('battle_vote_totals?select=battle_id,song_id,votes&limit=2000')
+      ]);
+    }).then(function (r) {
+      var c = ctx();
+      // follows: union of this phone and cloud
+      if (r[0] && c && c.set) {
+        var cloudF = r[0].map(function (x) { return x.artist_id; });
+        var local = (c.followed || []).slice(), merged = local.concat(cloudF.filter(function (id) { return local.indexOf(id) < 0; }));
+        local.filter(function (id) { return cloudF.indexOf(id) < 0; }).forEach(function (id) { write('POST', 'artist_follows?on_conflict=user_id,artist_id', { artist_id: id }, UPSERT); });
+        if (merged.length !== local.length) c.set('followed', merged);
+        st.knownFollows = merged.slice();
+      }
+      // recent music: restore when this phone has none yet
+      if (r[1] && c && c.set && (!c.recent || !c.recent.length) && r[1].length) {
+        var seen = {}, ids = [];
+        r[1].forEach(function (x) { if (!seen[x.song_id]) { seen[x.song_id] = 1; ids.push(x.song_id); } });
+        c.set('recent', ids.slice(0, 50));
+      }
+      // votes
+      if (r[2]) { var v = cloudGet('battle_votes', {}); r[2].forEach(function (x) { if (!v[x.battle_id]) v[x.battle_id] = x.song_id; }); localRaw('battle_votes', v); }
+      // mixes
+      if (r[3] && r[3].length) {
+        var mixes = cloudGet('library_mixes', []), have = {};
+        mixes.forEach(function (m) { have[m.id] = 1; });
+        r[3].forEach(function (x) { var m = x.songs; if (m && m.id && !have[m.id]) { mixes.push(m); have[m.id] = 1; } });
+        localRaw('library_mixes', mixes);
+      }
+      // community battles + live vote totals
+      var totals = {};
+      (r[5] || []).forEach(function (t) { (totals[t.battle_id] = totals[t.battle_id] || {})[t.song_id] = t.votes; });
+      var battles = cloudGet('custom_battles', []), byId = {};
+      battles.forEach(function (b) { byId[b.id] = b; });
+      (r[4] || []).forEach(function (x) { if (!byId[x.id] && x.data) { var b = x.data; b.__remote = true; battles.push(b); byId[x.id] = b; } });
+      battles.forEach(function (b) {
+        var t = totals[b.id]; if (!t) return;
+        if (b.trackA) b.trackA.votes = t.A || 0;
+        if (b.trackB) b.trackB.votes = t.B || 0;
+      });
+      localRaw('custom_battles', battles);
+      st.lastSync = Date.now(); st.ready = true;
+    }).catch(function () {}).finally(function () { st.syncing = false; });
+  }
+
+  /* ---------- watchers: follows + listening history ---------- */
+  var lastSong = null, songSince = 0, logged = {};
+  function watch() {
+    var c = ctx(); if (!c) return;
+    // follows
+    if (st.knownFollows && Array.isArray(c.followed)) {
+      var now = c.followed, before = st.knownFollows;
+      now.filter(function (id) { return before.indexOf(id) < 0; }).forEach(function (id) {
+        write('POST', 'artist_follows?on_conflict=user_id,artist_id', { artist_id: id, artist_name: artistName(id) }, UPSERT).then(function () { celebrate(id); });
+      });
+      before.filter(function (id) { return now.indexOf(id) < 0; }).forEach(function (id) {
+        write('DELETE', 'artist_follows?artist_id=eq.' + encodeURIComponent(id));
+        if (st.followers[id]) st.followers[id] = Math.max(0, st.followers[id] - 1);
+      });
+      st.knownFollows = now.slice();
+    }
+    // history: log a song after 20s of real listening
+    var p = c.player || {}, id = p.currentId;
+    if (id !== lastSong) { lastSong = id; songSince = Date.now(); }
+    if (id && p.playing && Date.now() - songSince > 20000 && !logged[id + ':' + songSince] && !isPrivate()) {
+      logged[id + ':' + songSince] = 1;
+      var s = (window.__instamusic_getSong && window.__instamusic_getSong(id)) || {};
+      write('POST', 'listening_history', { song_id: String(id), title: s.title || null, artist: s.artist || s.artistName || (function () { try { var md = navigator.mediaSession && navigator.mediaSession.metadata; return md && md.artist || null; } catch (e) { return null; } })(), language: s.language || null, year: parseInt(s.year, 10) || null, image: s.cover || s.image || null }, 'return=minimal');
+    }
+  }
+  function artistName(id) {
+    var h = document.querySelector('h1'); if (location.pathname.indexOf('/artist/') === 0 && h) return h.textContent.trim();
+    return null;
+  }
+
+  /* ---------- styles ---------- */
+  var css = document.createElement('style');
+  css.textContent = [
+    '.imsb-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.18);color:inherit}',
+    '.imsb-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:imsbPulse 2.4s ease-out infinite}',
+    '@keyframes imsbPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}',
+    '#imsb-live{margin:10px 16px 0}',
+    '.imsb-followers{font-size:12px;color:var(--muted-foreground,#a1a1aa);font-weight:600}',
+    '#imsb-mood{margin:18px 16px 8px;padding:14px;border-radius:18px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.14)}',
+    '#imsb-mood h4{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.01em}',
+    '#imsb-mood .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#imsb-mood .row::-webkit-scrollbar{display:none}',
+    '#imsb-mood button{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(127,127,127,.25);background:transparent;color:inherit;font-size:12px;font-weight:700;transition:background .25s,border-color .25s,transform .2s}',
+    '#imsb-mood button[aria-pressed=true]{background:var(--imk-accent,#ff5722);border-color:transparent;color:var(--imk-on-accent,#fff)}',
+    '#imsb-mood button:active{transform:scale(.96)}#imsb-mood small{opacity:.7;margin-left:6px;font-weight:600}',
+    '#imsb-cele{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;pointer-events:none}',
+    '#imsb-cele .card{pointer-events:auto;max-width:300px;margin:0 24px;text-align:center;padding:26px 28px;border-radius:24px;background:rgba(18,18,18,.94);color:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(16px) scale(.94);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}',
+    '#imsb-cele.on .card{transform:none;opacity:1}',
+    '#imsb-cele .av{position:relative;width:96px;height:96px;margin:0 auto 14px}',
+    '#imsb-cele .av img{width:96px;height:96px;border-radius:50%;object-fit:cover;position:relative;z-index:1}',
+    '#imsb-cele .ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--imk-accent,#ff5722);opacity:0;animation:imsbRing 1.6s ease-out .15s 2}',
+    '@keyframes imsbRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}',
+    '#imsb-cele .t{font-size:18px;font-weight:800;margin:0}#imsb-cele .s{font-size:13px;opacity:.7;margin:6px 0 0}',
+    '@media (prefers-reduced-motion:reduce){.imsb-dot,#imsb-cele .ring{animation:none}#imsb-cele .card{transition:opacity .2s}}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(css);
+
+  /* ---------- follow celebration ---------- */
+  function celebrate(id) {
+    pub('artist_follower_counts?artist_id=eq.' + encodeURIComponent(id)).then(function (r) {
+      st.followers[id] = (r[0] && r[0].followers) || 1; decorate();
+      if (location.pathname.indexOf('/artist/') !== 0) return;
+      var name = artistName(id) || 'this artist', hero = document.querySelector('img.h-72') || Array.prototype.find.call(document.querySelectorAll('img[alt]'), function (i) { return i.alt === name; }), img = (hero && hero.src) || '';
+      var old = document.getElementById('imsb-cele'); if (old) old.remove();
+      var el = document.createElement('div'); el.id = 'imsb-cele'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<div class="card"><div class="av"><span class="ring"></span>' + (img ? '<img alt="" src="' + esc(img) + '">' : '') + '</div><p class="t">You\u2019re following ' + esc(name) + '</p><p class="s">' + fmt(st.followers[id]) + ' follower' + (st.followers[id] === 1 ? '' : 's') + ' on InstaMusic</p></div>';
+      el.onclick = function () { el.remove(); };
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('on'); });
+      try { window.Android && Android.hapticFeedback && Android.hapticFeedback('success'); } catch (e) {}
+      setTimeout(function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400); }, 2600);
+    });
+  }
+
+  /* ---------- mood tags ---------- */
+  var MOODS = ['Chill', 'Happy', 'Romantic', 'Energetic', 'Sad', 'Devotional', 'Party', 'Focus'];
+  var moodCache = {};
+  function renderMood() {
+    var c = ctx(), id = c && c.player && c.player.currentId;
+    var box = document.getElementById('imsb-mood');
+    if (location.pathname !== '/now-playing' || !id) { if (box) box.remove(); return; }
+    var title = document.querySelector('h1.im-np-title'); if (!title) return;
+    var host = title.closest('main') || document.querySelector('main') || title.parentElement;
+    if (!box) { box = document.createElement('section'); box.id = 'imsb-mood'; box.setAttribute('aria-label', 'Song mood'); }
+    if (box.parentElement !== host) host.appendChild(box);
+    if (box.dataset.song === String(id) && box.dataset.v === String(moodCache[id] && moodCache[id].v)) return;
+    box.dataset.song = String(id);
+    var m = moodCache[id];
+    if (!m) { moodCache[id] = { v: 0, mine: null, totals: {} }; loadMood(id); m = moodCache[id]; }
+    box.dataset.v = String(m.v);
+    box.innerHTML = '<h4>How does this song feel?</h4><div class="row">' + MOODS.map(function (x) {
+      var n = m.totals[x] || 0;
+      return '<button type="button" aria-pressed="' + (m.mine === x) + '" data-m="' + x + '">' + x + (n ? '<small>' + fmt(n) + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+    box.querySelectorAll('button').forEach(function (b) { b.onclick = function () { voteMood(id, b.dataset.m); }; });
+  }
+  function loadMood(id) {
+    var sid = encodeURIComponent(String(id));
+    Promise.all([pub('song_mood_totals?song_id=eq.' + sid), api('GET', 'mood_votes?select=mood&song_id=eq.' + sid).catch(function () { return []; })]).then(function (r) {
+      var m = moodCache[id]; m.totals = {}; (r[0] || []).forEach(function (x) { m.totals[x.mood] = x.votes; });
+      m.mine = (r[1] && r[1][0] && r[1][0].mood) || null; m.v++; renderMood();
+    });
+  }
+  function voteMood(id, mood) {
+    var m = moodCache[id]; if (!m) return;
+    if (m.mine === mood) {
+      m.totals[mood] = Math.max(0, (m.totals[mood] || 1) - 1); m.mine = null; m.v++; renderMood();
+      write('DELETE', 'mood_votes?song_id=eq.' + encodeURIComponent(String(id)));
+      return;
+    }
+    if (m.mine) m.totals[m.mine] = Math.max(0, (m.totals[m.mine] || 1) - 1);
+    m.totals[mood] = (m.totals[mood] || 0) + 1; m.mine = mood; m.v++; renderMood();
+    write('POST', 'mood_votes?on_conflict=user_id,song_id', { song_id: String(id), mood: mood }, UPSERT);
+    badge('Mood saved', 'Tagged as ' + mood, 'check');
+  }
+
+  /* ---------- artist follower count ---------- */
+  function decorate() {
+    var path = location.pathname;
+    if (path.indexOf('/artist/') === 0) {
+      var id = decodeURIComponent(path.split('/')[2] || '');
+      var btn = Array.prototype.find.call(document.querySelectorAll('button'), function (b) { var t = b.textContent.trim(); return t === 'Follow' || t === 'Following'; });
+      if (btn && id) {
+        var lab = btn.parentElement.querySelector('.imsb-followers');
+        if (!lab) { lab = document.createElement('span'); lab.className = 'imsb-followers'; btn.after(lab); }
+        if (st.followers[id] == null) { st.followers[id] = 0; pub('artist_follower_counts?artist_id=eq.' + encodeURIComponent(id)).then(function (r) { st.followers[id] = (r[0] && r[0].followers) || 0; decorate(); }); }
+        var n = st.followers[id];
+        lab.textContent = n ? fmt(n) + (n === 1 ? ' follower' : ' followers') : '';
+      }
+    }
+    var live = document.getElementById('imsb-live');
+    if ((path === '/home' || path === '/') && st.listeners > 0) {
+      var g = Array.prototype.find.call(document.querySelectorAll('main p'), function (e) { return /^Good (morning|afternoon|evening|night)/.test(e.textContent.trim()); });
+      var row = g && g.closest('.justify-between'); if (!row) { if (live) live.remove(); return; }
+      if (!live) { live = document.createElement('div'); live.id = 'imsb-live'; live.setAttribute('aria-live', 'polite'); }
+      if (live.previousElementSibling !== row) row.after(live);
+      live.innerHTML = '<span class="imsb-chip"><span class="imsb-dot" aria-hidden="true"></span>' + fmt(st.listeners) + (st.listeners === 1 ? ' person' : ' people') + ' listening now</span>';
+    } else if (live) live.remove();
+  }
+
+  /* ---------- live listeners (Realtime presence) ---------- */
+  var ws = null, hb = null, ref = 1, presence = {}, retry = 0;
+  function liveConnect() {
+    if (ws || document.hidden || !navigator.onLine || !window.WebSocket) return;
+    session().then(function (s) {
+      var topic = 'realtime:im-listeners', key = s.uid || ('d' + Math.random().toString(36).slice(2));
+      ws = new WebSocket(URL_.replace('https', 'wss') + '/realtime/v1/websocket?apikey=' + KEY + '&vsn=1.0.0');
+      function send(o) { try { ws && ws.readyState === 1 && ws.send(JSON.stringify(o)); } catch (e) {} }
+      ws.onopen = function () {
+        retry = 0;
+        send({ topic: topic, event: 'phx_join', payload: { config: { presence: { key: key }, broadcast: { self: false }, private: false }, access_token: s.access_token }, ref: String(ref++), join_ref: '1' });
+        send({ topic: topic, event: 'presence', payload: { type: 'presence', event: 'track', payload: { at: Date.now() } }, ref: String(ref++), join_ref: '1' });
+        hb = setInterval(function () { send({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(ref++) }); }, 25000);
+      };
+      ws.onmessage = function (e) {
+        var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (m.event === 'presence_state') presence = m.payload || {};
+        else if (m.event === 'presence_diff') {
+          Object.keys(m.payload.joins || {}).forEach(function (k) { presence[k] = 1; });
+          Object.keys(m.payload.leaves || {}).forEach(function (k) { delete presence[k]; });
+        } else return;
+        st.listeners = Object.keys(presence).length; decorate();
+      };
+      ws.onclose = function () { clearInterval(hb); ws = null; presence = {}; if (!document.hidden) setTimeout(liveConnect, Math.min(60000, 3000 * Math.pow(2, retry++))); };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    }).catch(function () {});
+  }
+  function liveDisconnect() { if (ws) { var w = ws; ws = null; clearInterval(hb); try { w.onclose = null; w.close(); } catch (e) {} } }
+
+  /* ---------- boot ---------- */
+  window.__imSB = { onLocalSet: onLocalSet, syncNow: function () { return pullAll().then(function () { badge('InstaMusic Cloud', st.ready ? 'Everything is backed up.' : 'Will sync when you are back online.'); }); }, state: st };
+  var booted = false;
+  function boot() {
+    var c = ctx(); if (!c || !c.hydrated) return setTimeout(boot, 600);
+    if (booted) return; booted = true;
+    pullAll().then(decorate);
+    liveConnect();
+    setInterval(function () { watch(); renderMood(); decorate(); }, 1500);
+    setInterval(function () { if (Date.now() - st.lastSync > 300000) pullAll(); }, 60000);
+  }
+  addEventListener('online', function () { flush(); liveConnect(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) liveDisconnect(); else { liveConnect(); if (Date.now() - st.lastSync > 120000) pullAll(); } });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
