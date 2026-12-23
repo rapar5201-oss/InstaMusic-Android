@@ -3511,3 +3511,172 @@
 
 /* Low-end device hint for lighter tab transitions */
 (function(){try{var c=navigator.hardwareConcurrency||4,m=navigator.deviceMemory||4;if(c<=4||m<=2)document.documentElement.classList.add('im-lowend');}catch(e){}})();
+
+/* ---- Song service outage screen: shown when every song server is unreachable ---- */
+(function () {
+  if (window.__imOutageV1) return; window.__imOutageV1 = true;
+  var CONTENT = /^\/($|home|search|discover|genre|mix|mixes|artist|creator|playlist|song|now-playing)/;
+  var DELAYS = [15, 30, 60, 120];
+  var state = { down: false, dismissed: false, checking: false, attempt: 0, nextAt: 0, timer: null, tick: null };
+  var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('im-lowend'); } catch (e) {}
+
+  function css() {
+    if (document.getElementById('__im_outage_css')) return;
+    var st = document.createElement('style'); st.id = '__im_outage_css';
+    st.textContent = [
+      '#__im_outage{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px 24px calc(104px + env(safe-area-inset-bottom,0px));background:var(--background,#0b0b0f);color:var(--foreground,#fff);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .32s ease,transform .32s cubic-bezier(.16,1,.3,1)}',
+      '#__im_outage.on{opacity:1;transform:none}',
+      '#__im_outage .card{width:100%;max-width:360px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}',
+      '#__im_outage .ic{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:color-mix(in oklab,var(--foreground,#fff) 8%,transparent);border:1px solid color-mix(in oklab,var(--foreground,#fff) 12%,transparent)}',
+      '#__im_outage h2{margin:6px 0 0;font-size:20px;font-weight:700;letter-spacing:-.2px}',
+      '#__im_outage p{margin:0;font-size:14px;line-height:1.5;opacity:.72}',
+      '#__im_outage .st{font-size:12px;opacity:.6;min-height:16px;display:flex;align-items:center;gap:6px}',
+      '#__im_outage .sp{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:imOutSpin .8s linear infinite}',
+      '#__im_outage button{font:inherit;cursor:pointer;border-radius:9999px;min-height:46px;padding:0 22px;font-size:14px;font-weight:600;width:100%;transition:transform .15s ease,opacity .2s}',
+      '#__im_outage button:active{transform:scale(.97)}',
+      '#__im_outage button:focus-visible,#__im_outage_pill button:focus-visible{outline:2px solid var(--primary,#3b82f6);outline-offset:2px}',
+      '#__im_outage button[disabled]{opacity:.55;cursor:default}',
+      '#__im_outage .pri{background:var(--foreground,#fff);color:var(--background,#000);border:0;margin-top:6px}',
+      '#__im_outage .sec{background:transparent;color:inherit;border:1px solid color-mix(in oklab,var(--foreground,#fff) 22%,transparent)}',
+      '#__im_outage .ter{background:transparent;color:inherit;border:0;opacity:.7;min-height:38px;font-weight:500}',
+      '.im-outage-nav{z-index:9002!important}','#__im_outage_pill{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9001;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:9999px;max-width:calc(100vw - 24px);background:color-mix(in oklab,var(--background,#111) 88%,transparent);color:var(--foreground,#fff);border:1px solid color-mix(in oklab,var(--foreground,#fff) 14%,transparent);box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:500 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;animation:imOutIn .36s cubic-bezier(.16,1,.3,1)}',
+      '#__im_outage_pill .d{width:7px;height:7px;border-radius:50%;background:#f59e0b;flex-shrink:0}',
+      '#__im_outage_pill.ok .d{background:#10b981}',
+      '#__im_outage_pill button{font:inherit;font-weight:600;cursor:pointer;border-radius:9999px;padding:6px 12px;min-height:30px;background:color-mix(in oklab,var(--foreground,#fff) 12%,transparent);color:inherit;border:0}',
+      '@keyframes imOutSpin{to{transform:rotate(360deg)}}',
+      '@keyframes imOutIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}',
+      '.im-lowend #__im_outage,.im-lowend #__im_outage_pill{transition:none;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none}',
+      '@media (prefers-reduced-motion:reduce){#__im_outage,#__im_outage_pill{transition:none;animation:none}#__im_outage .sp{animation-duration:2s}}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function go(path) {
+    try { history.pushState({}, '', path); dispatchEvent(new PopStateEvent('popstate')); } catch (e) { location.href = path; }
+    setTimeout(render, 60);
+  }
+  function isPlaying() {
+    try { if (navigator.mediaSession && navigator.mediaSession.playbackState === 'playing') return true; } catch (e) {}
+    var a = document.querySelectorAll('audio,video');
+    for (var i = 0; i < a.length; i++) if (!a[i].paused) return true;
+    return false;
+  }
+  function secsLeft() { return Math.max(0, Math.ceil((state.nextAt - Date.now()) / 1000)); }
+  function statusText() {
+    if (state.checking) return '<span class="sp" aria-hidden="true"></span>Checking song servers…';
+    if (state.nextAt) return 'Retrying automatically in ' + secsLeft() + 's';
+    return '';
+  }
+
+  function schedule() {
+    clearTimeout(state.timer);
+    var d = DELAYS[Math.min(state.attempt, DELAYS.length - 1)];
+    state.nextAt = Date.now() + d * 1000;
+    state.timer = setTimeout(function () { retry(false); }, d * 1000);
+    if (!state.tick) state.tick = setInterval(function () {
+      var s = document.querySelector('#__im_outage .st'); if (s && !state.checking) s.innerHTML = statusText();
+    }, 1000);
+  }
+
+  function retry(manual) {
+    if (state.checking || !window.__imCatalogProbe) return;
+    if (navigator.onLine === false) { schedule(); return; }
+    state.checking = true; clearTimeout(state.timer); render();
+    window.__imCatalogProbe().then(function (ok) {
+      state.checking = false;
+      if (!ok) { state.attempt++; schedule(); render(); if (manual) announce('Song servers are still unavailable'); }
+    }, function () { state.checking = false; state.attempt++; schedule(); render(); });
+  }
+
+  var live;
+  function announce(t) {
+    if (!live) { live = document.createElement('div'); live.setAttribute('aria-live', 'polite'); live.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; document.body.appendChild(live); }
+    live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30);
+  }
+
+  function recovered() {
+    var wasDown = state.down;
+    state.down = false; state.dismissed = false; state.attempt = 0; state.nextAt = 0;
+    clearTimeout(state.timer); clearInterval(state.tick); state.tick = null;
+    removeScreen();
+    if (!wasDown) return;
+    announce('Song servers are back online');
+    if (!isPlaying() && CONTENT.test(location.pathname)) { location.reload(); return; }
+    var p = pill(); p.classList.add('ok');
+    p.innerHTML = '<span class="d" aria-hidden="true"></span><span>Song servers are back</span><button type="button">Refresh</button>';
+    p.querySelector('button').onclick = function () { location.reload(); };
+    setTimeout(function () { var q = document.getElementById('__im_outage_pill'); if (q && q.classList.contains('ok')) q.remove(); }, 9000);
+  }
+
+  function pill() {
+    var p = document.getElementById('__im_outage_pill');
+    if (!p) { p = document.createElement('div'); p.id = '__im_outage_pill'; p.setAttribute('role', 'status'); document.body.appendChild(p); }
+    return p;
+  }
+  function removeScreen() {
+    var el = document.getElementById('__im_outage'); if (el) el.remove();
+    try { document.querySelectorAll('.im-bottom-dock').forEach(function (n) { n.style.removeProperty('z-index'); }); } catch (e) {}
+    var p = document.getElementById('__im_outage_pill'); if (p && !p.classList.contains('ok')) p.remove();
+  }
+
+  function render() {
+    if (!document.body) return;
+    // The device-level offline banner already covers "no internet"; this screen is for server outages.
+    if (!state.down || navigator.onLine === false) { removeScreen(); return; }
+    css();
+    var full = CONTENT.test(location.pathname) && !state.dismissed;
+    try { var navs = document.querySelectorAll('.im-bottom-dock'); for (var ni = 0; ni < navs.length; ni++) { if (full) navs[ni].style.setProperty('z-index', '9002', 'important'); else navs[ni].style.removeProperty('z-index'); } } catch (e) {}
+    var el = document.getElementById('__im_outage');
+    if (full) {
+      var p0 = document.getElementById('__im_outage_pill'); if (p0) p0.remove();
+      if (!el) {
+        el = document.createElement('section'); el.id = '__im_outage';
+        el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'false');
+        el.setAttribute('aria-labelledby', '__im_out_t'); el.setAttribute('aria-describedby', '__im_out_d');
+        el.innerHTML = [
+          '<div class="card">',
+          '<div class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>',
+          '<h2 id="__im_out_t">Music service unavailable</h2>',
+          '<p id="__im_out_d">We can\u2019t reach InstaMusic\u2019s song servers right now. Your internet is working \u2014 the problem is on the server side. Your Library, saved songs and settings are still available.</p>',
+          '<div class="st" aria-live="polite"></div>',
+          '<button type="button" class="pri" data-a="retry">Try again</button>',
+          '<button type="button" class="sec" data-a="lib">Open Library</button>',
+          '<button type="button" class="ter" data-a="close">Continue browsing</button>',
+          '</div>'
+        ].join('');
+        el.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('button'); if (!b) return;
+          var a = b.getAttribute('data-a');
+          if (a === 'retry') retry(true);
+          else if (a === 'lib') go('/library');
+          else if (a === 'close') { state.dismissed = true; render(); }
+        });
+        document.body.appendChild(el);
+        if (reduce) el.classList.add('on'); else requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
+        setTimeout(function () { var b = el.querySelector('.pri'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 200);
+      }
+      var btn = el.querySelector('.pri');
+      btn.disabled = state.checking; btn.textContent = state.checking ? 'Checking…' : 'Try again';
+      el.querySelector('.st').innerHTML = statusText();
+    } else {
+      if (el) el.remove();
+      var p = pill(); p.classList.remove('ok');
+      p.innerHTML = '<span class="d" aria-hidden="true"></span><span>Song servers unavailable</span><button type="button"' + (state.checking ? ' disabled' : '') + '>' + (state.checking ? 'Checking…' : 'Retry') + '</button>';
+      p.querySelector('button').onclick = function () { retry(true); };
+    }
+  }
+
+  function onDown() {
+    if (!state.down) { state.down = true; state.attempt = 0; schedule(); }
+    render();
+  }
+  addEventListener('im:catalog', function (e) { if (e.detail && e.detail.ok) recovered(); else onDown(); });
+  addEventListener('popstate', function () { setTimeout(render, 60); });
+  addEventListener('online', function () { if (state.down) retry(false); });
+  addEventListener('offline', render);
+  // Pick up an outage reported before this script loaded.
+  function boot() { if (window.__imCatalogState && window.__imCatalogState.down) onDown(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  // SPA links (pushState without popstate)
+  try { var ps = history.pushState; history.pushState = function () { var r = ps.apply(this, arguments); setTimeout(render, 60); return r; }; } catch (e) {}
+})();
