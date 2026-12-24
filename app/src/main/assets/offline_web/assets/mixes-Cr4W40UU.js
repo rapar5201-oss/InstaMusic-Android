@@ -37,9 +37,9 @@ var t={
     "Carry On Jatta 3", "Qismat", "Jatt and Juliet 3", "Warning 2"
   ],
   english: [
-    "Global Top 50", "Billboard Hot 100", "Oldies But Goldies", "80s Synthpop Hits", "90s Rock Classics", "Acoustic Pop",
+    "Global Top 50", "Billboard Hot 100", "Oldies But Goldies", "60s Classics", "70s Disco Hits", "Elvis Presley", "ABBA", "Bee Gees", "Whitney Houston", "Bon Jovi", "80s Synthpop Hits", "90s Rock Classics", "Acoustic Pop",
     "Michael Jackson", "Queen", "The Beatles", "Taylor Swift", "The Weeknd", "Coldplay", "Ed Sheeran", "Adele", "Eminem", "Billie Eilish", "Dua Lipa", "Imagine Dragons",
-    "Spider-Man Across the Spider-Verse", "Barbie", "Interstellar", "Oppenheimer", "La La Land", "The Greatest Showman"
+    "Avengers: Doomsday", "Avengers: Endgame", "Avengers: Infinity War", "The Avengers", "Spider-Man Across the Spider-Verse", "Barbie", "Interstellar", "Oppenheimer", "La La Land", "The Greatest Showman"
   ],
   bengali: [
     "Bengali Old Classics", "Hemanta Mukherjee Hits", "Manna Dey Bengali", "R D Burman Bengali", "Arijit Singh Bengali Hits",
