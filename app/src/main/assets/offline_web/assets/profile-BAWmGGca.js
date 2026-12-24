@@ -16,19 +16,5 @@ import{n as e}from"./rolldown-runtime-CbXtAM7H.js";import{Dt as t,It as n,Tt as 
     (0,g.jsx)(`button`,{onClick:()=>{if(confirm(`Clear listening history?`)){e.set(`recent`,[]);alert(`History cleared`);}},className:`text-destructive font-semibold hover:underline`,children:`Clear history`})
   ]}),
   (0,g.jsx)(u,{title:`Today's Tracks`}),
-  S.length===0?(0,g.jsx)(f,{title:`Nothing played yet`}):S.map(t=>(0,g.jsx)(i,{song:t,queue:e.recent},t.id)),
-  (0,g.jsxs)(`div`,{className:`mx-4 mt-6 p-4 rounded-2xl border border-border bg-surface flex items-center justify-between`,children:[
-    (0,g.jsxs)(`div`,{children:[
-      (0,g.jsx)(`div`,{className:`text-xs font-bold text-foreground`,children:`Song Battles`}),
-      (0,g.jsx)(`div`,{className:`text-[11px] text-muted-foreground`,children:`See active battles & your voting history`})
-    ]}),
-    (0,g.jsx)(`button`,{onClick:()=>window.__im_openTrackBattlesModal&&window.__im_openTrackBattlesModal(),className:`px-3 py-1.5 rounded-full bg-brand-orange text-white text-xs font-bold`,children:`View Battles`})
-  ]}),
-  (0,g.jsxs)(`div`,{className:`mx-4 mt-3 mb-6 p-4 rounded-2xl border border-border bg-surface flex items-center justify-between shadow-sm`,children:[
-    (0,g.jsxs)(`div`,{children:[
-      (0,g.jsx)(`div`,{className:`text-xs font-bold text-foreground`,children:`Milestones and badges`}),
-      (0,g.jsx)(`div`,{className:`text-[11px] text-muted-foreground`,children:`Unlock verified achievements & fan quests`})
-    ]}),
-    (0,g.jsx)(`button`,{onClick:()=>window.__im_openFanMissionsModal&&window.__im_openFanMissionsModal(),className:`px-3 py-1.5 rounded-full bg-brand-orange text-white text-xs font-bold shadow-sm`,children:`View Badges`})
-  ]})
+  S.length===0?(0,g.jsx)(f,{title:`Nothing played yet`}):S.map(t=>(0,g.jsx)(i,{song:t,queue:e.recent},t.id))
 ]})]})}export{v as component};

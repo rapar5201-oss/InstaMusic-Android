@@ -564,6 +564,14 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
                 String u = req.getUrl().toString();
+                String host = req.getUrl().getHost();
+                if (req.isForMainFrame() && host != null && (u.startsWith("https://") || u.startsWith("http://"))
+                        && (host.endsWith("google.com") || host.endsWith("instagram.com") || host.endsWith("wikipedia.org") || host.endsWith("jiosaavn.com"))) {
+                    try {
+                        startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, req.getUrl()));
+                    } catch (Exception ignored) {}
+                    return true;
+                }
                 return u.startsWith("intent:") || u.startsWith("market:") || u.startsWith("mailto:") || u.startsWith("tel:");
             }
         });

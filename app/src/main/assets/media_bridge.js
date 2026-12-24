@@ -1970,19 +1970,12 @@
               <span style="font-family:monospace;font-size:18px;font-weight:800;letter-spacing:0.1em;color:#fff;">${code}</span>
               <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${code}');window.__im_show_smooth_badge&&window.__im_show_smooth_badge('Backup ID','Copied','check')" style="background:var(--imk-accent, #ff5722);color:var(--imk-on-accent,#fff);border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
             </div>
-            <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Your follows, recent music, mood tags, battle votes and mixes are backed up automatically and restored if app data is cleared. Works offline and syncs when you reconnect.</p>
+            <p style="font-size:11px;color:#a1a1aa;margin:8px 0 0;">Your follows, recent music, mood tags and mixes are backed up automatically and restored if app data is cleared. Works offline and syncs when you reconnect.</p>
           </div>
 
           <!-- Synced Data Stats -->
-          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-bottom:16px;">
-            <div>
-              <div style="font-size:18px;font-weight:900;color:var(--imk-accent, #ff5722);">${Object.keys(votes).length}</div>
-              <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Votes</div>
-            </div>
-            <div>
-              <div style="font-size:18px;font-weight:900;color:var(--imk-accent, #06b6d4);">${battles.length}</div>
-              <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Battles</div>
-            </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr;gap:8px;text-align:center;margin-bottom:16px;">
+            
             <div>
               <div style="font-size:18px;font-weight:900;color:var(--imk-success, #10b981);">${mixes.length}</div>
               <div style="font-size:10px;color:#a1a1aa;font-weight:700;text-transform:uppercase;">Mixes</div>
@@ -3830,6 +3823,7 @@
     }
   }
   function artistName(id) {
+    if (window.__imxNames && window.__imxNames[id]) return window.__imxNames[id];
     var h = document.querySelector('h1'); if (location.pathname.indexOf('/artist/') === 0 && h) return h.textContent.trim();
     return null;
   }
@@ -3864,7 +3858,7 @@
   function celebrate(id) {
     pub('artist_follower_counts?artist_id=eq.' + encodeURIComponent(id)).then(function (r) {
       st.followers[id] = (r[0] && r[0].followers) || 1; decorate();
-      if (location.pathname.indexOf('/artist/') !== 0) return;
+      if (location.pathname.indexOf('/artist/') !== 0 && !document.querySelector('.imx-sheet[data-artist="' + id + '"]')) return;
       var name = artistName(id) || 'this artist', hero = document.querySelector('img.h-72') || Array.prototype.find.call(document.querySelectorAll('img[alt]'), function (i) { return i.alt === name; }), img = (hero && hero.src) || '';
       var old = document.getElementById('imsb-cele'); if (old) old.remove();
       var el = document.createElement('div'); el.id = 'imsb-cele'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
@@ -3986,4 +3980,399 @@
   addEventListener('online', function () { flush(); liveConnect(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) liveDisconnect(); else { liveConnect(); if (Date.now() - st.lastSync > 120000) pullAll(); } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* ===== InstaMusic Artists, Movies & Albums ===== */
+(function () {
+  if (window.__imx) return;
+  var HOSTS = ['https://jiosavan-api2.vercel.app/api', 'https://saavn.sumit.co/api'];
+  var mem = {};
+  function hostIdx() { try { var n = +localStorage.getItem('im_api_host'); return n >= 0 && n < HOSTS.length ? n : 0; } catch (e) { return 0; } }
+  function api(path, ttlMin) {
+    var key = 'imx_c_' + path;
+    if (mem[path]) return Promise.resolve(mem[path]);
+    if (ttlMin) { try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < ttlMin * 60000) { mem[path] = c.d; return Promise.resolve(c.d); } } catch (e) {} }
+    var start = hostIdx(), i = 0;
+    function attempt() {
+      var h = (start + i) % HOSTS.length;
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl && setTimeout(function () { ctl.abort(); }, 9000);
+      return fetch(HOSTS[h] + path, ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+        clearTimeout(tm); if (!j || j.success === false) throw new Error('bad');
+        mem[path] = j.data;
+        if (ttlMin) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: j.data })); } catch (e) {} }
+        return j.data;
+      }).catch(function (e) { clearTimeout(tm); i++; if (i < HOSTS.length) return attempt(); throw e; });
+    }
+    return attempt();
+  }
+  var q4 = 0, waitQ = [];
+  function limited(fn) { return new Promise(function (res, rej) { function go() { q4++; fn().then(res, rej).then(function () { q4--; var n = waitQ.shift(); n && n(); }); } q4 < 4 ? go() : waitQ.push(go); }); }
+  function dec(s) { return String(s || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#039;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }
+  function esc(s) { return dec(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pic(a) { if (!a) return ''; if (typeof a === 'string') return a; var l = a[a.length - 1]; return (l && (l.url || l.link)) || ''; }
+  function fmt(n) { n = +n || 0; try { return Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch (e) { return String(n); } }
+  function dur(s) { s = +s || 0; return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+  function ctx() { return window.__instamusic_ctx; }
+  function ingest(raw) { try { return window.__instamusic_ingest ? window.__instamusic_ingest(raw) : []; } catch (e) { return []; } }
+  function haptic() { try { window.Android && Android.hapticFeedback && Android.hapticFeedback(1); } catch (e) {} }
+  function toast(t, m) { try { window.__im_show_smooth_badge && window.__im_show_smooth_badge(t, m, 'music'); } catch (e) {} }
+  function openExternal(u) { try { location.href = u; } catch (e) {} }
+  function playIds(ids, idx, shuffle) {
+    var c = ctx(); if (!c || !ids.length) { toast('Nothing to play', 'These songs are not available right now.'); return; }
+    var q = ids.slice(); if (shuffle) q.sort(function () { return Math.random() - 0.5; });
+    c.play(shuffle ? q[0] : q[idx || 0], q); if (shuffle) c.setPlayer && c.setPlayer({ shuffle: true });
+    haptic();
+  }
+  window.__imxNames = window.__imxNames || {};
+  var IC = {
+    back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    play: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+    shuf: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+    ig: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    ok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1-2.8-1.6 1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.4z" opacity=".9"/><path d="M8.5 12.3l2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="2" fill="none"/></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    film: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>'
+  };
+  var css = document.createElement('style');
+  css.textContent = [
+    '.imx-sheet{position:fixed;inset:0;z-index:60;background:var(--background,#0b0d12);color:var(--foreground,#fff);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:170px;transform:translateX(24px);opacity:0;transition:transform .32s cubic-bezier(.22,.8,.24,1),opacity .26s ease;will-change:transform,opacity}',
+    '.imx-sheet.on{transform:none;opacity:1}',
+    '.imx-hero{position:relative;height:300px;overflow:hidden}.imx-hero img{width:100%;height:100%;object-fit:cover}',
+    '.imx-hero:after{content:"";position:absolute;inset:0;background:var(--gradient-fade,linear-gradient(to top,#0b0d12,transparent))}',
+    '.imx-hero.sq{height:auto;padding:76px 0 8px;display:flex;justify-content:center}.imx-hero.sq img{width:200px;height:200px;border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}.imx-hero.sq:after{display:none}',
+    '.imx-bk{position:absolute;top:12px;left:12px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.38);color:#fff;border:0;backdrop-filter:blur(8px)}',
+    '.imx-h{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}.imx-h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px;line-height:1.1}',
+    '.imx-sub{font-size:13px;color:var(--muted-foreground,#9aa);margin:6px 0 0}',
+    '.imx-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px 4px}',
+    '.imx-btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;border:1px solid var(--border,rgba(255,255,255,.1));background:transparent;color:inherit;cursor:pointer;min-height:44px}',
+    '.imx-btn.pri{background-image:var(--gradient-brand);color:var(--primary-foreground,#fff);border:0;box-shadow:var(--shadow-glow)}',
+    '.imx-btn.on{background:var(--foreground,#fff);color:var(--background,#000)}',
+    '.imx-btn:active,.imx-card:active,.imx-song:active,.imx-av:active{transform:scale(.97)}',
+    '.imx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0}',
+    '.imx-stat{background:var(--surface,#151922);border:1px solid var(--border,rgba(255,255,255,.08));border-radius:14px;padding:10px 12px}.imx-stat b{display:block;font-size:17px;font-weight:800}.imx-stat span{font-size:11px;color:var(--muted-foreground,#9aa)}',
+    '.imx-sec{font-size:18px;font-weight:800;margin:22px 16px 8px;display:flex;align-items:center;justify-content:space-between}.imx-sec small{font-size:12px;font-weight:600;color:var(--muted-foreground)}',
+    '.imx-song{display:grid;grid-template-columns:auto 48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 16px;width:100%;text-align:left;background:none;border:0;color:inherit;cursor:pointer}',
+    '.imx-song .n{width:18px;font-size:13px;color:var(--muted-foreground);text-align:right}.imx-song img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:var(--surface)}',
+    '.imx-song .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.imx-song .a{font-size:12px;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.imx-song .d{font-size:12px;color:var(--muted-foreground)}',
+    '.imx-song.cur .t{background-image:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}',
+    '.imx-hs{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.imx-hs::-webkit-scrollbar{display:none}',
+    '.imx-card{flex:0 0 140px;scroll-snap-align:start;background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer}.imx-card img{width:140px;height:140px;border-radius:12px;object-fit:cover;background:var(--surface)}',
+    '.imx-card .t{font-size:13px;font-weight:700;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.imx-card .a{font-size:11px;color:var(--muted-foreground);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.imx-card .tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground);margin-top:6px}',
+    '.imx-av{flex:0 0 104px;scroll-snap-align:start;background:none;border:0;color:inherit;text-align:center;padding:0;cursor:pointer}.imx-av img,.imx-av .ph{width:104px;height:104px;border-radius:50%;object-fit:cover;background:var(--surface);display:block;margin:0 auto}',
+    '.imx-av .t{font-size:13px;font-weight:700;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.imx-av .a{font-size:11px;color:var(--muted-foreground);margin-top:1px}',
+    '.imx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;padding:4px 16px}.imx-grid .imx-av{flex:none}.imx-grid .imx-av img,.imx-grid .imx-av .ph{width:96px;height:96px}',
+    '.imx-in{position:relative;margin:4px 16px 0}.imx-in input{width:100%;height:46px;border-radius:16px;border:1px solid var(--input,rgba(255,255,255,.12));background:var(--surface);color:inherit;padding:0 14px 0 40px;font-size:14px;outline:none}.imx-in input:focus{border-color:var(--ring)}.imx-in svg{position:absolute;left:14px;top:15px;color:var(--muted-foreground)}',
+    '.imx-sk{background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2,#222) 37%,var(--surface) 63%);background-size:400% 100%;animation:imxSk 1.3s ease infinite}@keyframes imxSk{0%{background-position:100% 50%}100%{background-position:0 50%}}',
+    '.imx-note{font-size:12px;color:var(--muted-foreground);padding:6px 16px;line-height:1.5}',
+    '.imx-bio{font-size:13px;line-height:1.6;color:var(--muted-foreground);padding:0 16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}',
+    '.imx-more{display:block;margin:8px 16px 0;width:calc(100% - 32px)}',
+    '.imx-fade{animation:imxIn .38s ease both}@keyframes imxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
+    '@media (prefers-reduced-motion:reduce){.imx-sheet{transition:opacity .15s;transform:none}.imx-fade,.imx-sk{animation:none}}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(css);
+
+  /* ---------- sheets & back navigation ---------- */
+  var stack = [];
+  function openSheet(build, attrs) {
+    var el = document.createElement('div'); el.className = 'imx-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    for (var k in (attrs || {})) el.setAttribute(k, attrs[k]);
+    document.body.appendChild(el); stack.push(el);
+    try { history.pushState({ imx: stack.length }, ''); } catch (e) {}
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    build(el);
+    return el;
+  }
+  function removeTop() { var el = stack.pop(); if (!el) return; el.classList.remove('on'); setTimeout(function () { el.remove(); }, 280); }
+  function closeTop() { if (!stack.length) return; try { history.back(); } catch (e) { removeTop(); } }
+  window.addEventListener('popstate', function () { if (stack.length) removeTop(); });
+  function backBtn() { var b = document.createElement('button'); b.className = 'imx-bk'; b.setAttribute('aria-label', 'Back'); b.innerHTML = IC.back; b.onclick = closeTop; return b; }
+
+  function songRow(s, i, ids, opt) {
+    var b = document.createElement('button'); b.className = 'imx-song'; b.type = 'button';
+    var c = ctx(); if (c && c.player && c.player.currentId === s.id) b.classList.add('cur');
+    b.innerHTML = '<span class="n">' + (opt && opt.noNum ? '' : (i + 1)) + '</span><img loading="lazy" alt="" src="' + esc(s.cover) + '"><span style="min-width:0"><div class="t">' + esc(s.title) + '</div><div class="a">' + esc(opt && opt.sub ? opt.sub(s) : ((s.album || '') + (s.year ? ' · ' + s.year : ''))) + '</div></span><span class="d">' + dur(s.duration) + '</span>';
+    b.setAttribute('aria-label', 'Play ' + dec(s.title));
+    b.onclick = function () { playIds(ids, i); setTimeout(function () { var p = b.parentNode; if (p) { Array.prototype.forEach.call(p.querySelectorAll('.imx-song.cur'), function (x) { x.classList.remove('cur'); }); } b.classList.add('cur'); }, 50); };
+    return b;
+  }
+  function skRows(n) { var h = ''; for (var i = 0; i < n; i++) h += '<div class="imx-song" style="cursor:default"><span class="n"></span><span class="imx-sk" style="width:48px;height:48px;border-radius:8px"></span><span><div class="imx-sk" style="height:12px;width:70%;border-radius:6px"></div><div class="imx-sk" style="height:10px;width:40%;border-radius:6px;margin-top:8px"></div></span><span></span></div>'; return h; }
+  function skCards(n, round) { var h = ''; for (var i = 0; i < n; i++) h += round ? '<div class="imx-av"><span class="ph imx-sk"></span><div class="imx-sk" style="height:10px;width:70%;margin:10px auto 0;border-radius:6px"></div></div>' : '<div class="imx-card"><span class="imx-sk" style="display:block;width:140px;height:140px;border-radius:12px"></span></div>'; return h; }
+  function avatar(a) {
+    var b = document.createElement('button'); b.className = 'imx-av imx-fade'; b.type = 'button';
+    var img = pic(a.image);
+    b.innerHTML = (img ? '<img loading="lazy" alt="" src="' + esc(img) + '">' : '<span class="ph"></span>') + '<div class="t">' + esc(a.name) + '</div>' + (a.sub ? '<div class="a">' + esc(a.sub) + '</div>' : '');
+    b.setAttribute('aria-label', 'Open ' + dec(a.name));
+    b.onclick = function () { openArtist(a.id, a.name, img); };
+    return b;
+  }
+  function albumCard(al, onClick) {
+    var b = document.createElement('button'); b.className = 'imx-card imx-fade'; b.type = 'button';
+    var sub = [al.year, al.language ? (al.language.charAt(0).toUpperCase() + al.language.slice(1)) : ''].filter(Boolean).join(' · ');
+    b.innerHTML = '<img loading="lazy" alt="" src="' + esc(pic(al.image)) + '"><div class="t">' + esc(al.name) + '</div><div class="a">' + esc(al.subtitle || sub) + '</div>' + (al.tag ? '<div class="tag">' + IC.film + esc(al.tag) + '</div>' : '');
+    b.setAttribute('aria-label', 'Open ' + dec(al.name));
+    b.onclick = onClick || function () { openAlbum(al.id, al.name); };
+    return b;
+  }
+  function errBox(msg, retry) { var d = document.createElement('div'); d.className = 'imx-note'; d.innerHTML = esc(msg) + ' '; if (retry) { var b = document.createElement('button'); b.className = 'imx-btn'; b.style.marginTop = '8px'; b.textContent = 'Try again'; b.onclick = retry; d.appendChild(document.createElement('br')); d.appendChild(b); } return d; }
+
+  /* ---------- artist profile ---------- */
+  function sbFollowers(id) {
+    return fetch('https://dvhbqsiupygqxwmfvyla.supabase.co/rest/v1/artist_follower_counts?artist_id=eq.' + encodeURIComponent(id), { headers: { apikey: 'sb_publishable_7t1uaRwZrGuFYXjBawE9dw_3ZXDUFRD' } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (r) { return (r[0] && r[0].followers) || 0; }).catch(function () { return null; });
+  }
+  function openArtist(rawId, name, img) {
+    var id = String(rawId).replace(/^sv_/, ''), sid = 'sv_' + id;
+    if (name) window.__imxNames[sid] = dec(name);
+    openSheet(function (el) {
+      el.setAttribute('data-artist', sid);
+      el.innerHTML = '<div class="imx-hero"><img alt="' + esc(name || '') + '" src="' + esc(img || '') + '"><div class="imx-h"><h1 class="imx-h1">' + esc(name || 'Artist') + '</h1><p class="imx-sub">Loading profile…</p></div></div><div class="body">' + skRows(6) + '</div>';
+      el.querySelector('.imx-hero').appendChild(backBtn());
+      load();
+      function load() {
+        api('/artists/' + encodeURIComponent(id) + '?songCount=10&albumCount=12', 720).then(function (a) {
+          name = dec(a.name || name); window.__imxNames[sid] = name;
+          var hero = el.querySelector('.imx-hero img'); hero.alt = name; if (pic(a.image)) hero.src = pic(a.image);
+          el.querySelector('.imx-h1').innerHTML = esc(name) + (a.isVerified ? '<span style="color:var(--brand-blue,#3b82f6);display:inline-flex">' + IC.ok + '</span>' : '');
+          var role = [a.dominantType, a.dominantLanguage].filter(Boolean).map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }).join(' · ');
+          el.querySelector('.imx-sub').textContent = role || 'Artist';
+          var body = el.querySelector('.body'); body.innerHTML = '';
+          var row = document.createElement('div'); row.className = 'imx-row';
+          var songs = ingest(a.topSongs || []), ids = songs.map(function (s) { return s.id; });
+          var pb = document.createElement('button'); pb.className = 'imx-btn pri'; pb.innerHTML = IC.play + 'Play'; pb.onclick = function () { playIds(ids, 0); };
+          var sb = document.createElement('button'); sb.className = 'imx-btn'; sb.innerHTML = IC.shuf + 'Shuffle'; sb.setAttribute('aria-label', 'Shuffle'); sb.onclick = function () { playIds(ids, 0, true); };
+          var fb = document.createElement('button'); fb.className = 'imx-btn';
+          function paintF() { var c = ctx(), on = !!(c && (c.followed || []).indexOf(sid) >= 0); fb.textContent = on ? 'Following' : 'Follow'; fb.classList.toggle('on', on); fb.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+          fb.onclick = function () { var c = ctx(); if (!c) return; c.toggleIn('followed', sid, ['Following ' + name, 'Unfollowed ' + name]); haptic(); setTimeout(function () { paintF(); refreshFans(); }, 120); setTimeout(refreshFans, 1800); };
+          paintF();
+          var ig = document.createElement('button'); ig.className = 'imx-btn'; ig.style.padding = '0'; ig.style.width = '44px'; ig.style.justifyContent = 'center'; ig.innerHTML = IC.ig; ig.setAttribute('aria-label', 'Find ' + name + ' on Instagram');
+          ig.onclick = function () { openExternal('https://www.google.com/search?q=' + encodeURIComponent(name + ' official instagram')); };
+          row.appendChild(pb); row.appendChild(sb); row.appendChild(fb); row.appendChild(ig); body.appendChild(row);
+          var stats = document.createElement('div'); stats.className = 'imx-stats';
+          stats.innerHTML = '<div class="imx-stat"><b>' + fmt(a.followerCount) + '</b><span>Followers on JioSaavn</span></div><div class="imx-stat"><b>' + fmt(a.fanCount) + '</b><span>Fans</span></div><div class="imx-stat"><b class="imx-fans">–</b><span>Followers on InstaMusic</span></div>';
+          body.appendChild(stats);
+          function refreshFans() { sbFollowers(sid).then(function (n) { var b = el.querySelector('.imx-fans'); if (b) b.textContent = n == null ? '–' : fmt(n); }); }
+          refreshFans();
+          var sec = document.createElement('div'); sec.className = 'imx-sec'; sec.innerHTML = 'Popular songs'; body.appendChild(sec);
+          var list = document.createElement('div'); body.appendChild(list);
+          function paint() { list.innerHTML = ''; songs.forEach(function (s, i) { list.appendChild(songRow(s, i, ids)); }); }
+          if (songs.length) paint(); else list.appendChild(errBox('No songs are available for this artist yet.'));
+          var page = 0, more = document.createElement('button'); more.className = 'imx-btn imx-more'; more.textContent = 'Show more songs';
+          more.onclick = function () {
+            more.disabled = true; more.textContent = 'Loading…';
+            api('/artists/' + encodeURIComponent(id) + '/songs?page=' + page + '&sortBy=popularity&sortOrder=desc', 360).then(function (d) {
+              page++; var add = ingest((d && d.songs) || []).filter(function (s) { return ids.indexOf(s.id) < 0; });
+              add.forEach(function (s) { songs.push(s); ids.push(s.id); }); paint();
+              var total = (d && d.total) || 0; more.disabled = false; more.textContent = 'Show more songs';
+              if (!add.length && (!d || !d.songs || !d.songs.length || songs.length >= total)) more.remove();
+              else if (!add.length) more.onclick();
+            }).catch(function () { more.disabled = false; more.textContent = 'Couldn\u2019t load. Tap to retry'; });
+          };
+          body.appendChild(more);
+          var albums = (a.topAlbums || []).concat(a.singles || []).filter(function (x, i, arr) { return x && x.id && arr.findIndex(function (y) { return y.id === x.id; }) === i; });
+          if (albums.length) {
+            var s2 = document.createElement('div'); s2.className = 'imx-sec'; s2.textContent = 'Movies, albums & singles'; body.appendChild(s2);
+            var hs = document.createElement('div'); hs.className = 'imx-hs'; albums.slice(0, 24).forEach(function (al) { hs.appendChild(albumCard(al)); }); body.appendChild(hs);
+          }
+          var sim = (a.similarArtists || []).filter(function (x) { return x && x.id; });
+          if (sim.length) {
+            var s3 = document.createElement('div'); s3.className = 'imx-sec'; s3.textContent = 'Fans also like'; body.appendChild(s3);
+            var hs2 = document.createElement('div'); hs2.className = 'imx-hs'; sim.slice(0, 12).forEach(function (x) { hs2.appendChild(avatar({ id: x.id, name: x.name, image: x.image })); }); body.appendChild(hs2);
+          }
+          var bio = (a.bio || []).map(function (b) { return b && b.text; }).filter(Boolean)[0];
+          if (bio) { var s4 = document.createElement('div'); s4.className = 'imx-sec'; s4.textContent = 'About'; body.appendChild(s4); var p = document.createElement('p'); p.className = 'imx-bio'; p.textContent = dec(bio); p.onclick = function () { p.style.webkitLineClamp = 'unset'; }; body.appendChild(p); }
+          if (a.wiki) { var w = document.createElement('button'); w.className = 'imx-btn imx-more'; w.textContent = 'Read more on Wikipedia'; w.onclick = function () { openExternal(a.wiki); }; body.appendChild(w); }
+        }).catch(function () { var body = el.querySelector('.body'); body.innerHTML = ''; body.appendChild(errBox('This profile couldn\u2019t be loaded. Check your connection.', function () { body.innerHTML = skRows(6); load(); })); });
+      }
+    });
+  }
+
+  /* ---------- album / movie ---------- */
+  function openAlbum(albumId, name) {
+    openCollection({ name: name, albumIds: [albumId], songs: [] });
+  }
+  function openCollection(col) {
+    openSheet(function (el) {
+      el.innerHTML = '<div class="imx-hero sq"><img alt="" src="' + esc(col.cover || '') + '" class="imx-sk"></div><div style="padding:8px 16px 0"><h1 class="imx-h1" style="font-size:24px;justify-content:center;text-align:center">' + esc(col.name || 'Album') + '</h1><p class="imx-sub" style="text-align:center">Loading songs…</p></div><div class="body">' + skRows(8) + '</div>';
+      el.querySelector('.imx-hero').appendChild(backBtn());
+      load();
+      function load() {
+        Promise.all((col.albumIds || []).slice(0, 4).map(function (aid) { return api('/albums?id=' + encodeURIComponent(aid), 720).catch(function () { return null; }); })).then(function (albums) {
+          var raw = [], meta = null;
+          albums.forEach(function (a) { if (a && a.songs) { meta = meta || a; raw = raw.concat(a.songs); } });
+          raw = raw.concat(col.songs || []);
+          var seen = {}; raw = raw.filter(function (s) { if (!s || seen[s.id]) return false; seen[s.id] = 1; return true; });
+          var songs = ingest(raw), ids = songs.map(function (s) { return s.id; });
+          var cover = (meta && pic(meta.image)) || col.cover || (songs[0] && songs[0].cover) || '';
+          var im = el.querySelector('.imx-hero img'); im.classList.remove('imx-sk'); if (cover) im.src = cover;
+          var title = col.name || (meta && dec(meta.name)) || 'Album';
+          el.querySelector('.imx-h1').textContent = dec(title);
+          var art = meta && meta.artists && meta.artists.primary ? meta.artists.primary.map(function (x) { return x.name; }).join(', ') : '';
+          var yr = (meta && meta.year) || col.year || '', lang = (meta && meta.language) || col.language || '';
+          el.querySelector('.imx-sub').textContent = [col.kind || (meta && meta.type === 'album' ? 'Album' : ''), dec(art), yr, lang ? lang.charAt(0).toUpperCase() + lang.slice(1) : '', songs.length + (songs.length === 1 ? ' song' : ' songs')].filter(Boolean).join(' · ');
+          var body = el.querySelector('.body'); body.innerHTML = '';
+          if (!songs.length) { body.appendChild(errBox('No playable songs were found for this title.', function () { body.innerHTML = skRows(6); load(); })); return; }
+          var row = document.createElement('div'); row.className = 'imx-row'; row.style.justifyContent = 'center';
+          var pb = document.createElement('button'); pb.className = 'imx-btn pri'; pb.innerHTML = IC.play + 'Play all'; pb.onclick = function () { playIds(ids, 0); };
+          var sb = document.createElement('button'); sb.className = 'imx-btn'; sb.innerHTML = IC.shuf + 'Shuffle'; sb.onclick = function () { playIds(ids, 0, true); };
+          row.appendChild(pb); row.appendChild(sb); body.appendChild(row);
+          var list = document.createElement('div'); list.style.marginTop = '10px';
+          songs.forEach(function (s, i) { list.appendChild(songRow(s, i, ids, { sub: function (x) { var c = ctx(); var ar = null; try { ar = x.artistId && window.__imxNames[x.artistId]; } catch (e) {} return (x.album && x.album !== title ? x.album + ' · ' : '') + (x.language || ''); } })); });
+          body.appendChild(list);
+        });
+      }
+    });
+  }
+
+  /* ---------- movie grouping for search ---------- */
+  function norm(s) { return dec(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, ' ').replace(/original motion picture soundtrack|motion picture soundtrack|soundtrack|\bost\b/g, ' ').replace(/[^a-z0-9\u0900-\u0dff]+/g, ' ').trim(); }
+  function movieOf(s) {
+    var t = dec(s.name || ''), m = t.match(/\(\s*from\s+["'\u201c\u2018]+(.+?)["'\u201d\u2019]+\s*\)/i) || t.match(/from\s+["'\u201c]+(.+?)["'\u201d]+/i);
+    if (m) return { name: m[1], single: true };
+    var al = s.album && dec(s.album.name);
+    if (al && !/hits|collection|vol\.?\s*\d|best of|top \d|non ?stop|mashup|playlist|valentine|lofi|unwind|feels|jukebox|forever|superhit|special/i.test(al)) return { name: al, id: s.album.id };
+    return null;
+  }
+  function buildMovies(q, songSets, albumSets) {
+    var nq = norm(q), groups = {};
+    function add(name, s, aid, lang) {
+      var nk = norm(name); if (!nk || nk.length < 2) return;
+      if (!(nk === nq || nk.indexOf(nq) >= 0 || nq.indexOf(nk) >= 0)) return;
+      var k = nk + '|' + String(lang || (s && s.language) || '').toLowerCase();
+      var g = groups[k] || (groups[k] = { key: nk, name: dec(name).replace(/\s*\(.*?\)\s*/g, ' ').trim(), albumIds: [], songs: [], year: 0, language: '', cover: '' });
+      if (aid && g.albumIds.indexOf(aid) < 0) g.albumIds.push(aid);
+      if (s) { g.songs.push(s); g.year = Math.max(g.year, +s.year || 0); g.language = g.language || s.language; g.cover = g.cover || pic(s.image); }
+    }
+    songSets.forEach(function (set) { (set || []).forEach(function (s) { var m = movieOf(s); if (m) add(m.name, s, m.id, s.language); }); });
+    albumSets.forEach(function (set) { (set || []).forEach(function (a) { add(a.name, null, a.id, a.language); var g = groups[norm(a.name) + '|' + String(a.language || '').toLowerCase()]; if (g) { g.year = g.year || +a.year || 0; g.language = g.language || a.language; g.cover = g.cover || pic(a.image); } }); });
+    return Object.keys(groups).map(function (k) { return groups[k]; }).filter(function (g) { return g.albumIds.length || g.songs.length >= 2; }).sort(function (a, b) {
+      var ea = a.key === nq ? 1 : 0, eb = b.key === nq ? 1 : 0; if (ea !== eb) return eb - ea;
+      return (b.year || 0) - (a.year || 0) || (b.songs.length - a.songs.length);
+    }).slice(0, 14);
+  }
+  var lastQ = null, searchTimer = null;
+  function mountSearch(el, q) {
+    q = String(q || '').trim();
+    if (el.__imxQ === q) return; el.__imxQ = q;
+    clearTimeout(searchTimer);
+    if (q.length < 2) { el.innerHTML = ''; return; }
+    el.innerHTML = '<div class="imx-sec" style="margin-top:14px">Movies & albums</div><div class="imx-hs">' + skCards(3) + '</div>';
+    searchTimer = setTimeout(function () {
+      var e = encodeURIComponent;
+      Promise.all([
+        api('/search/artists?query=' + e(q) + '&limit=10', 60).catch(function () { return null; }),
+        api('/search/albums?query=' + e(q) + '&limit=20', 60).catch(function () { return null; }),
+        api('/search/albums?query=' + e(q + ' movie') + '&limit=20', 60).catch(function () { return null; }),
+        api('/search/songs?query=' + e(q + ' (from ' + q + ')') + '&limit=40', 60).catch(function () { return null; }),
+        api('/search/songs?query=' + e(q + ' movie songs') + '&limit=40', 60).catch(function () { return null; })
+      ]).then(function (r) {
+        if (el.__imxQ !== q) return;
+        el.innerHTML = '';
+        var artists = ((r[0] && r[0].results) || []).filter(function (a) { return a && a.id && pic(a.image); });
+        var nq = norm(q);
+        artists.sort(function (a, b) { return (norm(b.name).indexOf(nq) === 0) - (norm(a.name).indexOf(nq) === 0); });
+        var movies = buildMovies(q, [r[3] && r[3].results, r[4] && r[4].results], [r[2] && r[2].results, r[1] && r[1].results]);
+        if (movies.length) {
+          var h = document.createElement('div'); h.className = 'imx-sec'; h.style.marginTop = '14px'; h.innerHTML = 'Movies & albums<small>' + movies.length + ' found</small>'; el.appendChild(h);
+          var hs = document.createElement('div'); hs.className = 'imx-hs';
+          movies.forEach(function (g) {
+            hs.appendChild(albumCard({ name: g.name, image: g.cover, year: g.year || '', language: g.language || '', tag: g.albumIds.length ? '' : g.songs.length + ' songs' }, function () { openCollection({ name: g.name, albumIds: g.albumIds, songs: g.songs, cover: g.cover, year: g.year, language: g.language, kind: 'Movie songs' }); }));
+          });
+          el.appendChild(hs);
+        }
+        if (artists.length) {
+          var h2 = document.createElement('div'); h2.className = 'imx-sec'; h2.textContent = 'Artists'; el.appendChild(h2);
+          var hs2 = document.createElement('div'); hs2.className = 'imx-hs'; artists.slice(0, 10).forEach(function (a) { hs2.appendChild(avatar({ id: a.id, name: a.name, image: a.image, sub: 'Artist' })); }); el.appendChild(hs2);
+        }
+      });
+    }, 350);
+  }
+
+  /* ---------- Library > Artists ---------- */
+  var SEEDS = [
+    ['Global stars', ['Taylor Swift', 'The Weeknd', 'Ed Sheeran', 'Billie Eilish', 'Drake', 'Dua Lipa', 'Bruno Mars', 'Justin Bieber', 'Ariana Grande', 'Coldplay', 'Bad Bunny', 'Shakira']],
+    ['India', ['Arijit Singh', 'Shreya Ghoshal', 'A.R. Rahman', 'Pritam', 'Sonu Nigam', 'Diljit Dosanjh', 'Badshah', 'Neha Kakkar', 'Atif Aslam', 'Kishore Kumar', 'Lata Mangeshkar', 'Jubin Nautiyal']],
+    ['Malayalam', ['K. J. Yesudas', 'K. S. Chithra', 'Sushin Shyam', 'Vineeth Sreenivasan', 'Hesham Abdul Wahab', 'M. G. Sreekumar', 'Vidyasagar', 'Shaan Rahman', 'Gopi Sundar', 'Sujatha Mohan', 'Dabzee', 'Jakes Bejoy']],
+    ['Tamil & Telugu', ['Anirudh Ravichander', 'Ilaiyaraaja', 'S. P. Balasubrahmanyam', 'Sid Sriram', 'Yuvan Shankar Raja', 'Devi Sri Prasad', 'Thaman S', 'Harris Jayaraj', 'G. V. Prakash Kumar', 'Sai Abhyankkar', 'Santhosh Narayanan', 'Shankar Mahadevan']],
+    ['K-pop & Asia', ['BTS', 'BLACKPINK', 'Jungkook', 'NewJeans', 'Stray Kids', 'TWICE', 'IU', 'SEVENTEEN']],
+    ['Punjabi & Pop', ['Sidhu Moose Wala', 'AP Dhillon', 'Karan Aujla', 'Guru Randhawa', 'Shubh', 'Yo Yo Honey Singh', 'King', 'Emiway Bantai']]
+  ];
+  function resolveSeed(name) {
+    return limited(function () { return api('/search/artists?query=' + encodeURIComponent(name) + '&limit=3', 7 * 1440).then(function (d) { var r = (d && d.results) || []; var n = norm(name); return r.find(function (a) { return norm(a.name) === n; }) || r[0] || null; }).catch(function () { return null; }); });
+  }
+  function detailsFor(sid) {
+    var id = String(sid).replace(/^sv_/, '');
+    return limited(function () { return api('/artists/' + encodeURIComponent(id) + '?songCount=1&albumCount=0', 1440).then(function (a) { return a && { id: a.id, name: a.name, image: a.image }; }).catch(function () { return null; }); });
+  }
+  function rowSection(parent, title, items) {
+    var h = document.createElement('div'); h.className = 'imx-sec'; h.textContent = title; parent.appendChild(h);
+    var hs = document.createElement('div'); hs.className = 'imx-hs'; hs.innerHTML = skCards(Math.min(items.length || 4, 4), true); parent.appendChild(hs);
+    return hs;
+  }
+  function mountArtists(el) {
+    if (el.__imx) return; el.__imx = 1;
+    el.innerHTML = '';
+    var box = document.createElement('div'); box.className = 'imx-in'; box.innerHTML = IC.search + '<label class="sr-only" for="imx-aq">Search artists</label><input id="imx-aq" type="search" placeholder="Search any artist, worldwide or local" autocomplete="off">';
+    el.appendChild(box);
+    var results = document.createElement('div'); el.appendChild(results);
+    var main = document.createElement('div'); el.appendChild(main);
+    var inp = box.querySelector('input'), t = null;
+    inp.addEventListener('input', function () {
+      clearTimeout(t); var q = inp.value.trim();
+      if (q.length < 2) { results.innerHTML = ''; main.style.display = ''; return; }
+      main.style.display = 'none'; results.innerHTML = '<div class="imx-grid" style="margin-top:14px">' + skCards(6, true) + '</div>';
+      t = setTimeout(function () {
+        api('/search/artists?query=' + encodeURIComponent(q) + '&limit=30', 60).then(function (d) {
+          if (inp.value.trim() !== q) return;
+          var r = ((d && d.results) || []).filter(function (a) { return a && a.id; });
+          results.innerHTML = '';
+          if (!r.length) { results.appendChild(errBox('No artists found for \u201c' + q + '\u201d.')); return; }
+          var g = document.createElement('div'); g.className = 'imx-grid'; g.style.marginTop = '14px';
+          r.forEach(function (a) { g.appendChild(avatar({ id: a.id, name: a.name, image: a.image, sub: 'Artist' })); });
+          results.appendChild(g);
+        }).catch(function () { results.innerHTML = ''; results.appendChild(errBox('Search is unavailable right now. Check your connection.')); });
+      }, 320);
+    });
+    var c = ctx() || {};
+    var followed = (c.followed || []).filter(function (x) { return /^sv_\d+$/.test(x); });
+    if (followed.length) {
+      var hs = rowSection(main, 'Following', followed);
+      Promise.all(followed.slice(0, 30).map(detailsFor)).then(function (list) { hs.innerHTML = ''; list.filter(Boolean).forEach(function (a) { hs.appendChild(avatar({ id: a.id, name: a.name, image: a.image, sub: 'Following' })); }); if (!hs.children.length) hs.parentNode && hs.previousSibling && (hs.previousSibling.remove(), hs.remove()); });
+    }
+    var recentIds = [];
+    (c.recent || []).forEach(function (sid) { var s = window.__instamusic_getSong && window.__instamusic_getSong(sid); if (s && /^sv_\d+$/.test(s.artistId) && recentIds.indexOf(s.artistId) < 0 && followed.indexOf(s.artistId) < 0) recentIds.push(s.artistId); });
+    if (recentIds.length) {
+      var hr = rowSection(main, 'From your listening', recentIds);
+      Promise.all(recentIds.slice(0, 15).map(detailsFor)).then(function (list) { hr.innerHTML = ''; list.filter(Boolean).forEach(function (a) { hr.appendChild(avatar({ id: a.id, name: a.name, image: a.image })); }); });
+    }
+    SEEDS.forEach(function (seed) {
+      var hs = rowSection(main, seed[0], seed[1]);
+      var slots = seed[1].map(function () { return null; }), done = 0;
+      seed[1].forEach(function (n, i) {
+        resolveSeed(n).then(function (a) {
+          slots[i] = a; done++;
+          if (done === seed[1].length || done % 4 === 0) {
+            hs.innerHTML = ''; var seen = {};
+            slots.forEach(function (x) { if (x && !seen[x.id]) { seen[x.id] = 1; hs.appendChild(avatar({ id: x.id, name: x.name, image: x.image })); } });
+            if (done < seed[1].length) hs.insertAdjacentHTML('beforeend', skCards(2, true));
+          }
+        });
+      });
+    });
+    var note = document.createElement('p'); note.className = 'imx-note'; note.style.marginTop = '18px'; note.textContent = 'Search above to find any artist in the catalogue. Tap an artist to see their profile, followers and top songs.'; main.appendChild(note);
+  }
+
+  /* open rich profile for artist links anywhere in the app */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="/artist/sv_"]');
+    if (!a) return;
+    var m = a.getAttribute('href').match(/^\/artist\/sv_(\d+)/); if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    var img = a.querySelector('img');
+    openArtist(m[1], (a.textContent || '').trim().split('\n')[0] || '', img && img.src);
+  }, true);
+
+  window.__imx = { mountArtists: mountArtists, mountSearch: mountSearch, openArtist: openArtist, openAlbum: openAlbum, openCollection: openCollection, api: api };
+
+  /* Battles and Fan Missions are retired */
+  window.__im_openTrackBattlesModal = function () {}; window.__im_openFanMissionsModal = function () {}; window.__im_getHomeBattles = function () { return []; };
 })();
